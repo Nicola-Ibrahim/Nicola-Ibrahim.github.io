@@ -1,0 +1,67 @@
+---
+title: "Document Q&A with RAG"
+category: "AI / Information retrieval"
+description: "A conceptual design for answering technical document questions by retrieving relevant passages and providing them to a language model."
+tags: ["Retrieval-augmented generation", "Embeddings", "LLMs"]
+---
+
+## Problem and motivation
+
+A language model's built-in knowledge may not include a team's current
+technical documents, and asking it to answer without evidence can produce
+unsupported details. Retrieval-augmented generation (RAG) addresses this by
+finding relevant external passages at query time and giving them to the model
+as context. Retrieval can still miss useful material or return noisy evidence,
+so it supports grounding rather than guaranteeing a correct answer.
+
+## Practical use case
+
+A developer asks, “Which configuration value enables the local database
+provider?” A document Q&A system could search the project's technical guides,
+select passages about provider configuration, and ask a language model to
+answer from those passages with links or source references.
+
+## Proposed solution
+
+The proposed design has two pipelines. During ingestion, documents are
+parsed, split into chunks, embedded and stored in a vector index with source
+metadata. During a query, the question is embedded, related chunks are
+retrieved, and those passages are assembled into context for answer
+generation. The answer should retain references to the source passages so a
+reader can check the evidence.
+
+## System architecture
+
+<ArchitectureDiagram
+  plain
+  alt="Conceptual document question answering architecture"
+  caption="Concept only; no implementation is available."
+>
+  <ProjectArchitectureMap kind="rag" />
+</ArchitectureDiagram>
+
+## Technical implementation and decisions
+
+This is a concept, not a verified implementation. The public
+[RAG-system repository](https://github.com/Nicola-Ibrahim/RAG-system) is
+currently empty. No document parser, chunking strategy, embedding model,
+vector store, language model provider, API or interface is claimed as
+implemented. Those choices should be made and evaluated against the source
+documents and questions the system is intended to support.
+
+The design keeps ingestion separate from question answering so documents can
+be indexed independently and queries can reuse the resulting index. Chunk
+metadata should preserve document identity and locations for citations. The
+retrieval and generation stages should be assessed separately because a
+relevant answer depends both on finding suitable passages and using them
+faithfully.
+
+## Animated workflow visualization
+
+<ArchitectureDiagram
+  plain
+  alt="Conceptual animated RAG ingestion and question answering workflows"
+  caption="Planned ingestion and question pipelines."
+>
+  <ProjectWorkflowDiagram kind="rag" />
+</ArchitectureDiagram>

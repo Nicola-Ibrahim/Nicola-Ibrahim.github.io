@@ -10,7 +10,9 @@
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck"
+    "check": "npm run lint && npm run typecheck",
+    "verify:export": "node scripts/verify-static-export.mjs",
+    "test:smoke": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^16.2.4",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/typography": "^0.5.19",
     "@types/node": "^25.5.2",
     "@types/react": "^19.2.14",

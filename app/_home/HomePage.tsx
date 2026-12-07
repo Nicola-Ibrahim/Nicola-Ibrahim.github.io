@@ -11,7 +11,7 @@ export default function HomePage() {
         </div>
 
         <header className={styles.header}>
-          <TransitionLink href="/" className={styles.brand} aria-label="Nicola Ibrahim home">N / I</TransitionLink>
+          <TransitionLink href="/" className={styles.brand} aria-label="N / I, Nicola Ibrahim home">N / I</TransitionLink>
         </header>
 
         <div className={styles.content}>

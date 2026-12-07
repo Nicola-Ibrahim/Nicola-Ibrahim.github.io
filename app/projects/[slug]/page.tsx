@@ -6,12 +6,16 @@ import { ArchitectureDiagram } from '../_components/mdx/ArchitectureDiagram';
 import TraceEngineDiagram from '../_components/diagrams/TraceEngineDiagram';
 import BotSystemDiagram from '../_components/diagrams/BotSystemDiagram';
 import IAMServiceDiagram from '../_components/diagrams/IAMServiceDiagram';
+import ProjectArchitectureMap from '../_components/diagrams/ProjectArchitectureMap';
+import ProjectWorkflowDiagram from '../_components/diagrams/ProjectWorkflowDiagram';
 
 const components = {
   ArchitectureDiagram,
   TraceEngineDiagram,
   BotSystemDiagram,
   IAMServiceDiagram,
+  ProjectArchitectureMap,
+  ProjectWorkflowDiagram,
   h1: (props: React.ComponentPropsWithoutRef<'h1'>) => <h1 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter leading-tight" {...props} />,
   h2: (props: React.ComponentPropsWithoutRef<'h2'>) => <h2 className="text-2xl md:text-3xl font-bold text-white mt-16 mb-6 tracking-tight border-l-4 border-primary pl-6" {...props} />,
   h3: (props: React.ComponentPropsWithoutRef<'h3'>) => <h3 className="text-xl font-bold text-slate-200 mt-10 mb-4 tracking-wide" {...props} />,
@@ -29,7 +33,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectContent(slug);
   if (!project) return { title: 'Project Not Found' };
@@ -57,7 +61,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function ProjectCaseStudyPage({ params }: { params: { slug: string } }) {
+export default async function ProjectCaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = await getProjectContent(slug);
 

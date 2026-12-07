@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 import TransitionLink from './TransitionLink';
 import styles from './SpacePageShell.module.css';
@@ -6,10 +5,10 @@ import styles from './SpacePageShell.module.css';
 type World = 'projects' | 'about' | 'skills' | 'contact';
 
 const scenes: Record<World, string> = {
-  projects: '/images/space/work-blue.png',
-  about: '/images/space/about-teal.png',
-  skills: '/images/space/skills-purple.png',
-  contact: '/images/space/contact-amber.png',
+  projects: 'work-blue',
+  about: 'about-teal',
+  skills: 'skills-purple',
+  contact: 'contact-amber',
 };
 
 const links = [
@@ -27,7 +26,7 @@ const particlePositions = [
 
 export function SpaceNav({ active }: { active?: World }) {
   return <header className={styles.header}>
-    <div className={styles.brand}><TransitionLink href="/" aria-label="Nicola Ibrahim home">N / I</TransitionLink><span>SOFTWARE ENGINEER</span></div>
+    <div className={styles.brand}><TransitionLink href="/" aria-label="N / I, Nicola Ibrahim home">N / I</TransitionLink><span>SOFTWARE ENGINEER</span></div>
     <nav aria-label="Main navigation" className={styles.nav}>
       {links.map(link => <TransitionLink key={link.id} href={link.href} aria-current={active === link.id ? 'page' : undefined} className={active === link.id ? styles.active : undefined}>{link.label}</TransitionLink>)}
     </nav>
@@ -36,7 +35,17 @@ export function SpaceNav({ active }: { active?: World }) {
 
 export default function SpacePageShell({ world, children }: { world: World; children: ReactNode }) {
   return <div className={styles.page} data-world={world}>
-    <div className={styles.scene} aria-hidden="true"><Image src={scenes[world]} alt="" fill priority sizes="100vw" className={styles.sceneImage} /></div>
+    <picture className={styles.scene} aria-hidden="true">
+      <img
+        src={`/images/space/${scenes[world]}-1600.webp`}
+        srcSet={[640, 1024, 1600].map(width => `/images/space/${scenes[world]}-${width}.webp ${width}w`).join(', ')}
+        sizes="100vw"
+        alt=""
+        fetchPriority="high"
+        decoding="async"
+        className={styles.sceneImage}
+      />
+    </picture>
     <div className={styles.fade} aria-hidden="true" />
     <div className={styles.particles} aria-hidden="true">
       {particlePositions.map(([left, top], index) => <span key={index} style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${index * -0.7}s`, animationDuration: `${5 + index % 5}s` }} />)}

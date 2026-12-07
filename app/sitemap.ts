@@ -24,6 +24,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }))
+  const chapterUrls = Object.entries(roadmaps).flatMap(([trackId, roadmap]) =>
+    roadmap.categories.map((category) => ({
+      url: `${baseUrl}/roadmap/${trackId}/${category.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }))
+  )
 
   return [
     {
@@ -40,5 +48,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...projectUrls,
     ...roadmapUrls,
+    ...chapterUrls,
   ]
 }

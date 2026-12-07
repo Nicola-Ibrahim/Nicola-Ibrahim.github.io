@@ -8,7 +8,7 @@ const searchPoints = [
 
 export default function TraceEngineDiagram() {
   return (
-    <div className={styles.workflow} aria-label="Geometric solver workflow">
+    <div className={styles.workflow} aria-label="Animated inverse design workflow diagram">
       <div className={styles.heading}>
         <div>
           <p className={styles.eyebrow}>Inverse design workflow</p>
