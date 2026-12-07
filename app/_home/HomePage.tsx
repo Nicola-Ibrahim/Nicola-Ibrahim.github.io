@@ -16,9 +16,9 @@ export default function HomePage() {
 
         <div className={styles.content}>
           <p className={styles.eyebrow}>SOFTWARE ENGINEER</p>
-          <h1 id="home-title" className={styles.title}>Nicola Ibrahim.</h1>
+          <h1 id="home-title" className={styles.title} aria-label="Nicola Ibrahim."><span>Nicola</span><span>Ibrahim.</span></h1>
           <p className={styles.description}>
-            Backend systems, software architecture, and applied AI.
+            Backend systems, software architecture,<br />and applied AI.
           </p>
           <nav className={styles.actions} aria-label="Explore the portfolio">
             <TransitionLink href="/about" className={styles.primaryAction}>Explore portfolio <span aria-hidden="true">↗</span></TransitionLink>

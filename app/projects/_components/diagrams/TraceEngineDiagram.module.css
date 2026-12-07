@@ -1,14 +1,14 @@
 .workflow { width:100%; color:#edf4f5; font-family:var(--font-inter),sans-serif; }
 .heading { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; padding:8px 10px 18px; border-bottom:1px solid var(--space-border,rgba(149,190,198,.2)); }
-.eyebrow { margin:0; color:var(--space-teal,#75c9c4); font:600 .64rem/1.5 var(--font-mono),monospace; letter-spacing:.1em; text-transform:uppercase; }
-.heading h3 { margin:7px 0 0; color:#f3fbfb; font-size:clamp(1.15rem,2.2vw,1.55rem); font-weight:700; letter-spacing:-.03em; }
-.tools { max-width:32ch; margin:0; color:#aebfc8; font-size:.75rem; line-height:1.45; text-align:right; }
+.eyebrow { margin:0; color:var(--space-teal,#75c9c4); font:600 .7rem/1.5 var(--font-mono),monospace; letter-spacing:.1em; text-transform:uppercase; }
+.heading h3 { margin:7px 0 0; color:#f3fbfb; font-size:clamp(1.15rem,2.2vw,1.55rem); font-weight:700; line-height:1.2; letter-spacing:-.03em; }
+.tools { max-width:32ch; margin:0; color:#aebfc8; font-size:.875rem; line-height:1.45; text-align:right; }
 .flow { display:grid; grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr); align-items:center; gap:10px; padding-top:20px; }
 .spacePanel { min-width:0; padding:14px; border:1px solid var(--space-border,rgba(149,190,198,.22)); border-radius:var(--space-radius,10px); background:linear-gradient(145deg,#111f29,#0c161e); }
 .panelTitle { display:flex; align-items:center; gap:9px; }
-.panelTitle>span { color:var(--space-teal,#75c9c4); font:600 .58rem var(--font-mono),monospace; }
+.panelTitle>span { color:var(--space-teal,#75c9c4); font:600 .65rem var(--font-mono),monospace; }
 .panelTitle h4 { margin:0; color:#e7f2f4; font-size:.82rem; }
-.spacePanel>p { min-height:2.6em; margin:6px 0 8px; color:#aebfc8; font-size:.66rem; line-height:1.4; }
+.spacePanel>p { min-height:2.6em; margin:6px 0 8px; color:#aebfc8; font-size:.72rem; line-height:1.45; }
 .plot { overflow:hidden; border:1px solid rgba(149,190,198,.14); border-radius:7px; background:#0b141c; }
 .plot svg { display:block; width:100%; height:auto; }
 .axis { fill:none; stroke:#708994; stroke-width:1.2; }
@@ -21,16 +21,16 @@
 .feasibility { display:flex; align-items:center; flex-wrap:wrap; gap:5px 8px; margin-top:9px; padding:8px 9px; border-left:2px solid #74b8b2; background:rgba(100,164,158,.08); }
 .feasibility>span { display:grid; width:16px; height:16px; place-items:center; border-radius:50%; color:#0a171c; background:#8fc9bd; font-size:.65rem; font-weight:800; }
 .feasibility strong { color:#dce9e8; font-size:.66rem; }
-.feasibility small { flex-basis:100%; padding-left:24px; color:#aebfc8; font-size:.59rem; }
-.inverseBridge { display:flex; align-items:center; flex-direction:column; gap:6px; color:#c8ad91; font:600 .57rem/1.35 var(--font-mono),monospace; text-align:center; }
+.feasibility small { flex-basis:100%; padding-left:24px; color:#aebfc8; font-size:.68rem; }
+.inverseBridge { display:flex; align-items:center; flex-direction:column; gap:6px; color:#c8ad91; font:600 .65rem/1.4 var(--font-mono),monospace; text-align:center; }
 .inverseBridge b { color:#d9b186; font-size:1.5rem; font-weight:400; animation:bridge-pulse 2.8s ease-in-out infinite; }
 .mapping { fill:none; stroke:#c99e74; stroke-width:1.6; stroke-dasharray:5 5; animation:map-flow 6s linear infinite; }
 .candidate { fill:#93b4b8; stroke:#0d1820; stroke-width:2; }
 .candidateChosen { fill:#e0ad77; stroke:#34271e; stroke-width:3; }
 .candidateLabel { fill:#bbc9cb; font:7px var(--font-mono),monospace; }
 .validation { display:flex; align-items:flex-start; gap:8px; margin-top:9px; padding:7px 9px; border:1px solid rgba(149,190,198,.13); border-radius:6px; }
-.validation span { flex:none; color:#c9a67f; font:600 .55rem var(--font-mono),monospace; text-transform:uppercase; }
-.validation p { margin:0; color:#aebfc8; font-size:.61rem; line-height:1.4; }
+.validation span { flex:none; color:#c9a67f; font:600 .62rem var(--font-mono),monospace; text-transform:uppercase; }
+.validation p { margin:0; color:#aebfc8; font-size:.7rem; line-height:1.45; }
 @keyframes target-pulse { 50% { transform:scale(1.24); opacity:.62; } }
 @keyframes bridge-pulse { 50% { transform:translateX(4px); opacity:.62; } }
 @keyframes map-flow { to { stroke-dashoffset:-40; } }

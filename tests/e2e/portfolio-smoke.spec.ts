@@ -27,7 +27,10 @@ test('mobile home scene sits above readable introduction and controls', async ({
   const headingBox = await heading.boundingBox();
   expect(canvasBox).not.toBeNull();
   expect(headingBox).not.toBeNull();
-  expect(canvasBox!.y + canvasBox!.height).toBeLessThanOrEqual(headingBox!.y);
+  expect(canvasBox!.y).toBeLessThan(headingBox!.y);
+  expect(Number(await canvas.evaluate(element => getComputedStyle(element).zIndex))).toBeLessThan(
+    Number(await heading.evaluate(element => getComputedStyle(element.parentElement!).zIndex)),
+  );
   await expect(heading).toBeVisible();
   await expect(page.getByRole('link', { name: /Explore portfolio/ })).toBeVisible();
 
@@ -41,31 +44,35 @@ test('mobile home scene sits above readable introduction and controls', async ({
   expect(landscapeButton).not.toBeNull();
   expect(landscapeButton!.y + landscapeButton!.height).toBeLessThanOrEqual(390);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+  for (const [width, height] of [[320, 844], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    const headingBox = await heading.boundingBox();
+    const actionBox = await page.getByRole('link', { name: /Explore portfolio/ }).boundingBox();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `${width}px overflow`).toBeLessThanOrEqual(0);
+    expect(headingBox?.x, `${width}px heading left`).toBeGreaterThanOrEqual(0);
+    expect(headingBox!.x + headingBox!.width, `${width}px heading right`).toBeLessThanOrEqual(width);
+    expect(actionBox!.y, `${width}px action top`).toBeGreaterThanOrEqual(0);
+    expect(actionBox!.y + actionBox!.height, `${width}px action bottom`).toBeLessThanOrEqual(height);
+  }
 });
 
-test('black hole loading avoids a fallback flash and fallback animation needs no image', async ({ page }) => {
-  const response = await page.goto('/');
-  expect(await response?.text()).toContain('data-render-mode="loading"');
+test('black hole uses live WebGL normally and the reference artwork for reduced motion or fallback', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
   const scene = page.locator('[class*="canvas"] > div');
+  await expect(scene).toHaveAttribute('data-render-mode', 'static');
+  await expect.poll(() => scene.evaluate(element => getComputedStyle(element).backgroundImage))
+    .toContain('blackhole-static-reference.webp');
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(scene).toHaveAttribute('data-render-mode', 'webgl');
   await scene.evaluate(element => {
-    element.dataset.renderMode = 'loading';
+    element.dataset.renderMode = 'fallback';
     element.querySelector('canvas')?.remove();
   });
-
-  const loadingAnimationNames = await scene.evaluate(element => [
-    getComputedStyle(element, '::before').animationName,
-    getComputedStyle(element, '::after').animationName,
-  ]);
-  expect(loadingAnimationNames).toEqual(['none', 'none']);
-
-  await scene.evaluate(element => { element.dataset.renderMode = 'fallback'; });
-  const animationNames = await scene.evaluate(element => [
-    getComputedStyle(element, '::before').animationName,
-    getComputedStyle(element, '::after').animationName,
-  ]);
-  expect(animationNames[0]).toMatch(/fallback-disk-spin$/);
-  expect(animationNames[1]).toMatch(/fallback-shadow-pulse$/);
-
+  await expect.poll(() => scene.evaluate(element => getComputedStyle(element).backgroundImage))
+    .toContain('blackhole-static-reference.webp');
   const landingImageRequests = await page.evaluate(() => performance.getEntriesByType('resource')
     .map(entry => entry.name)
     .filter(name => name.includes('landing-cinematic')));
@@ -79,6 +86,34 @@ test('representative deep links are present in the static export', async ({ page
     expect(response?.status(), route).toBe(200);
     await expect(page.locator('h1').first()).toBeVisible();
   }
+});
+
+test('editorial typography uses the shared responsive type scale', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/about');
+  const desktopSizes = await page.evaluate(() => ({
+    page: Number.parseFloat(getComputedStyle(document.querySelector('main h1')!).fontSize),
+    section: Number.parseFloat(getComputedStyle(document.querySelector('main h2')!).fontSize),
+    body: Number.parseFloat(getComputedStyle(document.querySelector('main p')!).fontSize),
+  }));
+  expect(desktopSizes.page).toBeGreaterThanOrEqual(48);
+  expect(desktopSizes.page).toBeLessThanOrEqual(56);
+  expect(desktopSizes.section).toBeGreaterThanOrEqual(28);
+  expect(desktopSizes.section).toBeLessThanOrEqual(32);
+  expect(desktopSizes.body).toBeGreaterThanOrEqual(17);
+  expect(desktopSizes.body).toBeLessThanOrEqual(18);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileSizes = await page.evaluate(() => ({
+    page: Number.parseFloat(getComputedStyle(document.querySelector('main h1')!).fontSize),
+    section: Number.parseFloat(getComputedStyle(document.querySelector('main h2')!).fontSize),
+    body: Number.parseFloat(getComputedStyle(document.querySelector('main p')!).fontSize),
+  }));
+  expect(mobileSizes.page).toBeGreaterThanOrEqual(36);
+  expect(mobileSizes.page).toBeLessThanOrEqual(40);
+  expect(mobileSizes.section).toBeGreaterThanOrEqual(24);
+  expect(mobileSizes.section).toBeLessThanOrEqual(28);
+  expect(mobileSizes.body).toBe(16);
 });
 
 test('featured case studies export their shared sections and diagrams', async ({ page }) => {
