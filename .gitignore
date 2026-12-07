@@ -8,6 +8,8 @@ public/search-index.json
 
 # Static Exports (optional, but usually ignored if rebuilt on CI)
 # dist/
+playwright-report/
+test-results/
 
 # Environment Variables
 .env*.local

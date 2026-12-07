@@ -204,12 +204,13 @@ export default function BlackholeCanvas() {
     const container = containerRef.current;
     if (!container) return;
 
-    container.dataset.renderMode = 'fallback';
+    container.dataset.renderMode = 'loading';
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
     } catch {
+      container.dataset.renderMode = 'fallback';
       return;
     }
 
@@ -307,12 +308,9 @@ export default function BlackholeCanvas() {
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
-      blackHole.position.set(
-        width > 1024 ? -7.3 : width < 640 ? -1.45 : -3.1,
-        width < 640 ? -4.45 : 0,
-        0
-      );
-      blackHole.scale.setScalar(width > 1024 ? 0.86 : 0.53);
+      const compactViewport = width < 640;
+      blackHole.position.set(compactViewport ? 0 : width > 1024 ? -7.3 : -3.1, 0, 0);
+      blackHole.scale.setScalar(compactViewport ? THREE.MathUtils.clamp(width / 980, 0.32, 0.46) : width > 1024 ? 0.86 : 0.53);
       renderer.render(scene, camera);
     };
 
@@ -394,5 +392,5 @@ export default function BlackholeCanvas() {
     };
   }, []);
 
-  return <div ref={containerRef} aria-hidden="true" data-render-mode="fallback" className="absolute inset-0 pointer-events-none" />;
+  return <div ref={containerRef} aria-hidden="true" data-render-mode="loading" className="absolute inset-0 pointer-events-none" />;
 }

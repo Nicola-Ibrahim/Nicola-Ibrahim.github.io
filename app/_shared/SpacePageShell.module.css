@@ -8,8 +8,8 @@
 .page :global(.btn-primary) { background:var(--world-accent-dark); }
 .page :global(.btn-outline) { border-color:var(--world-accent); }
 .page :global(.glass-card:hover) { border-color:var(--world-accent); }
-.scene { position:absolute; inset:0 0 auto; height:min(100vh, 780px); min-height:650px; pointer-events:none; }
-.sceneImage { object-fit:cover; object-position:center top; }
+.scene { position:absolute; inset:0 0 auto; display:block; height:min(100vh, 780px); min-height:650px; overflow:hidden; pointer-events:none; }
+.sceneImage { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
 .fade { position:absolute; inset:0 0 auto; height:780px; pointer-events:none; background:linear-gradient(90deg,rgba(3,9,18,.92) 0%,rgba(3,9,18,.8) 41%,rgba(3,9,18,.04) 78%),linear-gradient(180deg,transparent 58%,#030912 100%); }
 .particles { position:absolute; inset:0 0 auto; height:min(100vh,780px); min-height:650px; overflow:hidden; pointer-events:none; }
 .particles span { position:absolute; width:5px; height:5px; border-radius:50%; background:var(--world-accent); box-shadow:0 0 5px 1px var(--world-accent-dark); animation:particle-drift 7s ease-in-out infinite alternate; }

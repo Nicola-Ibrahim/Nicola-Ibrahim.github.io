@@ -1,31 +1,72 @@
 ---
 title: "LLM Algorithm Design"
 category: "AI / Optimization research"
-description: "Harnessing LLMs for automated algorithm design, with generated optimization algorithms evaluated against classical optimizers."
-tags: ["Python", "LLMs", "BBOB", "SQLite"]
+description: "A notebook-first research framework that uses LLaMEA to evolve Python optimizers and evaluates them on noisy BBOB problems."
+tags: ["Python", "LLMs", "LLaMEA", "BBOB", "SQLite"]
 ---
 
-## Problem
+## Problem and motivation
 
-The project explores automated algorithm design: harnessing LLMs to generate and
-improve Python optimization algorithms, then measuring how they perform on
-continuous black-box optimization problems, including problems with noise.
+Black-box optimization asks for good inputs when the objective can only be
+evaluated by running a function or simulator. Designing an optimizer by hand
+requires choosing its update rules and search behavior, and noisy evaluations
+make those choices harder to compare. This project explores automated
+algorithm design: the language model proposes optimizer implementations, while
+an evaluation loop scores them against a defined problem.
 
-## Solution and architecture
+## Practical use case
 
-LLMs generate candidate algorithms and refine them using evaluation feedback.
-An evaluation harness runs
-the candidates on BBOB (Black-Box Optimization Benchmarking) problems. Selected
-algorithms are independently benchmarked against classical optimizers, including
-CMA-ES, differential evolution, and particle swarm optimization.
+Suppose a researcher needs an optimizer for a costly simulation whose output
+contains measurement noise. They can configure a BBOB problem, dimension, noise
+model, evaluation budget and LLM, then run a synthesis campaign. The framework
+records candidate iterations so selected candidates can later be compared with
+classical optimizers under an independent benchmark workflow.
 
-Notebooks organize experiments and statistical analysis. SQLite stores experiment
-metadata, while candidate code and benchmark traces are saved for later analysis.
+## Proposed solution
 
-## Technical decisions and evidence
+The system uses LLaMEA to generate Python optimizer candidates. A candidate
+evaluator executes each implementation against the configured BBOB objective,
+then returns fitness and diagnostic feedback to the evolutionary loop. This
+lets the LLM search over algorithm implementations rather than only tuning the
+parameters of one fixed optimizer. BBOB noise is configurable, so the
+experiment can inspect how candidate behavior changes under noisy conditions.
 
-The BBOB evaluation harness and comparisons with classical optimizers provide
-a basis for examining the generated algorithms. SQLite stores experiment metadata,
-while candidate code and benchmark traces remain available for later analysis.
-The [source repository](https://github.com/Nicola-Ibrahim/AAD_LLM) contains the
-experimental workflow; no performance result is claimed here.
+## System architecture
+
+<ArchitectureDiagram
+  plain
+  alt="LLM Algorithm Design system architecture"
+  caption="Researcher, system and LLM provider."
+>
+  <ProjectArchitectureMap kind="aad" />
+</ArchitectureDiagram>
+
+## Technical implementation and decisions
+
+The repository is notebook-first: notebooks configure campaigns and present
+analysis, while application services coordinate synthesis and benchmark
+trials. The LLaMEA adapter delegates scoring and execution to a candidate
+evaluation service. Candidate code runs through a guarded execution boundary
+against BBOB problems with configurable noise. SQLite stores experiment and
+iteration metadata; candidate source and benchmark traces are persisted as
+artifacts.
+
+Champion algorithms are evaluated separately from synthesis. The benchmark
+workflow runs saved champions and classical baselines, with notebooks used to
+inspect traces and statistical summaries. This separation keeps the
+generation feedback loop distinct from the later comparison protocol. The
+project provides a research workflow; this case study makes no claim about
+which optimizer performs best.
+
+See the [source repository](https://github.com/Nicola-Ibrahim/AAD_LLM) and its
+[architecture documentation](https://github.com/Nicola-Ibrahim/AAD_LLM/blob/main/README.md).
+
+## Animated workflow visualization
+
+<ArchitectureDiagram
+  plain
+  alt="Animated LLM optimizer evolution workflow"
+  caption="Candidate feedback guides the next generation."
+>
+  <ProjectWorkflowDiagram kind="aad" />
+</ArchitectureDiagram>

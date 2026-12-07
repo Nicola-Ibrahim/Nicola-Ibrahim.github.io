@@ -1,10 +1,10 @@
-type Project = {
+export type Project = {
   title: string;
   category: string;
   description: string;
   tags: string[];
   image: string | null;
-  icon: string;
+  icon: 'diagram' | 'brain' | 'network' | 'book' | 'bot' | 'shield';
   demoUrl: string | null;
   githubUrls: { label: string; url: string }[];
   caseStudyUrl: string | null;
@@ -15,13 +15,13 @@ export const projects: Project[] = [
   {
     title: 'Tracing Objectives Backwards',
     category: 'AI / Optimization',
-    description: 'A Python and FastAPI project that searches for possible input settings given a target result. NumPy and SciPy support the search, which other applications can access through an API.',
-    tags: ['Python', 'FastAPI', 'NumPy', 'SciPy', 'Docker'],
+    description: 'A multi-objective inverse-design system that maps desired objective values back to candidate design parameters, with feasibility checks and a FastAPI interface.',
+    tags: ['Python', 'FastAPI', 'PyTorch', 'Multi-objective optimization', 'Docker'],
     image: '/images/projects/trace_engine.png',
-    icon: 'fas fa-diagram-project',
+    icon: 'diagram',
     demoUrl: 'https://tracing-objectives-backwards-frontend.onrender.com/',
     githubUrls: [
-      { label: 'Backend', url: 'https://github.com/Nicola-Ibrahim/Tracing-Objectives-Backwards-backend' },
+      { label: 'Backend', url: 'https://github.com/Nicola-Ibrahim/Tracing-Objectives-Backwards' },
       { label: 'Frontend', url: 'https://github.com/Nicola-Ibrahim/Tracing-Objectives-Backwards-front' },
     ],
     caseStudyUrl: '/projects/tracing-objectives-backwards',
@@ -33,35 +33,35 @@ export const projects: Project[] = [
     description: 'Harnessing LLMs for automated algorithm design: generating and improving Python optimization algorithms, then benchmarking them against classical optimizers on BBOB problems with configurable noise.',
     tags: ['Python', 'LLMs', 'BBOB', 'SQLite'],
     image: null,
-    icon: 'fas fa-brain',
+    icon: 'brain',
     demoUrl: null,
     githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/AAD_LLM' }],
     caseStudyUrl: '/projects/aad-llm',
     note: '',
   },
   {
-    title: 'Developer Platform',
-    category: 'DevOps / Developer platform',
-    description: 'A developer platform for the TOB ecosystem, combining a FastAPI control-plane foundation, resource workers, a Next.js dashboard, reusable CI/CD workflows, and operational documentation. Some delivery and infrastructure work remains in progress.',
-    tags: ['Python', 'FastAPI', 'Next.js', 'Docker', 'GitHub Actions'],
+    title: 'Developers-Hub',
+    category: 'Developer platform',
+    description: 'A self-service platform backend for identity, project access, GitHub integrations, and durable provisioning of temporary PostgreSQL resources. Local Docker provisioning is implemented.',
+    tags: ['Python', 'FastAPI', 'PostgreSQL', 'Docker', 'Open Policy Agent'],
     image: null,
-    icon: 'fas fa-network-wired',
+    icon: 'network',
     demoUrl: null,
-    githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/Devops-Hub' }],
-    caseStudyUrl: null,
+    githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/Developers-Hub' }],
+    caseStudyUrl: '/projects/developers-hub',
     note: '',
   },
   {
     title: 'Document Q&A with RAG',
     category: 'AI / Information retrieval',
-    description: 'An exploration of retrieval-augmented generation (RAG): retrieving relevant document passages to support LLM answers.',
+    description: 'A concept for answering technical document questions by retrieving relevant passages and supplying them to a language model.',
     tags: ['Retrieval', 'LLMs'],
     image: null,
-    icon: 'fas fa-book-open',
+    icon: 'book',
     demoUrl: null,
-    githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/RAG' }],
-    caseStudyUrl: null,
-    note: '',
+    githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/RAG-system' }],
+    caseStudyUrl: '/projects/rag',
+    note: 'Concept only · repository currently empty',
   },
   /* Keep these case studies available; re-enable them when ready to feature them.
   {
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     description: 'A FastAPI prototype for calling several AI providers through one API. Adapters bring their different responses into a common format.',
     tags: ['FastAPI', 'LLM APIs', 'PostgreSQL', 'Docker'],
     image: null,
-    icon: 'fas fa-robot',
+    icon: 'bot',
     demoUrl: null,
     githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/Bot-Chatting' }],
     caseStudyUrl: '/projects/bot-system',
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     description: 'A Django REST Framework project that brings login, JWT handling, and logout into one service for other applications to use.',
     tags: ['Django', 'JWT', 'Python'],
     image: null,
-    icon: 'fas fa-shield-halved',
+    icon: 'shield',
     demoUrl: null,
     githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/User-Authenticator' }],
     caseStudyUrl: '/projects/iam-identity-service',

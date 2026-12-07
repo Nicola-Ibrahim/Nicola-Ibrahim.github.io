@@ -1,3 +1,5 @@
+import { Brain, CloudUpload, Server } from 'lucide-react';
+
 export function AreasOfWorkSection() {
   return (
     <section id="areas-of-work" className="py-24 bg-grid-dark scroll-mt-20">
@@ -9,17 +11,17 @@ export function AreasOfWorkSection() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="glass-card p-8">
-            <i className="fas fa-server text-3xl text-primary mb-6" aria-hidden="true" />
+            <Server className="mb-6 h-8 w-8 text-primary" aria-hidden="true" />
             <h3 className="text-2xl font-bold text-white mb-4">Backend systems</h3>
             <p className="text-gray-400 leading-relaxed">APIs, data flows, and services built with clear interfaces and maintainable code.</p>
           </div>
           <div className="glass-card p-8">
-            <i className="fas fa-brain text-3xl text-secondary mb-6" aria-hidden="true" />
+            <Brain className="mb-6 h-8 w-8 text-secondary" aria-hidden="true" />
             <h3 className="text-2xl font-bold text-white mb-4">ML &amp; AI integration</h3>
             <p className="text-gray-400 leading-relaxed">Connecting models and AI tools to applications, with attention to input data, evaluation, and useful outputs.</p>
           </div>
           <div className="glass-card p-8">
-            <i className="fas fa-cloud-arrow-up text-3xl text-accent mb-6" aria-hidden="true" />
+            <CloudUpload className="mb-6 h-8 w-8 text-accent" aria-hidden="true" />
             <h3 className="text-2xl font-bold text-white mb-4">Cloud &amp; automation</h3>
             <p className="text-gray-400 leading-relaxed">Containerized services and deployment pipelines for repeatable releases.</p>
           </div>
