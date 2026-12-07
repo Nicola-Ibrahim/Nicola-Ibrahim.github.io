@@ -13,15 +13,15 @@ export default function Icon() {
       <div
         style={{
           fontSize: 24,
-          background: '#0a0a0a',
+          background: '#060a12',
           width: '100%',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#ffffff',
+          color: '#f2f4f7',
           borderRadius: 8,
-          border: '1px solid rgba(255, 255, 255, 0.1)',
+          border: '1px solid #435362',
           fontWeight: 900,
         }}
       >

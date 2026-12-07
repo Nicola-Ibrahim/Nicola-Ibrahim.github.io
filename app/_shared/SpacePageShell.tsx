@@ -13,7 +13,7 @@ const scenes: Record<World, string> = {
 
 const links = [
   { href: '/about', label: 'About', id: 'about' },
-  { href: '/projects', label: 'Work', id: 'projects' },
+  { href: '/projects', label: 'Projects', id: 'projects' },
   { href: '/skills', label: 'Skills', id: 'skills' },
   { href: '/contact', label: 'Contact', id: 'contact' },
 ] as const;

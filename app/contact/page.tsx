@@ -5,7 +5,7 @@ import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Find Nicola Ibrahim on GitHub and LinkedIn, or get in touch by email.',
+  description: 'Connect on LinkedIn, explore project source code on GitHub, or send an email.',
 };
 
 export default function ContactPage() {
@@ -16,9 +16,8 @@ export default function ContactPage() {
   ];
   return <PortfolioSubpage planetId="contact">
     <section className={common.hero} aria-labelledby="contact-title">
-      <p className={common.eyebrow}>PROFESSIONAL LINKS</p>
-      <h1 id="contact-title" className={common.title}>Find me online.</h1>
-      <p className={common.intro}>Explore my repositories, connect on LinkedIn, or reach me by email.</p>
+      <h1 id="contact-title" className={common.title}>Get in touch</h1>
+      <p className={common.intro}>Connect with me on LinkedIn, explore my work on GitHub, or reach out by email.</p>
       <div className={styles.links}>{links.map((link, index) => <a key={link.label} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined} className={styles.link}>
         <span className={styles.number}>0{index + 1}</span><strong>{link.label}</strong><span className={styles.detail}>{link.detail}</span><span className={styles.arrow} aria-hidden="true">↗</span>
       </a>)}</div>

@@ -7,66 +7,44 @@ tags: ["Python", "FastAPI", "PyTorch", "Multi-objective optimization", "Docker"]
 
 ## Problem and motivation
 
-Engineering optimization usually maps design parameters to objective values.
-That forward direction answers “what does this design produce?” but leaves a
-second question: “what designs could meet these targets?” In multi-objective
-problems, one target can correspond to several valid designs, so the inverse
-mapping can be one-to-many. A useful design tool must also distinguish a
-plausible target from one that lies outside the observed feasible region.
+Optimization normally maps design parameters to results. Engineers also need
+the reverse: which designs could meet a target? Several designs may produce
+similar results, so an inverse search must return alternatives and check
+whether a target is feasible.
 
 ## Practical use case
 
-An engineer is balancing weight against durability and has target values for
-both. Instead of starting another unconstrained search from scratch, they can
-explore candidate design parameters associated with those objective values,
-then compare alternatives that satisfy the feasibility checks.
+An engineer balances weight and durability and sets a target for both. The
+system identifies candidate parameter sets to compare, instead of requiring a
+new unconstrained search from scratch.
 
 ## Proposed solution
 
-The system maps from objective space back to decision space. It prepares and
-normalizes a target, checks whether it is within observed bounds and close
-enough to the Pareto front, then uses inverse estimators to propose one or
-more candidate designs. The backend documentation describes GPBI and
-generative estimators such as MDNs and CVAEs. When a target is infeasible, the
-system can suggest nearby feasible objectives. Where a ground-truth problem is
-available, a proposed design can also be evaluated and its error inspected.
+The system checks the target against observed bounds and the Pareto front,
+then applies inverse estimators to propose candidate designs. It can suggest
+nearby feasible targets when a request falls outside the observed region. If a
+ground-truth evaluator is available, a candidate can also be tested forward.
 
 ## System architecture
 
-<ArchitectureDiagram
-  plain
-  alt="Tracing Objectives Backwards system architecture"
-  caption="System context with the separate dashboard and optional problem evaluator."
->
+<ArchitectureDiagram plain alt="Tracing Objectives Backwards system context">
   <ProjectArchitectureMap kind="tracing" />
 </ArchitectureDiagram>
 
-The project has a [backend and infrastructure repository](https://github.com/Nicola-Ibrahim/Tracing-Objectives-Backwards) and a separate [frontend repository](https://github.com/Nicola-Ibrahim/Tracing-Objectives-Backwards-front). The frontend talks to the FastAPI API; inverse engines and feasibility checks belong to the backend domain modules.
+The [FastAPI backend](https://github.com/Nicola-Ibrahim/Tracing-Objectives-Backwards) and [Next.js frontend](https://github.com/Nicola-Ibrahim/Tracing-Objectives-Backwards-front) are maintained separately. The dashboard calls the API; numerical and feasibility work stays in backend modules.
 
 ## Technical implementation and decisions
 
-The backend is organized as a modular domain monolith: the API layer
-coordinates separate dataset, modeling, inverse and evaluation modules. The
-repository uses FastAPI for HTTP requests and PyTorch for surrogate and
-generative modeling. Inverse estimators use trained models to propose design
-parameters for target objectives, while feasibility checks compare a target
-with observed objective bounds and the Pareto set. This separates request
-handling from the numerical and domain work.
-
-The frontend is a separate Next.js and TypeScript application organized by
-feature. Its README describes interactive objective and decision-space
-visualizations, candidate exploration and typed communication with the API.
-Deployment configuration and implementation details can change independently
-between the two repositories.
+The backend separates dataset, modeling, inverse and evaluation modules behind
+FastAPI. PyTorch supports surrogate and generative estimators, including
+documented MDN and CVAE approaches. This keeps HTTP request handling separate
+from optimization work. The frontend uses Next.js and TypeScript for target
+entry and objective/decision-space visualizations.
 
 See the backend's [inverse-design pipeline](https://github.com/Nicola-Ibrahim/Tracing-Objectives-Backwards/blob/main/docs/processes/inverse-design-pipeline.md) for the documented target-validation and proposal flow.
 
 ## Animated workflow visualization
 
-<ArchitectureDiagram
-  plain
-  alt="Animated inverse design search workflow"
-  caption="Illustrative search and refinement sequence."
->
+<ArchitectureDiagram plain alt="Illustrative inverse design search workflow">
   <TraceEngineDiagram />
 </ArchitectureDiagram>

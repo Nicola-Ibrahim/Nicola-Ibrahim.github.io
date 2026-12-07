@@ -56,9 +56,9 @@ export default function ProjectArchitectureMap({ kind }: { kind: ProjectKind }) 
   const context = contexts[kind];
 
   return (
-    <div className={styles.context} role="group" aria-label={`${context.system} C4 Level 0 context diagram`}>
+    <div className={styles.context} role="group" aria-label={`${context.system} C4 system context diagram`}>
       <header className={styles.heading}>
-        <p>C4 · Level 0 · System context</p>
+        <p>C4 · System context</p>
         <h3>{context.system}</h3>
       </header>
       <div className={styles.diagram}>

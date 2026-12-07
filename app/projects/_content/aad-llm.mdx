@@ -7,66 +7,43 @@ tags: ["Python", "LLMs", "LLaMEA", "BBOB", "SQLite"]
 
 ## Problem and motivation
 
-Black-box optimization asks for good inputs when the objective can only be
-evaluated by running a function or simulator. Designing an optimizer by hand
-requires choosing its update rules and search behavior, and noisy evaluations
-make those choices harder to compare. This project explores automated
-algorithm design: the language model proposes optimizer implementations, while
-an evaluation loop scores them against a defined problem.
+Black-box optimization evaluates candidates by running a function or simulator.
+Designing an optimizer by hand is difficult, and noisy results make candidates
+harder to compare. This project explores using language models to generate and
+refine optimizer code.
 
 ## Practical use case
 
-Suppose a researcher needs an optimizer for a costly simulation whose output
-contains measurement noise. They can configure a BBOB problem, dimension, noise
-model, evaluation budget and LLM, then run a synthesis campaign. The framework
-records candidate iterations so selected candidates can later be compared with
-classical optimizers under an independent benchmark workflow.
+A researcher configures a noisy BBOB problem, evaluation budget and language
+model, then runs a synthesis campaign. Saved candidates can later be compared
+with classical optimizers.
 
 ## Proposed solution
 
-The system uses LLaMEA to generate Python optimizer candidates. A candidate
-evaluator executes each implementation against the configured BBOB objective,
-then returns fitness and diagnostic feedback to the evolutionary loop. This
-lets the LLM search over algorithm implementations rather than only tuning the
-parameters of one fixed optimizer. BBOB noise is configurable, so the
-experiment can inspect how candidate behavior changes under noisy conditions.
+LLaMEA proposes Python optimizers. The evaluator runs each candidate against
+the configured objective and returns scores and diagnostics to guide the next
+generation. This creates a feedback loop over algorithm implementations
+rather than only tuning one fixed optimizer.
 
 ## System architecture
 
-<ArchitectureDiagram
-  plain
-  alt="LLM Algorithm Design system architecture"
-  caption="Researcher, system and LLM provider."
->
+<ArchitectureDiagram plain alt="LLM Algorithm Design system context">
   <ProjectArchitectureMap kind="aad" />
 </ArchitectureDiagram>
 
 ## Technical implementation and decisions
 
-The repository is notebook-first: notebooks configure campaigns and present
-analysis, while application services coordinate synthesis and benchmark
-trials. The LLaMEA adapter delegates scoring and execution to a candidate
-evaluation service. Candidate code runs through a guarded execution boundary
-against BBOB problems with configurable noise. SQLite stores experiment and
-iteration metadata; candidate source and benchmark traces are persisted as
-artifacts.
-
-Champion algorithms are evaluated separately from synthesis. The benchmark
-workflow runs saved champions and classical baselines, with notebooks used to
-inspect traces and statistical summaries. This separation keeps the
-generation feedback loop distinct from the later comparison protocol. The
-project provides a research workflow; this case study makes no claim about
-which optimizer performs best.
+The notebook-first repository uses application services for synthesis and
+benchmark runs. Candidate evaluation uses BBOB problems with configurable
+noise; SQLite stores experiment metadata and artifacts retain candidate code
+and traces. Independent benchmarking compares saved candidates with classical
+baselines after synthesis, keeping it outside the generation loop.
 
 See the [source repository](https://github.com/Nicola-Ibrahim/AAD_LLM) and its
 [architecture documentation](https://github.com/Nicola-Ibrahim/AAD_LLM/blob/main/README.md).
 
 ## Animated workflow visualization
 
-<ArchitectureDiagram
-  plain
-  alt="Animated LLM optimizer evolution workflow"
-  caption="Candidate feedback guides the next generation."
->
+<ArchitectureDiagram plain alt="Animated LLM optimizer evolution and benchmark workflows">
   <ProjectWorkflowDiagram kind="aad" />
 </ArchitectureDiagram>

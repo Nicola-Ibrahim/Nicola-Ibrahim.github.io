@@ -26,21 +26,21 @@ const diskFragmentShader = `
     float stream = sin(orbit * 32.0 - radius * 15.0 + turbulence);
     float fineStream = sin(orbit * 79.0 - radius * 35.0 - turbulence * 1.8);
     float band = sin(radius * 9.5 + orbit * 3.0);
-    float density = clamp(0.52 + stream * 0.23 + fineStream * 0.11 + band * 0.14, 0.08, 1.0);
+    float density = clamp(0.50 + stream * 0.19 + fineStream * 0.08 + band * 0.11, 0.1, 0.92);
 
     float innerHeat = 1.0 - smoothstep(1.85, 3.65, radius);
     float edge = smoothstep(1.72, 2.02, radius) * (1.0 - smoothstep(5.2, 6.35, radius));
-    float brightSide = 0.58 + 0.42 * smoothstep(-0.35, 0.9, sin(angle + 0.65));
+    float brightSide = 0.56 + 0.42 * smoothstep(-0.35, 0.9, sin(angle + 0.65));
     float innerBand = exp(-pow((radius - 2.12) / 0.32, 2.0));
 
-    vec3 outerColor = vec3(0.015, 0.25, 0.33);
-    vec3 middleColor = vec3(0.21, 0.51, 0.52);
-    vec3 hotColor = vec3(1.0, 0.55, 0.23);
+    vec3 outerColor = vec3(0.055, 0.18, 0.22);
+    vec3 middleColor = vec3(0.34, 0.44, 0.47);
+    vec3 hotColor = vec3(0.98, 0.74, 0.56);
     vec3 color = mix(outerColor, middleColor, 1.0 - smoothstep(2.6, 5.9, radius));
-    color = mix(color, hotColor, pow(innerHeat, 1.7) * 0.88);
-    color += hotColor * innerBand * 0.18;
+    color = mix(color, hotColor, pow(innerHeat, 1.7) * 0.82);
+    color += hotColor * innerBand * 0.24;
 
-    float opacity = edge * density * brightSide * (0.26 + innerHeat * 0.58 + innerBand * 0.15);
+    float opacity = edge * density * brightSide * (0.4 + innerHeat * 0.88 + innerBand * 0.2);
     gl_FragColor = vec4(color, opacity);
   }
 `;
@@ -66,12 +66,12 @@ const lensFragmentShader = `
     // A soft image of the far side of the disk bends over the shadow.
     float arch = 1.30 + 0.59 * (1.0 - reach * reach);
     float offset = y - arch;
-    float glow = exp(-pow(offset / 0.24, 2.0));
-    float filament = exp(-pow(offset / 0.068, 2.0));
+    float glow = exp(-pow(offset / 0.27, 2.0));
+    float filament = exp(-pow(offset / 0.055, 2.0));
     float taper = 1.0 - smoothstep(0.69, 1.0, reach);
     float ripple = 0.82 + 0.18 * sin(x * 12.0 - uTime * 0.7);
-    float alpha = (glow * 0.12 + filament * 0.27) * taper * ripple;
-    vec3 color = mix(vec3(0.16, 0.49, 0.53), vec3(0.91, 0.57, 0.32), 1.0 - reach);
+    float alpha = (glow * 0.18 + filament * 0.4) * taper * ripple;
+    vec3 color = mix(vec3(0.3, 0.46, 0.53), vec3(0.88, 0.69, 0.52), 1.0 - reach);
     gl_FragColor = vec4(color, alpha);
   }
 `;
@@ -102,8 +102,8 @@ const trailFragmentShader = `
     float taper = smoothstep(0.0, 0.15, vProgress) * (1.0 - smoothstep(0.76, 1.0, vProgress));
     float current = pow(max(0.0, sin(vProgress * 19.0 - uTime * 1.45 + vPhase)), 7.0);
     float shimmer = 0.75 + 0.25 * sin(vProgress * 46.0 + uTime * 0.5 + vPhase);
-    vec3 color = mix(vec3(0.03, 0.52, 0.62), vec3(1.0, 0.56, 0.27), vWarmth);
-    float alpha = taper * shimmer * (0.12 + current * 0.42);
+    vec3 color = mix(vec3(0.07, 0.33, 0.38), vec3(0.82, 0.55, 0.36), vWarmth);
+    float alpha = taper * shimmer * (0.1 + current * 0.36);
     gl_FragColor = vec4(color, alpha);
   }
 `;
@@ -133,8 +133,8 @@ const sparkFragmentShader = `
   void main() {
     float radius = length(gl_PointCoord - 0.5) * 2.0;
     float glow = exp(-radius * radius * 5.0);
-    vec3 color = mix(vec3(0.09, 0.74, 0.84), vec3(1.0, 0.66, 0.35), vWarmth);
-    gl_FragColor = vec4(color, glow * vAlpha * 0.55);
+    vec3 color = mix(vec3(0.12, 0.42, 0.46), vec3(0.85, 0.62, 0.42), vWarmth);
+    gl_FragColor = vec4(color, glow * vAlpha * 0.38);
   }
 `;
 
@@ -243,7 +243,7 @@ export default function BlackholeCanvas() {
     blackHole.add(disk);
 
     // Spiral paths are fixed in 3D; moving highlights make gas appear to flow inward.
-    const flowGeometry = makeFlowGeometry(window.innerWidth < 768 ? 18 : 32, 140);
+    const flowGeometry = makeFlowGeometry(window.innerWidth <= 720 ? 12 : 22, 120);
     const flowGroup = new THREE.Group();
     flowGroup.rotation.copy(disk.rotation);
     const trailMaterial = new THREE.ShaderMaterial({
@@ -283,7 +283,7 @@ export default function BlackholeCanvas() {
     lens.position.z = 1.55;
     blackHole.add(lens);
 
-    const starCount = window.innerWidth < 768 ? 500 : 1100;
+    const starCount = window.innerWidth <= 720 ? 160 : 460;
     const starGeometry = new THREE.BufferGeometry();
     const starPositions = new Float32Array(starCount * 3);
     for (let index = 0; index < starCount; index++) {
@@ -292,7 +292,7 @@ export default function BlackholeCanvas() {
       starPositions[index * 3 + 2] = -10 - Math.random() * 20;
     }
     starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-    const starMaterial = new THREE.PointsMaterial({ color: 0xb6d8db, size: 0.075, transparent: true, opacity: 0.55 });
+    const starMaterial = new THREE.PointsMaterial({ color: 0xb6d8db, size: 0.07, transparent: true, opacity: 0.42 });
     scene.add(new THREE.Points(starGeometry, starMaterial));
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -308,9 +308,14 @@ export default function BlackholeCanvas() {
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
-      const compactViewport = width < 640;
-      blackHole.position.set(compactViewport ? 0 : width > 1024 ? -7.3 : -3.1, 0, 0);
-      blackHole.scale.setScalar(compactViewport ? THREE.MathUtils.clamp(width / 980, 0.32, 0.46) : width > 1024 ? 0.86 : 0.53);
+      const compactViewport = width <= 720;
+      const scale = compactViewport
+        ? THREE.MathUtils.clamp(Math.min(width / 390, height / 428) * 1.12, 0.7, 1.12)
+        : width > 1024
+          ? THREE.MathUtils.clamp(Math.min(width / 1700, height / 850), 0.7, 0.95)
+          : THREE.MathUtils.clamp(Math.min(width / 1450, height / 720), 0.46, 0.62);
+      blackHole.position.set(compactViewport ? 0 : width > 1024 ? -4.8 : -3.1, 0, 0);
+      blackHole.scale.setScalar(scale);
       renderer.render(scene, camera);
     };
 
@@ -343,8 +348,11 @@ export default function BlackholeCanvas() {
       cancelAnimationFrame(frameId);
       window.removeEventListener('pointermove', handlePointerMove);
       if (motionQuery.matches) {
-        renderer.render(scene, camera);
+        container.dataset.renderMode = 'static';
+        renderer.domElement.style.visibility = 'hidden';
       } else {
+        container.dataset.renderMode = 'webgl';
+        renderer.domElement.style.visibility = '';
         lastFrame = 0;
         window.addEventListener('pointermove', handlePointerMove, { passive: true });
         frameId = requestAnimationFrame(animate);

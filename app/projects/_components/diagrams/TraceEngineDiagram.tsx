@@ -1,73 +1,57 @@
 import styles from './TraceEngineDiagram.module.css';
 
-const searchPoints = [
-  [50, 45], [76, 118], [112, 82], [144, 140], [170, 39],
-  [205, 107], [238, 64], [268, 147], [304, 92], [332, 42],
-  [365, 122], [418, 105], [453, 146],
-];
+const paretoPoints = [[48,158],[68,130],[89,113],[112,99],[136,84],[161,76],[186,65],[211,55],[238,46],[263,34]];
+const candidates = [[72,136],[119,101],[165,75],[208,59],[250,42]];
 
 export default function TraceEngineDiagram() {
   return (
-    <div className={styles.workflow} aria-label="Animated inverse design workflow diagram">
-      <div className={styles.heading}>
+    <div className={styles.workflow} role="group" aria-label="Illustrative inverse design workflow diagram from objective-space target to multiple candidate designs">
+      <header className={styles.heading}>
         <div>
-          <p className={styles.eyebrow}>Inverse design workflow</p>
-          <h3>From a target to possible settings</h3>
+          <p className={styles.eyebrow}>Inverse design workflow · illustrative</p>
+          <h3>From target objectives to candidate designs</h3>
         </div>
-        <p className={styles.tools}>Python · NumPy · SciPy</p>
-      </div>
+        <p className={styles.tools}>Check feasibility, then map back to decision space.</p>
+      </header>
 
       <div className={styles.flow}>
-        <section className={styles.side} aria-labelledby="trace-input-title">
-          <span className={styles.number}>01 / Input</span>
-          <h4 id="trace-input-title">Target outcome</h4>
-          <p>Start with the result the design needs to reach.</p>
-          <span className={styles.example}>Desired result</span>
-        </section>
-
-        <div className={styles.connector} aria-hidden="true" />
-
-        <section className={styles.solver} aria-labelledby="trace-solver-title">
-          <div className={styles.solverHeading}>
-            <div>
-              <span className={styles.number}>02 / Solver</span>
-              <h4 id="trace-solver-title">Search and refine</h4>
-            </div>
-            <span className={styles.visualLabel}>Illustrative search space</span>
-          </div>
-
-          <div className={styles.searchField}>
-            <svg viewBox="0 0 500 180" aria-hidden="true" focusable="false">
+        <section className={styles.spacePanel} aria-labelledby="trace-objectives-title">
+          <div className={styles.panelTitle}><span>01</span><h4 id="trace-objectives-title">Objective space</h4></div>
+          <p>Choose a target outcome and compare it with the observed Pareto front.</p>
+          <div className={styles.plot}>
+            <svg viewBox="0 0 300 190" role="img" aria-label="Illustrative Pareto front with a selected target objective">
               <defs>
-                <pattern id="trace-engine-grid" width="25" height="25" patternUnits="userSpaceOnUse">
-                  <path d="M25 0H0V25" fill="none" stroke="#3c5363" strokeWidth="0.7" opacity="0.35" />
-                </pattern>
+                <pattern id="trace-objective-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#46606b" strokeWidth=".7" opacity=".38" /></pattern>
               </defs>
-              <rect width="500" height="180" fill="url(#trace-engine-grid)" />
-              <path d="M38 152 C100 155 94 82 165 106 S240 152 286 110 S342 72 402 54" className={styles.routeBase} />
-              <path d="M38 152 C100 155 94 82 165 106 S240 152 286 110 S342 72 402 54" className={styles.routeMotion} />
-              {searchPoints.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3" className={styles.point} />)}
-              <circle cx="38" cy="152" r="7" className={styles.startPoint} />
-              <circle cx="402" cy="54" r="13" className={styles.targetRing} />
-              <circle cx="402" cy="54" r="5" className={styles.targetPoint} />
+              <rect x="34" y="16" width="242" height="145" fill="url(#trace-objective-grid)" />
+              <path d="M34 16V161H276" className={styles.axis} />
+              <text x="38" y="13" className={styles.axisLabel}>Objective 2</text><text x="218" y="179" className={styles.axisLabel}>Objective 1</text>
+              <path d="M48 158C71 125 96 107 126 88S190 60 263 34" className={styles.pareto} />
+              {paretoPoints.map(([x,y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3" className={styles.frontPoint} />)}
+              <circle cx="161" cy="76" r="12" className={styles.targetHalo} />
+              <circle cx="161" cy="76" r="5" className={styles.targetPoint} />
+              <text x="172" y="72" className={styles.targetLabel}>Selected target</text>
             </svg>
           </div>
-
-          <div className={styles.steps} aria-label="Solver steps">
-            <span>Prepare target</span><span aria-hidden="true">→</span>
-            <span>Search candidates</span><span aria-hidden="true">→</span>
-            <span>Check constraints</span>
-          </div>
-          <p className={styles.refine}>Refine the search when a candidate does not fit.</p>
+          <div className={styles.feasibility}><span aria-hidden="true">✓</span><strong>Feasibility check</strong><small>Observed range + Pareto proximity</small></div>
         </section>
 
-        <div className={styles.connector} aria-hidden="true" />
+        <div className={styles.inverseBridge} aria-hidden="true"><span>Inverse mapping</span><b>→</b></div>
 
-        <section className={styles.side} aria-labelledby="trace-output-title">
-          <span className={styles.number}>03 / Output</span>
-          <h4 id="trace-output-title">Possible settings</h4>
-          <p>Return feasible combinations or a nearby option.</p>
-          <span className={styles.example}>Candidate inputs</span>
+        <section className={styles.spacePanel} aria-labelledby="trace-decisions-title">
+          <div className={styles.panelTitle}><span>02</span><h4 id="trace-decisions-title">Decision space</h4></div>
+          <p>Inverse estimators propose more than one design that may reach the target.</p>
+          <div className={`${styles.plot} ${styles.decisionPlot}`}>
+            <svg viewBox="0 0 300 190" role="img" aria-label="Illustrative candidate design parameters returned by the inverse mapping">
+              <defs><pattern id="trace-decision-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#46606b" strokeWidth=".7" opacity=".38" /></pattern></defs>
+              <rect x="34" y="16" width="242" height="145" fill="url(#trace-decision-grid)" />
+              <path d="M34 16V161H276" className={styles.axis} />
+              <text x="38" y="13" className={styles.axisLabel}>Parameter B</text><text x="222" y="179" className={styles.axisLabel}>Parameter A</text>
+              <path d="M70 142C111 116 145 100 171 78S220 51 254 38" className={styles.mapping} />
+              {candidates.map(([x,y], index) => <g key={`${x}-${y}`}><circle cx={x} cy={y} r={index === 2 ? 7 : 5} className={index === 2 ? styles.candidateChosen : styles.candidate} /><text x={x + 8} y={y + 3} className={styles.candidateLabel}>C{index + 1}</text></g>)}
+            </svg>
+          </div>
+          <div className={styles.validation}><span>Optional</span><p>Forward-check a candidate or suggest a nearby feasible target.</p></div>
         </section>
       </div>
     </div>

@@ -1,30 +1,30 @@
 /* Reading colors are scoped to the roadmap and shared by MDX elements. */
 .roadmap-article {
-  --tw-prose-body: #c8d2d7;
-  --tw-prose-headings: #e8eef0;
-  --tw-prose-lead: #c8d2d7;
-  --tw-prose-links: #bdd5d3;
-  --tw-prose-bold: #d7e0e3;
-  --tw-prose-counters: #adbdc4;
-  --tw-prose-bullets: #91a3ab;
-  --tw-prose-hr: #45515b;
-  --tw-prose-quotes: #c8d2d7;
-  --tw-prose-quote-borders: #8faeae;
-  --tw-prose-captions: #aebdc4;
-  --tw-prose-code: #dce6e8;
-  --tw-prose-th-borders: #45515b;
-  --tw-prose-td-borders: #39454e;
-  color: #c8d2d7;
+  --tw-prose-body: var(--space-body);
+  --tw-prose-headings: var(--space-ink);
+  --tw-prose-lead: var(--space-body);
+  --tw-prose-links: var(--space-accent);
+  --tw-prose-bold: var(--space-ink);
+  --tw-prose-counters: var(--space-muted);
+  --tw-prose-bullets: var(--space-muted);
+  --tw-prose-hr: var(--space-border);
+  --tw-prose-quotes: var(--space-body);
+  --tw-prose-quote-borders: var(--space-accent);
+  --tw-prose-captions: var(--space-muted);
+  --tw-prose-code: var(--space-ink);
+  --tw-prose-th-borders: var(--space-border);
+  --tw-prose-td-borders: color-mix(in srgb,var(--space-border) 72%,transparent);
+  color: var(--space-body);
 }
 
 .roadmap-article a {
-  color: #bdd5d3;
-  text-decoration-color: #789795;
+  color: var(--space-accent);
+  text-decoration-color: var(--space-muted);
   text-underline-offset: 3px;
 }
 
 .roadmap-article a:hover {
-  color: #e2eeed;
+  color: var(--space-ink);
 }
 
 /* Code blocks in roadmap MDX */
@@ -68,7 +68,7 @@
 }
 
 html.dark [data-rehype-pretty-code-figure] [data-line]::before {
-  background-color: #171e26;
+  background-color: var(--space-panel);
 }
 
 html.dark [data-rehype-pretty-code-figure] [data-line]::after {

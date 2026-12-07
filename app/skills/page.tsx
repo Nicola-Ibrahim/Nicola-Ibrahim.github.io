@@ -20,16 +20,15 @@ const skillIcons = {
 
 export const metadata: Metadata = {
   title: 'Skills',
-  description: 'Tools used across backend development, data, delivery workflows, frontend work, and AI projects.',
+  description: 'Technologies and engineering practices used to design, build, and deploy software systems.',
 };
 
 export default function SkillsPage() {
   return <PortfolioSubpage planetId="skills">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" precedence="default" />
     <section className={common.hero} aria-labelledby="skills-title">
-      <p className={common.eyebrow}>TECHNICAL FOCUS</p>
-      <h1 id="skills-title" className={common.title}>Tools I use to<br /> build software.</h1>
-      <p className={common.intro}>Backend development is the core focus, supported by delivery workflows and practical AI work.</p>
+      <h1 id="skills-title" className={common.title}>Technical skills</h1>
+      <p className={common.intro}>Technologies and engineering practices I use to design, build, and deploy software systems.</p>
       <div className={styles.domains}>{skillGroups.map(domain => <div key={domain.title} className={styles.domain}>
         <span className={styles.accent} aria-hidden="true" />
         <h2>{domain.title}</h2>

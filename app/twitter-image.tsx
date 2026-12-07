@@ -15,7 +15,7 @@ export default async function Image() {
     (
       <div
         style={{
-          background: '#030912',
+          background: '#060a12',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -23,14 +23,14 @@ export default async function Image() {
           alignItems: 'center',
           justifyContent: 'center',
           fontFamily: 'sans-serif',
-          borderTop: '20px solid #7ce8dd',
+          borderTop: '20px solid #8cb5c5',
         }}
       >
         <div
           style={{
             fontSize: 90,
             fontWeight: 900,
-            color: '#ffffff',
+            color: '#f2f4f7',
             marginBottom: 20,
             letterSpacing: '-0.05em',
           }}
@@ -41,7 +41,7 @@ export default async function Image() {
           style={{
             fontSize: 32,
             fontWeight: 500,
-            color: '#a8bccb',
+            color: '#a8b5c4',
             textTransform: 'uppercase',
             letterSpacing: '0.2em',
           }}

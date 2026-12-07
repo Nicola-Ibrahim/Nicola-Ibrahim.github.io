@@ -16,14 +16,13 @@ export default function HomePage() {
 
         <div className={styles.content}>
           <p className={styles.eyebrow}>SOFTWARE ENGINEER</p>
-          <h1 id="home-title" className={styles.title}>Nicola<br /> Ibrahim.</h1>
+          <h1 id="home-title" className={styles.title} aria-label="Nicola Ibrahim."><span>Nicola</span><span>Ibrahim.</span></h1>
           <p className={styles.description}>
-            I design backend services, develop software platforms, and explore practical applications of AI.
+            Backend systems, software architecture,<br />and applied AI.
           </p>
           <nav className={styles.actions} aria-label="Explore the portfolio">
             <TransitionLink href="/about" className={styles.primaryAction}>Explore portfolio <span aria-hidden="true">↗</span></TransitionLink>
           </nav>
-          <p className={styles.signature}>DESIGN&nbsp; / &nbsp;ENGINEERING&nbsp; / &nbsp;EXPERIMENTATION</p>
         </div>
 
       </section>

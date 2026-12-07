@@ -15,7 +15,7 @@ export default async function Image() {
     (
       <div
         style={{
-          background: '#030912',
+          background: '#060a12',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -23,7 +23,7 @@ export default async function Image() {
           alignItems: 'center',
           justifyContent: 'center',
           fontFamily: 'sans-serif',
-          border: '10px solid #102637',
+          border: '10px solid #111b28',
         }}
       >
         <div
@@ -34,14 +34,14 @@ export default async function Image() {
             width: 80,
             height: 80,
             borderRadius: '50%',
-            background: 'rgba(124, 232, 221, 0.1)',
+            background: 'rgba(140, 181, 197, 0.1)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: 40,
             color: '#fff',
             fontWeight: 900,
-            border: '2px solid #7ce8dd',
+            border: '2px solid #8cb5c5',
           }}
         >
           NI
@@ -58,7 +58,7 @@ export default async function Image() {
             style={{
               fontSize: 72,
               fontWeight: 900,
-              color: '#ffffff',
+              color: '#f2f4f7',
               marginBottom: 20,
               letterSpacing: '-0.05em',
             }}
@@ -69,7 +69,7 @@ export default async function Image() {
             style={{
               fontSize: 32,
               fontWeight: 500,
-              color: '#a8bccb',
+              color: '#a8b5c4',
               textTransform: 'uppercase',
               letterSpacing: '0.2em',
             }}
@@ -83,7 +83,7 @@ export default async function Image() {
             bottom: 40,
             right: 40,
             fontSize: 24,
-            color: '#7ce8dd',
+            color: '#8cb5c5',
             fontWeight: 700,
           }}
         >
