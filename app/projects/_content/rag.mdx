@@ -7,61 +7,42 @@ tags: ["Retrieval-augmented generation", "Embeddings", "LLMs"]
 
 ## Problem and motivation
 
-A language model's built-in knowledge may not include a team's current
-technical documents, and asking it to answer without evidence can produce
-unsupported details. Retrieval-augmented generation (RAG) addresses this by
-finding relevant external passages at query time and giving them to the model
-as context. Retrieval can still miss useful material or return noisy evidence,
-so it supports grounding rather than guaranteeing a correct answer.
+A language model may not know a team's current technical documents.
+Retrieval-augmented generation (RAG) finds relevant passages and supplies them
+as context, helping ground an answer in source material without guaranteeing
+that retrieval or generation is correct.
 
 ## Practical use case
 
-A developer asks, “Which configuration value enables the local database
-provider?” A document Q&A system could search the project's technical guides,
-select passages about provider configuration, and ask a language model to
-answer from those passages with links or source references.
+A developer asks which setting enables a local database provider. A document
+Q&A tool could find the relevant guide passages and return an answer with
+references to those sources.
 
 ## Proposed solution
 
-The proposed design has two pipelines. During ingestion, documents are
-parsed, split into chunks, embedded and stored in a vector index with source
-metadata. During a query, the question is embedded, related chunks are
-retrieved, and those passages are assembled into context for answer
-generation. The answer should retain references to the source passages so a
-reader can check the evidence.
+The concept has two pipelines. Ingestion parses documents, chunks the text,
+creates embeddings and stores them with source metadata. A question is
+embedded and matched against the shared index; retrieved passages become
+context for an answer with source references.
 
 ## System architecture
 
-<ArchitectureDiagram
-  plain
-  alt="Conceptual document question answering architecture"
-  caption="Concept only; no implementation is available."
->
+<ArchitectureDiagram plain alt="Conceptual document question answering system context">
   <ProjectArchitectureMap kind="rag" />
 </ArchitectureDiagram>
 
 ## Technical implementation and decisions
 
-This is a concept, not a verified implementation. The public
-[RAG-system repository](https://github.com/Nicola-Ibrahim/RAG-system) is
-currently empty. No document parser, chunking strategy, embedding model,
-vector store, language model provider, API or interface is claimed as
-implemented. Those choices should be made and evaluated against the source
-documents and questions the system is intended to support.
+This is a concept project. The public [RAG-system repository](https://github.com/Nicola-Ibrahim/RAG-system)
+is empty; no parser, embedding model, vector store, API or interface is
+claimed as implemented.
 
-The design keeps ingestion separate from question answering so documents can
-be indexed independently and queries can reuse the resulting index. Chunk
-metadata should preserve document identity and locations for citations. The
-retrieval and generation stages should be assessed separately because a
-relevant answer depends both on finding suitable passages and using them
-faithfully.
+No implementation stack has been selected. Separate ingestion would let
+queries reuse the index, while source metadata could support citations.
+Retrieval quality and answer faithfulness would need separate evaluation.
 
 ## Animated workflow visualization
 
-<ArchitectureDiagram
-  plain
-  alt="Conceptual animated RAG ingestion and question answering workflows"
-  caption="Planned ingestion and question pipelines."
->
+<ArchitectureDiagram plain alt="Conceptual document ingestion and RAG question answering workflow">
   <ProjectWorkflowDiagram kind="rag" />
 </ArchitectureDiagram>

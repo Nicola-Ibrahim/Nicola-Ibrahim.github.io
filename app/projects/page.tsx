@@ -4,8 +4,8 @@ import { ProjectsSection } from './_components/WorkSections';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Work',
-  description: 'Projects across backend development, optimization, data, AI integration, and deployment.',
+  title: 'Projects',
+  description: 'Selected projects in backend engineering, software architecture, optimization, and applied AI.',
 };
 
 export default function ProjectsPage() {

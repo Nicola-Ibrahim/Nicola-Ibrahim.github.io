@@ -9,7 +9,7 @@ test('homepage navigation works with keyboard and browser history', async ({ pag
   await explore.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/about\/?$/);
-  await expect(page.getByRole('heading', { name: 'A little about me' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'About me' })).toBeVisible();
 
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
@@ -30,6 +30,17 @@ test('mobile home scene sits above readable introduction and controls', async ({
   expect(canvasBox!.y + canvasBox!.height).toBeLessThanOrEqual(headingBox!.y);
   await expect(heading).toBeVisible();
   await expect(page.getByRole('link', { name: /Explore portfolio/ })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 568 });
+  const shortPortraitButton = await page.getByRole('link', { name: /Explore portfolio/ }).boundingBox();
+  expect(shortPortraitButton).not.toBeNull();
+  expect(shortPortraitButton!.y + shortPortraitButton!.height).toBeLessThanOrEqual(568);
+
+  await page.setViewportSize({ width: 844, height: 390 });
+  const landscapeButton = await page.getByRole('link', { name: /Explore portfolio/ }).boundingBox();
+  expect(landscapeButton).not.toBeNull();
+  expect(landscapeButton!.y + landscapeButton!.height).toBeLessThanOrEqual(390);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test('black hole loading avoids a fallback flash and fallback animation needs no image', async ({ page }) => {
@@ -94,24 +105,35 @@ test('featured case studies export their shared sections and diagrams', async ({
     for (const section of sections) {
       await expect(page.getByRole('heading', { name: section, exact: true })).toBeVisible();
     }
-    await expect(page.locator('[aria-label*="C4 Level 0"]')).toBeVisible();
-    await expect(page.locator('[aria-label*="workflow diagram"]')).toBeVisible();
-    const architectureMotion = await page.locator('[aria-label*="C4 Level 0"]').evaluate(element => {
+    await expect(page.locator('[aria-label*="C4 system context diagram"]')).toBeVisible();
+    await expect(page.locator('[role="group"][aria-label*="workflow"]')).toBeVisible();
+    const architectureMotion = await page.locator('[aria-label*="C4 system context diagram"]').evaluate(element => {
       const connection = element.querySelector('[class*="connection"]');
       return connection ? getComputedStyle(connection, '::after').animationName : 'missing';
     });
     expect(architectureMotion).toBe('none');
 
-    if (project.route !== '/projects/tracing-objectives-backwards') {
-      const workflowMotion = await page.locator('[aria-label*="animated workflow diagram"] li').first()
-        .evaluate(element => getComputedStyle(element, '::before').animationName);
-      expect(workflowMotion).toBe('none');
-    }
+    const workflow = page.locator('[role="group"][aria-label*="workflow"]').first();
+    const workflowMotion = await workflow.evaluate(element => {
+      const readAnimation = (selector: string, pseudo = '') => {
+        const target = element.querySelector(selector);
+        return target ? getComputedStyle(target, pseudo).animationName : 'none';
+      };
+      return [
+        readAnimation('[class*="targetHalo"]'),
+        readAnimation('[class*="mapping"]'),
+        readAnimation('[class*="loop"] path'),
+        readAnimation('[class*="orbitPacket"]'),
+        readAnimation('[class*="asyncLink"] svg'),
+        readAnimation('[class*="stage"]', '::before'),
+      ];
+    });
+    expect(workflowMotion.every(name => name === 'none')).toBe(true);
 
     await page.setViewportSize({ width: 390, height: 844 });
     const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(horizontalOverflow, `${project.route} mobile horizontal overflow`).toBeLessThanOrEqual(0);
-    await expect(page.locator('[aria-label*="C4 Level 0"]')).toBeVisible();
+    await expect(page.locator('[aria-label*="C4 system context diagram"]')).toBeVisible();
     await page.setViewportSize({ width: 1280, height: 800 });
   }
 });

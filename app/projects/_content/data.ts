@@ -30,7 +30,7 @@ export const projects: Project[] = [
   {
     title: 'LLM Algorithm Design',
     category: 'AI / Optimization research',
-    description: 'Harnessing LLMs for automated algorithm design: generating and improving Python optimization algorithms, then benchmarking them against classical optimizers on BBOB problems with configurable noise.',
+    description: 'A research framework that uses language models and evolutionary feedback to design optimization algorithms for noisy black-box problems.',
     tags: ['Python', 'LLMs', 'BBOB', 'SQLite'],
     image: null,
     icon: 'brain',
@@ -42,7 +42,7 @@ export const projects: Project[] = [
   {
     title: 'Developers-Hub',
     category: 'Developer platform',
-    description: 'A self-service platform backend for identity, project access, GitHub integrations, and durable provisioning of temporary PostgreSQL resources. Local Docker provisioning is implemented.',
+    description: 'An internal developer platform for project access, identity, GitHub integrations, and self-service provisioning through a modular backend.',
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'Docker', 'Open Policy Agent'],
     image: null,
     icon: 'network',
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     demoUrl: null,
     githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/RAG-system' }],
     caseStudyUrl: '/projects/rag',
-    note: 'Concept only · repository currently empty',
+    note: 'Concept project',
   },
   /* Keep these case studies available; re-enable them when ready to feature them.
   {

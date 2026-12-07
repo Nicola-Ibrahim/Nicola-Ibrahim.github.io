@@ -6,7 +6,7 @@ import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'A little about my background, education, and the kind of software I like building.',
+  description: 'Backend software engineering, system architecture, and applied AI.',
 };
 
 export default function AboutPage() {

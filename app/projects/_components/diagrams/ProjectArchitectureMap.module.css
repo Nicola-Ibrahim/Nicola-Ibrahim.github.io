@@ -1,9 +1,9 @@
 .context { width:100%; color:#eef6f7; font-family:var(--font-inter),sans-serif; }
-.heading { padding:8px 10px 17px; border-bottom:1px solid rgba(149,190,198,.2); }
+.heading { padding:8px 10px 17px; border-bottom:1px solid var(--space-border); }
 .heading p { margin:0; color:#63d9d0; font:600 .64rem/1.5 var(--font-mono),monospace; letter-spacing:.1em; text-transform:uppercase; }
 .heading h3 { margin:7px 0 0; color:#f3fbfb; font-size:clamp(1.15rem,2.2vw,1.55rem); font-weight:700; letter-spacing:-.03em; }
 .diagram { display:grid; grid-template-columns:minmax(145px,1fr) minmax(72px,.58fr) minmax(230px,1.6fr) minmax(72px,.58fr) minmax(180px,1.25fr); align-items:center; gap:10px; padding:24px 0 8px; }
-.node { min-width:0; padding:15px; border:1px solid rgba(99,217,208,.42); border-radius:9px; background:#101923; }
+.node { min-width:0; padding:15px; border:1px solid rgba(99,217,208,.42); border-radius:var(--space-radius); background:var(--space-panel); }
 .node>span { display:block; margin-bottom:7px; color:#67d3cc; font:600 .65rem/1.4 var(--font-mono),monospace; letter-spacing:.08em; text-transform:uppercase; }
 .node h4 { margin:0 0 6px; color:#f1f8f8; font-size:.98rem; line-height:1.35; }
 .node p { margin:0; color:#aabdc6; font-size:.8rem; line-height:1.45; }

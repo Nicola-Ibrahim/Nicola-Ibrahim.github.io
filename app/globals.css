@@ -2,6 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --space-bg: #030912;
+  --space-panel: #101923;
+  --space-panel-raised: #13212b;
+  --space-ink: #eaf2f4;
+  --space-muted: #aebfc8;
+  --space-border: rgba(149, 190, 198, 0.22);
+  --space-teal: #75c9c4;
+  --space-amber: #d3a171;
+  --space-radius: 10px;
+  --space-content-width: 1270px;
+}
+
 @layer base {
   body {
     @apply bg-dark text-light font-sans antialiased overflow-x-hidden;

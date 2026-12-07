@@ -7,69 +7,47 @@ tags: ["Python", "FastAPI", "PostgreSQL", "Docker", "Open Policy Agent"]
 
 ## Problem and motivation
 
-Development teams often repeat setup work for project access, integrations and
-short-lived infrastructure. An internal developer platform can expose those
-capabilities through a self-service control plane while keeping authorization
-and operational state in one place. Long-running provisioning also needs a
-durable boundary: a request should not hold a database transaction open while
-external effects run.
+Teams repeat work to manage project access, integrations and short-lived
+infrastructure. A self-service control plane brings these tasks behind a
+consistent API. Long-running provisioning also needs durable state without
+keeping a database transaction open during external work.
 
 ## Practical use case
 
-A developer needs a temporary PostgreSQL database for an integration test.
-They submit a project-scoped request. The platform authenticates the user,
-checks current membership and provisioning policy, records the operation, and
-lets a worker create the local database. The developer can then read the
-operation and resource status through an authorized API request.
+A developer requests a temporary PostgreSQL database for an integration test.
+The platform checks access, records the request, provisions the local resource
+asynchronously and exposes its status through an authorized API read.
 
 ## Proposed solution
 
-Developers-Hub is a self-service platform backend built as a Python modular
-monolith. Identity owns accounts, credentials, sessions and authentication;
-Platform owns projects, memberships, integrations, delivery views and
-resources. Open Policy Agent evaluates business-action policies, while
-project and repository roles provide access boundaries. A transactional
-outbox and durable worker processes separate committed control-plane state
-from asynchronous provider work.
+Developers-Hub is a Python modular monolith. Identity handles accounts and
+authentication; Platform handles projects, memberships, integrations and
+resources. OPA evaluates policy, while a transactional outbox and worker
+separate committed requests from provider operations.
 
 ## System architecture
 
-<ArchitectureDiagram
-  plain
-  alt="Developers-Hub system architecture"
-  caption="Backend system context and external integrations."
->
+<ArchitectureDiagram plain alt="Developers-Hub system context">
   <ProjectArchitectureMap kind="developers-hub" />
 </ArchitectureDiagram>
 
 ## Technical implementation and decisions
 
-The API uses FastAPI, PostgreSQL, SQLAlchemy and Dishka to assemble the
-application and its dependencies. Identity and Platform share a control-plane
-database but keep separate domain responsibilities. OPA supplies policy
-decisions; project roles and connected-repository roles remain distinct.
-GitHub connectors support repository access, and the platform reads or
-dispatches GitHub Actions and deployment operations through GitHub rather
-than running CI/CD itself.
+FastAPI, PostgreSQL, SQLAlchemy and Dishka support the modular backend.
+Identity and Platform share PostgreSQL while keeping separate domain
+responsibilities. OPA supplies policy decisions; GitHub integrations connect
+to repositories and Actions, while CI/CD runs through GitHub itself.
 
-For resource provisioning, the API records a durable operation and outbox
-intent in PostgreSQL. Separate workers claim and execute long-running work,
-then persist the outcome so operations can be retried or reconciled. The
-implemented resource provider provisions local PostgreSQL resources through
-Docker. Cloud provisioning and SSE-based progress delivery are not current
-application capabilities; infrastructure files describe possible hosting
-targets and do not establish a production deployment.
+The API commits the resource operation and outbox intent together. Workers
+process durable work and persist results for retry or reconciliation. The
+implemented provider creates local PostgreSQL resources through Docker. Cloud
+provisioning and SSE progress delivery are not implemented.
 
-The frontend is maintained outside this repository. See the [Developers-Hub
-repository](https://github.com/Nicola-Ibrahim/Developers-Hub) and its
-[architecture deep dive](https://github.com/Nicola-Ibrahim/Developers-Hub/blob/main/docs/architecture.md).
+See the [Developers-Hub repository](https://github.com/Nicola-Ibrahim/Developers-Hub)
+and [architecture deep dive](https://github.com/Nicola-Ibrahim/Developers-Hub/blob/main/docs/architecture.md).
 
 ## Animated workflow visualization
 
-<ArchitectureDiagram
-  plain
-  alt="Animated temporary PostgreSQL provisioning workflow"
-  caption="Local Docker-backed provisioning sequence."
->
+<ArchitectureDiagram plain alt="Animated temporary PostgreSQL provisioning workflow">
   <ProjectWorkflowDiagram kind="developers-hub" />
 </ArchitectureDiagram>
