@@ -16,7 +16,7 @@ export function Header() {
               <Compass className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-bold tracking-tight text-white sm:text-base">Roadmaps</p>
+              <p className="text-sm font-bold tracking-tight text-light sm:text-base">Roadmaps</p>
               <p className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:block">Engineering field guide</p>
             </div>
           </Link>

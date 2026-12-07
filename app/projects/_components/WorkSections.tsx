@@ -60,16 +60,16 @@ function ProjectPreview({ project }: { project: Project }) {
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="py-16 md:py-20 bg-dark-lighter scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="mb-14">
+    <section id="projects" className="py-12 md:py-16 bg-dark-lighter scroll-mt-20">
+      <div className="w-full">
+        <div className="mb-10">
           <h1 className="text-page font-semibold mb-4">Projects</h1>
           <p className="text-copy text-gray-400 max-w-[68ch]">Selected projects in backend engineering, software architecture, optimization, and applied AI.</p>
         </div>
-        <div className="space-y-20 lg:space-y-28">
+        <div className="space-y-14 lg:space-y-20">
           {projects.map((project, index) => {
             return (
-            <article key={project.title} className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center" aria-labelledby={`project-${index}`}>
+            <article key={project.title} className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" aria-labelledby={`project-${index}`}>
                 <div className="browser-frame aspect-video">
                 {project.image ? (
                   <img
@@ -91,7 +91,7 @@ export function ProjectsSection() {
                   {project.note && <p className="mb-4 text-sm font-semibold text-gray-300">{project.note}</p>}
                 <p className="text-copy text-gray-400 mb-6 leading-[var(--line-body)] max-w-[68ch]">{project.description}</p>
                 <div className="flex flex-wrap gap-3 mb-10">
-                  {project.tags.map(tag => <span key={tag} className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-label font-medium text-gray-300">{tag}</span>)}
+                  {project.tags.map(tag => <span key={tag} className="max-w-full break-words px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-label font-medium text-gray-300">{tag}</span>)}
                 </div>
                 {(project.caseStudyUrl || project.demoUrl) && <div className="flex flex-wrap gap-3">
                   {project.caseStudyUrl && <TransitionLink href={project.caseStudyUrl} className="btn-primary inline-flex items-center">View case study <ArrowRight className="ml-3 h-4 w-4" aria-hidden="true" /></TransitionLink>}

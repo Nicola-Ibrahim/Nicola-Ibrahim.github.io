@@ -1,4 +1,4 @@
-.hero { max-width:760px; min-height:0; padding:64px 10px 48px; }
+.hero { width:100%; max-width:760px; min-height:0; padding:64px 0 48px; }
 .eyebrow { color:var(--space-muted); font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px; }
 .title { color:var(--space-ink); font-size:var(--type-page); line-height:1.1; letter-spacing:-.035em; font-weight:650; max-width:720px; }
 .intro { margin-top:16px; color:var(--space-body); font-size:var(--type-body); line-height:var(--line-body); max-width:68ch; }
@@ -7,7 +7,7 @@
 .panelText { color:var(--space-ink); font-size:var(--type-card); line-height:1.5; }
 .rule { border-top:1px solid color-mix(in srgb,var(--space-border) 72%,transparent); margin:16px 0; }
 .small { color:var(--space-muted); font-size:13px; }
-.below { padding:64px 10px 80px; }
+.below { padding:64px 0 80px; }
 .sectionTitle { color:var(--space-ink); font-size:var(--type-section); font-weight:650; line-height:1.2; margin-bottom:16px; }
 .sectionIntro { color:var(--space-body); font-size:var(--type-body); line-height:var(--line-body); max-width:68ch; margin-bottom:32px; }
 @media(max-width:700px) { .hero { padding:40px 0 32px; } .panel { margin-top:28px; padding:20px; } .below { padding:40px 0 56px; } }

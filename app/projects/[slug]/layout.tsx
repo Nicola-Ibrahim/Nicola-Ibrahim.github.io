@@ -7,10 +7,10 @@ export default function ProjectLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-dark text-light overflow-x-hidden pt-20">
-      <TransitionLink href="/projects" className="return-link return-link--page"><span aria-hidden="true">←</span> Back to Work</TransitionLink>
+    <div className="min-h-screen bg-dark text-light pt-20">
+      <TransitionLink href="/projects" className="return-link return-link--page"><span aria-hidden="true">←</span> Back to Projects</TransitionLink>
 
-      <main className="max-w-5xl mx-auto px-6 py-20">
+      <main className="mx-auto w-[calc(100%-48px)] max-w-[1280px] py-16 sm:py-20">
         {children}
       </main>
 
