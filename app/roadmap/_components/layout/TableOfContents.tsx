@@ -49,7 +49,7 @@ export function TableOfContents({
   return (
     <aside className="w-64 hidden xl:block sticky top-10 self-start h-[calc(100vh-80px)] overflow-y-auto pl-6 border-l border-slate-200 dark:border-white/5 custom-scrollbar">
       <div className="flex items-center gap-2 mb-6 px-1">
-        <List className="w-4 h-4 text-teal-500" />
+        <List className="w-4 h-4 text-primary" />
         <h4 className="text-xs font-semibold text-[#b7c6cc] uppercase tracking-[0.12em]">
           On This Page
         </h4>
@@ -80,7 +80,7 @@ export function TableOfContents({
                 }}
                 style={{ paddingLeft: `${depth * 16 + 8}px` }}
                 className={`w-full text-left group flex items-start py-2 px-1 transition-all duration-200 relative border-l-2 ${activeId === item.id
-                    ? 'text-[#e0e9e9] border-[#9dbdb9] bg-white/[0.04]'
+                    ? 'text-[#e0e9e9] border-primary bg-white/[0.04]'
                     : 'text-[#aebfc6] hover:text-[#e0e9e9] border-transparent'
                   }`}
               >
@@ -98,7 +98,7 @@ export function TableOfContents({
 
       {/* Quick Actions / Tips */}
       <div className="mt-12 rounded-xl border border-white/10 bg-white/[0.025] p-5">
-        <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#bdd2d0]">
+        <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-primary">
           <Sparkles className="w-3 h-3" /> Pro Tip
         </p>
         <p className="text-[13px] leading-relaxed text-[#b9c7cd]">

@@ -1,0 +1,11 @@
+.section { padding:64px 0 56px; border-top:1px solid color-mix(in srgb,var(--space-border) 52%,transparent); }
+.heading { display:grid; grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr); align-items:baseline; gap:28px; margin-bottom:30px; }
+.heading h2 { margin:0; color:var(--space-ink); font-size:var(--type-section); font-weight:650; letter-spacing:-.035em; }
+.heading p { max-width:54ch; margin:0; color:var(--space-body); font-size:var(--type-body); line-height:var(--line-body); }
+.focusGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
+.focusItem { min-width:0; padding:22px 0 0; border-top:1px solid color-mix(in srgb,var(--space-border) 68%,transparent); }
+.focusItem svg { width:22px; height:22px; margin-bottom:16px; color:var(--space-accent); stroke-width:1.6; }
+.focusItem h3 { margin:0 0 10px; color:var(--space-ink); font-size:var(--type-card); font-weight:600; line-height:1.3; }
+.focusItem p { max-width:44ch; margin:0; color:var(--space-body); font-size:16px; line-height:1.65; }
+@media(max-width:800px) { .heading { grid-template-columns:1fr; gap:12px; } .focusGrid { gap:22px; } }
+@media(max-width:600px) { .section { padding:42px 0 34px; } .focusGrid { grid-template-columns:1fr; gap:18px; } .focusItem { display:grid; grid-template-columns:30px minmax(0,1fr); column-gap:12px; padding-top:16px; } .focusItem svg { grid-row:1 / span 2; margin:2px 0 0; } .focusItem h3 { margin-bottom:6px; } .focusItem p { grid-column:2; } }

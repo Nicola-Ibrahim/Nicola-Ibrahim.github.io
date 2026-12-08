@@ -1,0 +1,12 @@
+.education { padding:56px 0 72px; border-top:1px solid color-mix(in srgb,var(--space-border) 52%,transparent); }
+.educationGrid { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:48px; }
+.educationItem h2,.testimonial h2 { display:flex; align-items:center; gap:12px; margin:0 0 24px; color:var(--space-ink); font-size:var(--type-section); font-weight:650; letter-spacing:-.035em; }
+.educationItem h2 svg,.testimonial h2 svg { width:21px; height:21px; color:var(--space-accent); stroke-width:1.6; }
+.educationItem h3 { margin:0 0 7px; color:var(--space-ink); font-size:var(--type-card); font-weight:600; }
+.educationItem p { margin:0; color:var(--space-body); font-size:16px; line-height:1.65; }
+.educationItem .thesis { margin-top:12px; color:var(--space-muted); font-size:14px; }
+.testimonial blockquote { margin:0; padding:2px 0 0 24px; border-left:1px solid var(--space-accent); }
+.testimonial blockquote p { max-width:56ch; margin:0 0 20px; color:var(--space-ink); font-size:clamp(17px,1.45vw,20px); font-style:italic; line-height:1.65; }
+.testimonial footer strong { display:block; color:var(--space-ink); font-size:15px; font-weight:600; }
+.testimonial footer span { display:block; margin-top:3px; color:var(--space-muted); font-size:14px; }
+@media(max-width:700px) { .education { padding:40px 0 50px; } .educationGrid { grid-template-columns:1fr; gap:36px; } .educationItem h2,.testimonial h2 { margin-bottom:18px; } }

@@ -1,13 +1,9 @@
 .about { position:relative; background:transparent; }
 .about section { background:transparent; }
-.about section:first-child { min-height:0; display:flex; align-items:center; padding:56px 0 32px; }
-.about :global(#areas-of-work) { padding-top:32px; padding-bottom:32px; }
-.about :global(#education) { padding-top:32px; }
-.about :global(.glass-card) { background:rgba(17,27,40,.82); border-color:color-mix(in srgb,var(--space-border) 72%,transparent); backdrop-filter:blur(10px); }
-.about :global(.glass-card:hover) { background:rgba(17,27,40,.82); border-color:color-mix(in srgb,var(--space-border) 72%,transparent); }
+.about section:first-child { min-height:0; display:flex; align-items:center; padding:76px 0 64px; }
+.about section:first-child > div { max-width:790px; }
+.about section:first-child h1 { margin-bottom:18px; color:var(--space-ink); }
+.about section:first-child p { max-width:62ch; color:var(--space-body); }
 .about :global(.bg-grid-dark) { background:transparent; }
-.about h2 { color:var(--space-ink); }
-.about h2 i { color:var(--space-accent); }
-.about h3 { color:var(--space-ink); }
-.about blockquote { border-color:var(--space-accent); }
-@media(max-width:900px) { .about section:first-child { padding-top:40px; } }
+@media(max-width:900px) { .about section:first-child { padding-top:52px; padding-bottom:44px; } }
+@media(max-width:700px) { .about section:first-child { padding-top:40px; padding-bottom:38px; } }
