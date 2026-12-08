@@ -141,9 +141,9 @@ export function Search() {
       >
         <div className="relative cursor-text">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <SearchIcon className="h-4 w-4 text-slate-400 group-hover/trigger:text-teal-600 transition-colors" />
+            <SearchIcon className="h-4 w-4 text-slate-400 group-hover/trigger:text-primary transition-colors" />
           </div>
-          <div className="w-full pl-12 pr-4 py-3 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-300 transition-all group-hover/trigger:border-teal-500/50 flex items-center justify-between">
+          <div className="w-full pl-12 pr-4 py-3 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-300 transition-all group-hover/trigger:border-primary/50 flex items-center justify-between">
             <span className="sm:hidden">Search</span>
             <span className="hidden sm:inline">Search the roadmaps...</span>
             <div className="hidden sm:flex items-center gap-1 px-2 py-1 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-[10px] font-black uppercase tracking-tighter opacity-60 group-hover/trigger:opacity-100 transition-opacity">
@@ -188,9 +188,9 @@ export function Search() {
               {/* Search Input */}
               <div className="flex shrink-0 items-center gap-3 rounded-t-3xl border-b border-slate-100 bg-slate-50/50 px-4 py-4 dark:border-white/5 dark:bg-black/20 sm:px-6 sm:py-5">
                 {isLoading ? (
-                  <Loader2 aria-hidden="true" className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400 motion-safe:animate-spin" />
+                  <Loader2 aria-hidden="true" className="h-5 w-5 shrink-0 text-primary motion-safe:animate-spin" />
                 ) : (
-                  <SearchIcon aria-hidden="true" className="h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400" />
+                  <SearchIcon aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
                 )}
                 <label htmlFor={inputId} className="sr-only">Search topics, chapters, or concepts</label>
                 <input
@@ -202,7 +202,7 @@ export function Search() {
                   aria-expanded={hasResults}
                   aria-controls={hasResults ? resultsId : undefined}
                   aria-activedescendant={hasResults && results[activeIndex] ? `${resultsId}-${activeIndex}` : undefined}
-                  className="min-w-0 flex-1 rounded bg-transparent border-none outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-300 focus-visible:outline-offset-4 text-base sm:text-lg font-bold placeholder:text-slate-500 dark:placeholder:text-slate-400 text-slate-900 dark:text-white"
+                  className="min-w-0 flex-1 rounded bg-transparent border-none outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 text-base sm:text-lg font-bold placeholder:text-slate-500 dark:placeholder:text-slate-400 text-slate-900 dark:text-white"
                   placeholder="Search topics, chapters, or concepts..."
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -260,15 +260,15 @@ export function Search() {
                         onMouseEnter={() => setActiveIndex(idx)}
                         className={`flex items-start gap-4 p-4 rounded-2xl transition-all group border ${
                           activeIndex === idx 
-                          ? 'bg-teal-50/50 dark:bg-teal-500/5 border-teal-500/20 shadow-sm' 
+                          ? 'bg-primary/5 border-primary/20 shadow-sm' 
                           : 'bg-transparent border-transparent hover:bg-white/5'
                         }`}
                       >
                         {/* Icon */}
                         <div className={`mt-1 w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
-                          result.type === 'section' ? 'bg-teal-500/10 text-teal-600 shadow-sm' :
+                          result.type === 'section' ? 'bg-primary/10 text-primary shadow-sm' :
                           result.type === 'chapter' ? 'bg-slate-500/10 text-slate-500 shadow-sm' :
-                          'bg-teal-600 text-white shadow-lg shadow-teal-500/20'
+                          'bg-primary text-[#060a12] shadow-lg shadow-black/20'
                         }`}>
                           {result.type === 'section' ? <Hash className="w-4 h-4" /> :
                            result.type === 'chapter' ? <Folder className="w-4 h-4" /> :
@@ -279,7 +279,7 @@ export function Search() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-1">
                             <p className={`text-sm font-black uppercase tracking-tight transition-colors ${
-                              activeIndex === idx ? 'text-teal-600 dark:text-teal-400' : 'text-slate-900 dark:text-slate-200'
+                              activeIndex === idx ? 'text-primary' : 'text-slate-900 dark:text-slate-200'
                             }`}>
                               {result.title}
                             </p>
@@ -294,7 +294,7 @@ export function Search() {
                         </div>
  
                         <ChevronRight className={`w-4 h-4 mt-3 transition-all ${
-                          activeIndex === idx ? 'text-teal-600 translate-x-0' : 'text-slate-300 -translate-x-2 opacity-0'
+                          activeIndex === idx ? 'text-primary translate-x-0' : 'text-slate-300 -translate-x-2 opacity-0'
                         }`} />
                       </Link>
                     ))}

@@ -3,199 +3,126 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-const diskVertexShader = `
-  varying vec2 vPosition;
+const vertexShader = `
   void main() {
-    vPosition = position.xy;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    gl_Position = vec4(position.xy, 0.0, 1.0);
   }
 `;
 
-const diskFragmentShader = `
+// Adapted from the approved landing concept's single-pass black-hole renderer.
+const fragmentShader = `
+  precision highp float;
+
+  uniform vec2 uResolution;
   uniform float uTime;
-  varying vec2 vPosition;
+  uniform float uCompact;
 
-  void main() {
-    float radius = length(vPosition);
-    if (radius < 1.72 || radius > 6.35) discard;
-
-    float angle = atan(vPosition.y, vPosition.x);
-    // A shared angular speed keeps the disk's texture from shearing and bunching up over time.
-    float orbit = angle - uTime * 0.42;
-    float turbulence = sin(orbit * 5.0 + radius * 3.2) * 0.48;
-    float stream = sin(orbit * 32.0 - radius * 15.0 + turbulence);
-    float fineStream = sin(orbit * 79.0 - radius * 35.0 - turbulence * 1.8);
-    float band = sin(radius * 9.5 + orbit * 3.0);
-    float density = clamp(0.50 + stream * 0.19 + fineStream * 0.08 + band * 0.11, 0.1, 0.92);
-
-    float innerHeat = 1.0 - smoothstep(1.85, 3.65, radius);
-    float edge = smoothstep(1.72, 2.02, radius) * (1.0 - smoothstep(5.2, 6.35, radius));
-    float brightSide = 0.56 + 0.42 * smoothstep(-0.35, 0.9, sin(angle + 0.65));
-    float innerBand = exp(-pow((radius - 2.12) / 0.32, 2.0));
-
-    vec3 outerColor = vec3(0.055, 0.18, 0.22);
-    vec3 middleColor = vec3(0.34, 0.44, 0.47);
-    vec3 hotColor = vec3(0.98, 0.74, 0.56);
-    vec3 color = mix(outerColor, middleColor, 1.0 - smoothstep(2.6, 5.9, radius));
-    color = mix(color, hotColor, pow(innerHeat, 1.7) * 0.82);
-    color += hotColor * innerBand * 0.24;
-
-    float opacity = edge * density * brightSide * (0.4 + innerHeat * 0.88 + innerBand * 0.2);
-    gl_FragColor = vec4(color, opacity);
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
   }
-`;
 
-const lensVertexShader = `
-  varying vec2 vPosition;
-  void main() {
-    vPosition = position.xy;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+      mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+      u.y
+    );
   }
-`;
 
-const lensFragmentShader = `
-  uniform float uTime;
-  varying vec2 vPosition;
-
-  void main() {
-    float x = vPosition.x;
-    float y = vPosition.y;
-    float reach = abs(x) / 2.85;
-    if (reach > 1.0 || y < 1.0) discard;
-
-    // A soft image of the far side of the disk bends over the shadow.
-    float arch = 1.30 + 0.59 * (1.0 - reach * reach);
-    float offset = y - arch;
-    float glow = exp(-pow(offset / 0.27, 2.0));
-    float filament = exp(-pow(offset / 0.055, 2.0));
-    float taper = 1.0 - smoothstep(0.69, 1.0, reach);
-    float ripple = 0.82 + 0.18 * sin(x * 12.0 - uTime * 0.7);
-    float alpha = (glow * 0.18 + filament * 0.4) * taper * ripple;
-    vec3 color = mix(vec3(0.3, 0.46, 0.53), vec3(0.88, 0.69, 0.52), 1.0 - reach);
-    gl_FragColor = vec4(color, alpha);
-  }
-`;
-
-const trailVertexShader = `
-  attribute float aProgress;
-  attribute float aPhase;
-  attribute float aWarmth;
-  varying float vProgress;
-  varying float vPhase;
-  varying float vWarmth;
-
-  void main() {
-    vProgress = aProgress;
-    vPhase = aPhase;
-    vWarmth = aWarmth;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-const trailFragmentShader = `
-  uniform float uTime;
-  varying float vProgress;
-  varying float vPhase;
-  varying float vWarmth;
-
-  void main() {
-    float taper = smoothstep(0.0, 0.15, vProgress) * (1.0 - smoothstep(0.76, 1.0, vProgress));
-    float current = pow(max(0.0, sin(vProgress * 19.0 - uTime * 1.45 + vPhase)), 7.0);
-    float shimmer = 0.75 + 0.25 * sin(vProgress * 46.0 + uTime * 0.5 + vPhase);
-    vec3 color = mix(vec3(0.07, 0.33, 0.38), vec3(0.82, 0.55, 0.36), vWarmth);
-    float alpha = taper * shimmer * (0.1 + current * 0.36);
-    gl_FragColor = vec4(color, alpha);
-  }
-`;
-
-const sparkVertexShader = `
-  attribute float aProgress;
-  attribute float aPhase;
-  attribute float aWarmth;
-  uniform float uTime;
-  varying float vAlpha;
-  varying float vWarmth;
-
-  void main() {
-    float pulse = pow(max(0.0, sin(aProgress * 19.0 - uTime * 1.45 + aPhase)), 16.0);
-    vAlpha = pulse * smoothstep(0.0, 0.15, aProgress) * (1.0 - smoothstep(0.76, 1.0, aProgress));
-    vWarmth = aWarmth;
-    vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = min(13.0, (3.0 + pulse * 10.0) * (12.0 / -viewPosition.z));
-    gl_Position = projectionMatrix * viewPosition;
-  }
-`;
-
-const sparkFragmentShader = `
-  varying float vAlpha;
-  varying float vWarmth;
-
-  void main() {
-    float radius = length(gl_PointCoord - 0.5) * 2.0;
-    float glow = exp(-radius * radius * 5.0);
-    vec3 color = mix(vec3(0.12, 0.42, 0.46), vec3(0.85, 0.62, 0.42), vWarmth);
-    gl_FragColor = vec4(color, glow * vAlpha * 0.38);
-  }
-`;
-
-function makeFlowGeometry(streamCount: number, steps: number) {
-  const positions: number[] = [];
-  const progress: number[] = [];
-  const phases: number[] = [];
-  const warmth: number[] = [];
-  const sparkPositions: number[] = [];
-  const sparkProgress: number[] = [];
-  const sparkPhases: number[] = [];
-  const sparkWarmth: number[] = [];
-
-  for (let stream = 0; stream < streamCount; stream++) {
-    const phase = (stream / streamCount) * Math.PI * 2;
-    const lane = (stream % 5 - 2) * 0.11;
-    let previous: [number, number, number] | undefined;
-
-    for (let step = 0; step <= steps; step++) {
-      const t = step / steps;
-      // Each strand follows the same inward spiral, with a small lane offset.
-      // The increasing angular speed tightens the flow around the horizon.
-      const angle = phase + t * 4.0 + t * t * 5.5;
-      const radius = 8.45 - t * 6.15 + lane * (1.0 - t * 0.5);
-      const height = lane * 0.55 + Math.sin(angle * 1.5 + phase) * 0.07;
-      const warm = THREE.MathUtils.smoothstep(t, 0.48, 0.9) * 0.86;
-      const point: [number, number, number] = [
-        Math.cos(angle) * radius,
-        Math.sin(angle) * radius,
-        height,
-      ];
-
-      if (previous) {
-        positions.push(...previous, ...point);
-        progress.push((step - 1) / steps, t);
-        phases.push(phase, phase);
-        warmth.push(warm, warm);
-      }
-      if (step % 3 === 0) {
-        sparkPositions.push(...point);
-        sparkProgress.push(t);
-        sparkPhases.push(phase);
-        sparkWarmth.push(warm);
-      }
-      previous = point;
+  float fbm(vec2 p) {
+    float amplitude = 0.52;
+    float value = 0.0;
+    for (int octave = 0; octave < 5; octave++) {
+      value += amplitude * noise(p);
+      p = mat2(1.6, -1.2, 1.2, 1.6) * p + vec2(3.1, 7.7);
+      amplitude *= 0.5;
     }
+    return value;
   }
 
-  const lines = new THREE.BufferGeometry();
-  lines.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  lines.setAttribute('aProgress', new THREE.Float32BufferAttribute(progress, 1));
-  lines.setAttribute('aPhase', new THREE.Float32BufferAttribute(phases, 1));
-  lines.setAttribute('aWarmth', new THREE.Float32BufferAttribute(warmth, 1));
+  float gaussian(float x, float width) {
+    return exp(-pow(x / width, 2.0));
+  }
 
-  const sparks = new THREE.BufferGeometry();
-  sparks.setAttribute('position', new THREE.Float32BufferAttribute(sparkPositions, 3));
-  sparks.setAttribute('aProgress', new THREE.Float32BufferAttribute(sparkProgress, 1));
-  sparks.setAttribute('aPhase', new THREE.Float32BufferAttribute(sparkPhases, 1));
-  sparks.setAttribute('aWarmth', new THREE.Float32BufferAttribute(sparkWarmth, 1));
-  return { lines, sparks };
-}
+  vec3 accretionDisk(vec2 q, float farSide) {
+    float radius = length(vec2(q.x, q.y / 0.235));
+    float angle = atan(q.y / 0.235, q.x);
+    vec2 turbulenceUv = vec2(radius * 9.5, (angle - uTime * 0.13) * 5.0);
+    float turbulence = fbm(turbulenceUv + vec2(0.0, radius * 3.0));
+    float fineTurbulence = fbm(vec2(radius * 27.0, (angle - uTime * 0.11) * 14.0) + turbulence * 2.7);
+    float bands = 0.40 + 0.60 * pow(0.5 + 0.5 * sin(radius * 33.0 + turbulence * 9.0 + angle * 1.6), 2.0);
+    float edgeFade = smoothstep(1.05, 1.28, radius) * (1.0 - smoothstep(2.35, 3.8, radius));
+    float heat = exp(-(radius - 1.08) * 1.5);
+    float doppler = 0.67 + 0.58 * smoothstep(-1.0, 1.0, -q.x);
+    float gas = edgeFade * (0.22 + 0.78 * turbulence) * (0.27 + 0.73 * fineTurbulence) * bands;
+    vec3 color = mix(vec3(0.16, 0.27, 0.39), vec3(0.98, 0.48, 0.20), clamp(heat * 1.9, 0.0, 1.0));
+    color = mix(color, vec3(1.0, 0.88, 0.65), heat * heat * 0.72);
+    float innerBand = gaussian(radius - 1.28, 0.13) * (0.4 + 0.6 * turbulence);
+    return color * gas * (2.5 + farSide * 0.35) * doppler
+      + vec3(1.0, 0.62, 0.31) * innerBand * edgeFade * doppler * 0.55;
+  }
+
+  void main() {
+    vec2 uv = gl_FragCoord.xy / uResolution;
+    float aspect = uResolution.x / uResolution.y;
+    vec2 point = (gl_FragCoord.xy - uResolution * 0.5) / uResolution.y;
+    vec2 center = vec2(mix(aspect * 0.235, 0.0, uCompact), 0.035);
+    float size = 0.158;
+    vec2 q = (point - center) / size;
+    float rotation = 0.15;
+    q = mat2(cos(rotation), -sin(rotation), sin(rotation), cos(rotation)) * q;
+    float radius = length(q);
+
+    vec3 color = vec3(0.0235, 0.0392, 0.0706);
+    float cloudNoise = fbm(point * 3.7 + vec2(1.2, 8.0));
+    float cloud = pow(cloudNoise, 2.0) * exp(-dot(q * vec2(0.24, 0.38), q * vec2(0.24, 0.38)) * 0.65);
+    color += cloud * vec3(0.085, 0.102, 0.16);
+    color += vec3(0.022, 0.035, 0.060) * gaussian(radius - 2.6, 2.2);
+
+    vec2 starUv = uv * vec2(300.0 * aspect, 300.0);
+    vec2 starCell = floor(starUv);
+    vec2 starOffset = fract(starUv) - 0.5;
+    float starSeed = hash(starCell);
+    float star = step(0.992, starSeed) * exp(-dot(starOffset, starOffset) * 45.0)
+      * (0.6 + 0.4 * sin(starSeed * 74.0 + uTime * 0.1));
+    color += star * vec3(0.34, 0.45, 0.56);
+
+    float ambient = gaussian(radius - 1.3, 0.80);
+    color += ambient * vec3(0.084, 0.047, 0.025);
+    vec3 disk = accretionDisk(q, 1.0);
+    color += disk * (1.0 - smoothstep(-0.05, 0.10, q.y));
+    color += disk * smoothstep(-0.03, 0.12, q.y) * 0.65;
+
+    float angle = atan(q.y, q.x);
+    float archRadius = 1.065 + 0.065 * sin(angle * 2.0 + 0.3);
+    float archMask = smoothstep(-0.12, 0.25, q.y);
+    float archTexture = 0.53 + 0.47 * fbm(vec2(angle * 20.0 - uTime * 0.4, radius * 34.0));
+    float arch = gaussian(radius - archRadius, 0.040) * archMask * archTexture;
+    float halo = gaussian(radius - 1.12, 0.15) * archMask;
+    color += vec3(1.0, 0.63, 0.32) * (arch * 1.15 + halo * 0.22);
+    color += vec3(1.0, 0.84, 0.61) * gaussian(radius - 1.032, 0.014) * archMask * 0.8;
+
+    // The event horizon masks the far side before near-side gas is layered over it.
+    color = mix(vec3(0.002, 0.003, 0.006), color, smoothstep(0.97, 1.006, radius));
+    float bend = 0.12 * exp(-q.x * q.x * 1.4);
+    vec2 frontPoint = vec2(q.x, q.y + bend - 0.015);
+    vec3 foregroundDisk = accretionDisk(frontPoint, 0.0);
+    float nearSide = 1.0 - smoothstep(-0.11, 0.055, q.y);
+    color += foregroundDisk * nearSide;
+
+    float photonRing = gaussian(radius - 1.009, 0.013) * (0.24 + 0.76 * archMask);
+    color += vec3(1.0, 0.76, 0.49) * photonRing * 0.68;
+    color += vec3(0.10, 0.055, 0.025) * gaussian(radius - 1.10, 0.19) * (0.35 + 0.65 * archMask);
+    float grain = (hash(gl_FragCoord.xy + floor(uTime * 4.0)) - 0.5) * 0.009;
+    color += grain;
+    color = vec3(1.0) - exp(-color * 1.20);
+
+    gl_FragColor = vec4(color, 1.0);
+  }
+`;
 
 export default function BlackholeCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -208,194 +135,135 @@ export default function BlackholeCanvas() {
 
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+      renderer = new THREE.WebGLRenderer({
+        antialias: false,
+        alpha: false,
+        powerPreference: 'low-power',
+      });
     } catch {
       container.dataset.renderMode = 'fallback';
       return;
     }
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
-    camera.position.set(0, 1, 12);
-    camera.lookAt(0, 0, 0);
-    renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const geometry = new THREE.PlaneGeometry(2, 2);
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        uResolution: { value: new THREE.Vector2(1, 1) },
+        uTime: { value: 0 },
+        uCompact: { value: 0 },
+      },
+      vertexShader,
+      fragmentShader,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const screen = new THREE.Mesh(geometry, material);
+    screen.frustumCulled = false;
+    scene.add(screen);
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.15));
+    renderer.setClearColor(0x060a12, 1);
+    renderer.setSize(container.clientWidth, container.clientHeight, false);
     container.appendChild(renderer.domElement);
     container.dataset.renderMode = 'webgl';
 
-    const blackHole = new THREE.Group();
-    scene.add(blackHole);
-
-    // The tilted disk passes behind the opaque horizon, so its far side stays visible.
-    const diskGeometry = new THREE.PlaneGeometry(13, 13);
-    const diskMaterial = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 } },
-      vertexShader: diskVertexShader,
-      fragmentShader: diskFragmentShader,
-      transparent: true,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      blending: THREE.AdditiveBlending,
-    });
-    const disk = new THREE.Mesh(diskGeometry, diskMaterial);
-    disk.rotation.x = -1.12;
-    disk.rotation.z = -0.16;
-    blackHole.add(disk);
-
-    // Spiral paths are fixed in 3D; moving highlights make gas appear to flow inward.
-    const flowGeometry = makeFlowGeometry(window.innerWidth <= 720 ? 12 : 22, 120);
-    const flowGroup = new THREE.Group();
-    flowGroup.rotation.copy(disk.rotation);
-    const trailMaterial = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 } },
-      vertexShader: trailVertexShader,
-      fragmentShader: trailFragmentShader,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const sparkMaterial = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 } },
-      vertexShader: sparkVertexShader,
-      fragmentShader: sparkFragmentShader,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    flowGroup.add(new THREE.LineSegments(flowGeometry.lines, trailMaterial));
-    flowGroup.add(new THREE.Points(flowGeometry.sparks, sparkMaterial));
-    blackHole.add(flowGroup);
-
-    const horizonGeometry = new THREE.SphereGeometry(1.55, 48, 32);
-    const horizonMaterial = new THREE.MeshBasicMaterial({ color: 0x010304 });
-    blackHole.add(new THREE.Mesh(horizonGeometry, horizonMaterial));
-
-    const lensGeometry = new THREE.PlaneGeometry(6.2, 5.2);
-    const lensMaterial = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 } },
-      vertexShader: lensVertexShader,
-      fragmentShader: lensFragmentShader,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    const lens = new THREE.Mesh(lensGeometry, lensMaterial);
-    lens.position.z = 1.55;
-    blackHole.add(lens);
-
-    const starCount = window.innerWidth <= 720 ? 160 : 460;
-    const starGeometry = new THREE.BufferGeometry();
-    const starPositions = new Float32Array(starCount * 3);
-    for (let index = 0; index < starCount; index++) {
-      starPositions[index * 3] = (Math.random() - 0.5) * 80;
-      starPositions[index * 3 + 1] = (Math.random() - 0.5) * 50;
-      starPositions[index * 3 + 2] = -10 - Math.random() * 20;
-    }
-    starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-    const starMaterial = new THREE.PointsMaterial({ color: 0xb6d8db, size: 0.07, transparent: true, opacity: 0.42 });
-    scene.add(new THREE.Points(starGeometry, starMaterial));
-
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const pointer = new THREE.Vector2();
-    const timer = new THREE.Timer();
-    timer.connect(document);
     let frameId = 0;
     let lastFrame = 0;
+    let elapsed = 0;
 
+    const renderFrame = () => renderer.render(scene, camera);
     const updateSize = () => {
       const width = container.clientWidth;
       const height = container.clientHeight;
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-      const compactViewport = width <= 720;
-      const scale = compactViewport
-        ? THREE.MathUtils.clamp(Math.min(width / 390, height / 428) * 1.12, 0.7, 1.12)
-        : width > 1024
-          ? THREE.MathUtils.clamp(Math.min(width / 1700, height / 850), 0.7, 0.95)
-          : THREE.MathUtils.clamp(Math.min(width / 1450, height / 720), 0.46, 0.62);
-      blackHole.position.set(compactViewport ? 0 : width > 1024 ? -4.8 : -3.1, 0, 0);
-      blackHole.scale.setScalar(scale);
-      renderer.render(scene, camera);
+      if (!width || !height) return;
+
+      renderer.setSize(width, height, false);
+      material.uniforms.uResolution.value.set(renderer.domElement.width, renderer.domElement.height);
+      material.uniforms.uCompact.value = width <= 720 ? 1 : 0;
+      renderFrame();
     };
 
-    const handlePointerMove = (event: PointerEvent) => {
-      pointer.x = (event.clientX / window.innerWidth - 0.5) * 2;
-      pointer.y = (event.clientY / window.innerHeight - 0.5) * 2;
+    const stopAnimation = () => {
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = 0;
+      lastFrame = 0;
     };
 
     const animate = (timestamp: number) => {
+      if (document.hidden || motionQuery.matches) {
+        frameId = 0;
+        lastFrame = 0;
+        return;
+      }
+
+      if (lastFrame && timestamp - lastFrame >= 1000 / 30) {
+        elapsed += Math.min((timestamp - lastFrame) / 1000, 0.1);
+        material.uniforms.uTime.value = elapsed;
+        renderFrame();
+        lastFrame = timestamp;
+      } else if (!lastFrame) {
+        lastFrame = timestamp;
+      }
+
       frameId = requestAnimationFrame(animate);
-      if (timestamp - lastFrame < 30 || document.hidden) return;
-      lastFrame = timestamp;
-      timer.update(timestamp);
-      diskMaterial.uniforms.uTime.value = timer.getElapsed();
-      lensMaterial.uniforms.uTime.value = timer.getElapsed();
-      trailMaterial.uniforms.uTime.value = timer.getElapsed();
-      sparkMaterial.uniforms.uTime.value = timer.getElapsed();
-      flowGroup.rotation.z = disk.rotation.z + timer.getElapsed() * 0.42;
-      camera.position.x = pointer.x * 0.18;
-      camera.position.y = 1 - pointer.y * 0.12;
-      camera.lookAt(0, 0, 0);
-      blackHole.rotation.y += (pointer.x * 0.10 - blackHole.rotation.y) * 0.035;
-      blackHole.rotation.x += (-pointer.y * 0.06 - blackHole.rotation.x) * 0.035;
-      renderer.render(scene, camera);
     };
 
-    updateSize();
-    window.addEventListener('resize', updateSize);
     const updateMotion = () => {
-      cancelAnimationFrame(frameId);
-      window.removeEventListener('pointermove', handlePointerMove);
+      stopAnimation();
       if (motionQuery.matches) {
         container.dataset.renderMode = 'static';
         renderer.domElement.style.visibility = 'hidden';
       } else {
         container.dataset.renderMode = 'webgl';
         renderer.domElement.style.visibility = '';
-        lastFrame = 0;
-        window.addEventListener('pointermove', handlePointerMove, { passive: true });
-        frameId = requestAnimationFrame(animate);
+        if (!document.hidden) frameId = requestAnimationFrame(animate);
       }
     };
+
+    const updateVisibility = () => {
+      if (document.hidden) stopAnimation();
+      else if (!motionQuery.matches && !frameId) frameId = requestAnimationFrame(animate);
+    };
+
     const handleContextLost = (event: Event) => {
       event.preventDefault();
+      stopAnimation();
       container.dataset.renderMode = 'fallback';
       renderer.domElement.style.visibility = 'hidden';
-      cancelAnimationFrame(frameId);
     };
+
     const handleContextRestored = () => {
       renderer.domElement.style.visibility = '';
-      container.dataset.renderMode = 'webgl';
       updateSize();
       updateMotion();
     };
+
+    const resizeObserver = new ResizeObserver(updateSize);
+    resizeObserver.observe(container);
+    window.addEventListener('resize', updateSize);
+    document.addEventListener('visibilitychange', updateVisibility);
+    motionQuery.addEventListener('change', updateMotion);
     renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
     renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
-    motionQuery.addEventListener('change', updateMotion);
+
+    updateSize();
     updateMotion();
 
     return () => {
+      resizeObserver.disconnect();
       window.removeEventListener('resize', updateSize);
+      document.removeEventListener('visibilitychange', updateVisibility);
       motionQuery.removeEventListener('change', updateMotion);
-      window.removeEventListener('pointermove', handlePointerMove);
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
       renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
-      cancelAnimationFrame(frameId);
-      timer.dispose();
-      container.removeChild(renderer.domElement);
-      diskGeometry.dispose();
-      diskMaterial.dispose();
-      flowGeometry.lines.dispose();
-      flowGeometry.sparks.dispose();
-      trailMaterial.dispose();
-      sparkMaterial.dispose();
-      horizonGeometry.dispose();
-      horizonMaterial.dispose();
-      lensGeometry.dispose();
-      lensMaterial.dispose();
-      starGeometry.dispose();
-      starMaterial.dispose();
+      stopAnimation();
+      scene.remove(screen);
+      geometry.dispose();
+      material.dispose();
+      renderer.domElement.remove();
       renderer.dispose();
     };
   }, []);

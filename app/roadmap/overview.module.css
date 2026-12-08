@@ -335,6 +335,20 @@
   background: rgba(140,181,197,.22);
 }
 
+/* Keep the overview editorial and restrained while retaining its map metaphor. */
+.hero { border-radius:10px; background:radial-gradient(circle at 82% 48%,rgba(140,181,197,.055),transparent 34%),var(--roadmap-panel); box-shadow:0 20px 60px rgba(0,0,0,.12); }
+.hero::before { display:none; }
+.heroStats svg { color:var(--space-accent); }
+.orbitRing,.orbitRingInner { border-color:rgba(140,181,197,.22); box-shadow:none; }
+.orbitCore { border-color:rgba(140,181,197,.32); background:radial-gradient(circle at 35% 25%,#263943,#0a1a2b 72%); box-shadow:0 0 28px rgba(140,181,197,.08),inset 0 0 20px rgba(140,181,197,.06); }
+.trackCard { min-height:238px; padding:24px; border-radius:10px; background:linear-gradient(150deg,#141f2b,var(--space-panel) 72%); transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+.trackCard::after { display:none; }
+.trackCard:hover,.trackCard:focus-visible { transform:translateY(-2px); border-color:var(--space-accent); background:linear-gradient(150deg,#172431,var(--space-panel) 72%); box-shadow:0 14px 32px rgba(0,0,0,.2); }
+.trackIcon { border-color:color-mix(in srgb,var(--space-accent) 24%,transparent); border-radius:10px; background:color-mix(in srgb,var(--space-accent) 9%,transparent); }
+.trackBottom { border-color:color-mix(in srgb,var(--space-border) 52%,transparent); }
+.trackArrow { background:color-mix(in srgb,var(--space-accent) 10%,transparent); }
+.trackCard:hover .trackArrow { background:color-mix(in srgb,var(--space-accent) 18%,transparent); }
+
 @media (max-width: 1050px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) 280px;
@@ -373,11 +387,7 @@
     display: none;
   }
   .orbit {
-    position: absolute;
-    right: -150px;
-    top: -120px;
-    opacity: .2;
-    pointer-events: none;
+    display: none;
   }
   .sectionHeading {
     display: block;

@@ -21,7 +21,7 @@ export default function ContactPage() {
   const links = [
     { label: 'GitHub', detail: 'Projects and source code', href: 'https://github.com/Nicola-Ibrahim', Icon: GithubMark },
     { label: 'LinkedIn', detail: 'Professional background and experience', href: 'https://linkedin.com/in/nicola-ibrahim/', Icon: LinkedinMark },
-    { label: 'Email', detail: 'Direct contact', href: 'mailto:nicolaibrahim969@gmail.com', Icon: Mail },
+    { label: 'Email', detail: 'nicolaibrahim969@gmail.com', href: 'mailto:nicolaibrahim969@gmail.com', Icon: Mail },
   ];
   return <PortfolioSubpage planetId="contact">
     <section className={common.hero} aria-labelledby="contact-title">

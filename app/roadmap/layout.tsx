@@ -13,7 +13,7 @@ export default async function RoadmapLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-dark pb-20 font-sans text-body selection:bg-primary/25">
+    <div className="roadmap-page min-h-screen bg-dark pb-20 font-sans text-body selection:bg-primary/25">
       <Header />
 
       {/* Main Content Container */}

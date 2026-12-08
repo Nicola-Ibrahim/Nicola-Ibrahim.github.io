@@ -66,7 +66,7 @@ export function ProjectsSection() {
           <h1 className="text-page font-semibold mb-4">Projects</h1>
           <p className="text-copy text-gray-400 max-w-[68ch]">Selected projects in backend engineering, software architecture, optimization, and applied AI.</p>
         </div>
-        <div className="space-y-14 lg:space-y-20">
+        <div>
           {projects.map((project, index) => {
             return (
             <article key={project.title} className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" aria-labelledby={`project-${index}`}>

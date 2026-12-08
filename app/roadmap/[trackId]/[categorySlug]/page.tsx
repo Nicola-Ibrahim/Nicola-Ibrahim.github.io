@@ -168,13 +168,13 @@ export default async function ModulePage({ params }: { params: Promise<{ trackId
       <div className="flex-1 min-w-0">
         {/* Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#aebdc4]">
-          <Link href="/" className="flex items-center gap-1.5 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+          <Link href="/" className="flex items-center gap-1.5 hover:text-primary transition-colors">
             <Home className="w-3.5 h-3.5" /> Home
           </Link>
           <ChevronRight className="w-3 h-3 opacity-30" />
-          <Link href="/roadmap" className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Roadmaps</Link>
+          <Link href="/roadmap" className="hover:text-primary transition-colors">Roadmaps</Link>
           <ChevronRight className="w-3 h-3 opacity-30" />
-          <Link href={`/roadmap/${trackId}`} className="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+          <Link href={`/roadmap/${trackId}`} className="hover:text-primary transition-colors">
             {currentRoadmap.title}
           </Link>
           <ChevronRight className="w-3 h-3 opacity-30" />
@@ -209,14 +209,14 @@ export default async function ModulePage({ params }: { params: Promise<{ trackId
 
         <nav aria-label="Chapter navigation" className="mt-16 grid gap-3 border-t border-white/10 pt-7 sm:grid-cols-2">
           {previousCategory ? (
-            <Link href={`/roadmap/${trackId}/${previousCategory.slug}`} className="group rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-teal-400/40 focus-visible:outline-2 focus-visible:outline-teal-400">
-              <span className="mb-2 flex items-center gap-2 text-xs text-teal-300"><ArrowLeft size={14} /> Previous chapter</span>
+            <Link href={`/roadmap/${trackId}/${previousCategory.slug}`} className="group rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-primary">
+              <span className="mb-2 flex items-center gap-2 text-xs text-primary"><ArrowLeft size={14} /> Previous chapter</span>
               <strong className="text-sm text-slate-100 group-hover:text-white">{previousCategory.title}</strong>
             </Link>
           ) : <span />}
           {nextCategory && (
-            <Link href={`/roadmap/${trackId}/${nextCategory.slug}`} className="group rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-teal-400/40 focus-visible:outline-2 focus-visible:outline-teal-400">
-              <span className="mb-2 flex items-center gap-2 text-xs text-teal-300">Next chapter <ArrowRight size={14} /></span>
+            <Link href={`/roadmap/${trackId}/${nextCategory.slug}`} className="group rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-primary">
+              <span className="mb-2 flex items-center gap-2 text-xs text-primary">Next chapter <ArrowRight size={14} /></span>
               <strong className="text-sm text-slate-100 group-hover:text-white">{nextCategory.title}</strong>
             </Link>
           )}
