@@ -1,7 +1,6 @@
 .about { position:relative; background:transparent; }
 .about section { background:transparent; }
 .about section:first-child { min-height:0; display:flex; align-items:center; padding:76px 0 64px; }
-.about section:first-child > div { max-width:790px; }
 .about section:first-child h1 { margin-bottom:18px; color:var(--space-ink); }
 .about section:first-child p { max-width:62ch; color:var(--space-body); }
 .about :global(.bg-grid-dark) { background:transparent; }

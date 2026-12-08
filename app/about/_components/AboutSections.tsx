@@ -4,13 +4,11 @@ import styles from './AboutSections.module.css';
 export function AboutSection() {
   return (
     <section id="about" className="py-16 md:py-20 relative scroll-mt-20">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-        <div className="max-w-[68ch]">
-          <h1 className="text-page font-semibold text-light tracking-tight mb-6 leading-[1.1]">About me</h1>
-          <p className="text-copy text-gray-400 leading-[var(--line-body)]">
-            I'm a software engineer focused on backend development, system architecture, and applied AI. I build APIs, developer platforms, and maintainable software systems, with an emphasis on reliability and practical engineering.
-          </p>
-        </div>
+      <div className={styles.intro}>
+        <h1 className="text-page font-semibold text-light tracking-tight mb-6 leading-[1.1]">About me</h1>
+        <p className="text-copy text-gray-400 leading-[var(--line-body)]">
+          I'm a software engineer focused on backend development, system architecture, and applied AI. I build APIs, developer platforms, and maintainable software systems, with an emphasis on reliability and practical engineering.
+        </p>
       </div>
     </section>
   );

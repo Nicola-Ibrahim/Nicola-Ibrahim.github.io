@@ -1,15 +1,5 @@
 /* Reading colors are scoped to the roadmap and shared by MDX elements. */
 .roadmap-page {
-  --space-bg: #060a12;
-  --space-panel: #101923;
-  --space-panel-raised: #192632;
-  --space-border: #344352;
-  --space-ink: #f2f4f7;
-  --space-body: #b3bfcc;
-  --space-muted: #91a4b5;
-  --space-accent: #8cb5c5;
-  --space-accent-rgb: 140 181 197;
-  --space-radius: 10px;
   background: var(--space-bg);
 }
 

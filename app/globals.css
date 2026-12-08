@@ -4,18 +4,18 @@
 
 :root {
   --space-bg: #060a12;
-  --space-panel: #111b28;
-  --space-panel-raised: #182431;
+  --space-panel: #101923;
+  --space-panel-raised: #192632;
   --space-ink: #f2f4f7;
-  --space-body: #a8b5c4;
+  --space-body: #b3bfcc;
   --space-muted: #91a4b5;
-  --space-border: #435362;
+  --space-border: #344352;
   --space-accent: #8cb5c5;
   --space-accent-rgb: 140 181 197;
   --space-teal: var(--space-accent);
   --space-amber: #d3a171;
-  --space-radius: 8px;
-  --space-content-width: 1270px;
+  --space-radius: 10px;
+  --space-content-width: 1280px;
   --type-page: clamp(3rem, 3.8vw, 3.5rem);
   --type-section: clamp(1.75rem, 2.1vw, 2rem);
   --type-card: clamp(1.25rem, 1.4vw, 1.5rem);
@@ -46,7 +46,7 @@
 
 @layer base {
   body {
-    @apply font-sans antialiased overflow-x-hidden;
+    @apply font-sans antialiased;
     background: var(--space-bg);
     color: var(--space-body);
     font-size: var(--type-body);
