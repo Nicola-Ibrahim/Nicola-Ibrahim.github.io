@@ -1,11 +1,11 @@
-.page { min-height:100svh; background:var(--space-bg); color:var(--space-ink); }
+.page { --space-panel:#111b28; --space-panel-raised:#182431; --space-body:#a8b5c4; --space-border:#435362; --space-radius:8px; min-height:100svh; background:var(--space-bg); color:var(--space-ink); }
 .hero { position:relative; isolation:isolate; display:flex; min-height:100svh; flex-direction:column; overflow:hidden; background:linear-gradient(90deg,rgba(6,10,18,.5),rgba(6,10,18,.15) 48%,rgba(6,10,18,.02) 70%),linear-gradient(0deg,rgba(6,10,18,.9),transparent 28%),url('/images/space-nebula.webp') center / cover,var(--space-bg); }
 .hero::before { position:absolute; z-index:1; inset:0; content:''; pointer-events:none; background:linear-gradient(90deg,rgba(6,10,18,.94) 0%,rgba(6,10,18,.77) 23%,rgba(6,10,18,.23) 48%,transparent 65%),linear-gradient(0deg,#060a12 0%,transparent 20%); }
 .canvas { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
 .canvas > div { z-index:0; pointer-events:none; }
 .canvas > div[data-render-mode='webgl'] { background:none; }
 .canvas > div canvas { display:block; width:100%; height:100%; }
-.canvas > div[data-render-mode='fallback'],.canvas > div[data-render-mode='static'] { background-image:url('/images/blackhole-static-reference.webp'); background-position:left center; background-size:122% 100%; background-repeat:no-repeat; }
+.canvas > div[data-render-mode='fallback'],.canvas > div[data-render-mode='static'] { background-image:url('/images/blackhole-static-reference.webp'); background-position:73.5% center; background-size:auto 100%; background-repeat:no-repeat; }
 .canvas > div[data-render-mode='fallback'] canvas,.canvas > div[data-render-mode='static'] canvas { display:none; }
 .header { position:absolute; z-index:2; top:0; left:50%; display:flex; width:min(calc(100% - 144px),1256px); margin-inline:auto; padding-top:48px; align-items:center; justify-content:space-between; transform:translateX(-50%); }
 .brand { color:var(--space-ink); font-size:25px; font-weight:650; line-height:1.2; letter-spacing:1.2px; text-decoration:none; }
@@ -24,7 +24,7 @@
  .hero { min-height:100svh; background:var(--space-bg); }
  .hero::before { inset:0 0 auto; height:calc(clamp(290px,50.7svh,428px) + 64px); background:linear-gradient(180deg,var(--space-bg) 0%,transparent 20%,transparent 60%,rgba(6,10,18,.55) 80%,var(--space-bg) 100%); }
  .canvas { inset:64px 0 auto; height:clamp(290px,50.7svh,428px); }
- .canvas > div[data-render-mode='fallback'],.canvas > div[data-render-mode='static'] { background-position:63% center; background-size:195% auto; }
+ .canvas > div[data-render-mode='fallback'],.canvas > div[data-render-mode='static'] { background-image:url('/images/blackhole-static-reference-mobile.webp'); background-position:center center; background-size:cover; }
  .header { top:0; width:calc(100% - 52px); padding-top:26px; }
  .brand { font-size:21px; }
  .content { top:clamp(350px,56.2svh,474px); left:26px; width:calc(100% - 52px); transform:none; }

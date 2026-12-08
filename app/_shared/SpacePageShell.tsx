@@ -44,7 +44,7 @@ export default function SpacePageShell({ world, children }: { world: World; chil
     <div className={styles.content}>
       <SpaceNav active={world} />
       <main>{children}</main>
-      {(world === 'about' || world === 'projects') && <footer className={styles.siteFooter}><TransitionLink href="/roadmap">Roadmap</TransitionLink></footer>}
+      <footer className={styles.siteFooter}><TransitionLink href="/roadmap">Roadmap</TransitionLink></footer>
     </div>
   </div>;
 }

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function SkillsPage() {
   return <PortfolioSubpage planetId="skills">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" precedence="default" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.18.0/devicon.min.css" precedence="default" />
     <section className={`${common.hero} ${styles.hero}`} aria-labelledby="skills-title">
       <h1 id="skills-title" className={common.title}>Technical skills</h1>
       <p className={common.intro}>Technologies and engineering practices I use to design, build, and deploy software systems.</p>

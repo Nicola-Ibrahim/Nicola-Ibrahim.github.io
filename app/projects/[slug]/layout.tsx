@@ -17,6 +17,7 @@ export default function ProjectLayout({
 
       <footer className={styles.footer}>
         <p>&copy; {new Date().getFullYear()} Nicola Ibrahim.</p>
+        <TransitionLink href="/roadmap">Roadmap</TransitionLink>
       </footer>
     </div>
   );

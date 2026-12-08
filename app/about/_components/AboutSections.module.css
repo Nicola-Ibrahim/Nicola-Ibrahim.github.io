@@ -10,3 +10,5 @@
 .testimonial footer strong { display:block; color:var(--space-ink); font-size:15px; font-weight:600; }
 .testimonial footer span { display:block; margin-top:3px; color:var(--space-muted); font-size:14px; }
 @media(max-width:700px) { .education { padding:40px 0 50px; } .educationGrid { grid-template-columns:1fr; gap:36px; } .educationItem h2,.testimonial h2 { margin-bottom:18px; } }
+.intro { max-width:790px; }
+@media(max-width:900px) and (min-width:701px) { .educationGrid { grid-template-columns:1fr; gap:36px; } }

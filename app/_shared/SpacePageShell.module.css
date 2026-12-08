@@ -1,17 +1,6 @@
 .page {
-  --space-bg: #060a12;
-  --space-panel: #101923;
-  --space-panel-raised: #192632;
-  --space-border: #344352;
-  --space-ink: #f2f4f7;
-  --space-body: #b3bfcc;
-  --space-muted: #91a4b5;
-  --space-accent: #8cb5c5;
-  --space-accent-rgb: 140 181 197;
-  --space-radius: 10px;
   position: relative;
   min-height: 100vh;
-  overflow: hidden;
   background: var(--space-bg);
   color: var(--space-body);
 }
@@ -57,7 +46,7 @@
   background: linear-gradient(90deg, rgba(6,10,18,.66) 0%, rgba(6,10,18,.42) 38%, rgba(6,10,18,.04) 78%),
     linear-gradient(180deg, rgba(6,10,18,.06), rgba(6,10,18,.16) 56%, var(--space-bg) 100%);
 }
-.content { position:relative; z-index:1; width:min(100% - 96px,1280px); margin:auto; display:flex; flex-direction:column; min-height:100vh; }
+.content { position:relative; z-index:1; width:min(100% - 96px,var(--space-content-width)); margin:auto; display:flex; flex-direction:column; min-height:100vh; }
 .header { height:100px; flex:none; display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid color-mix(in srgb,var(--space-border) 55%,transparent); }
 .brand { display:flex; align-items:center; gap:40px; white-space:nowrap; }
 .brand a { color:var(--space-ink); font-size:23px; font-weight:700; letter-spacing:.02em; text-decoration:none; }
@@ -68,7 +57,7 @@
 .nav a.active { font-weight:600; }
 .nav a.active::after { content:''; position:absolute; left:0; bottom:1px; width:31px; height:2px; background:var(--space-accent); }
 .nav a:focus-visible,.brand a:focus-visible { outline:2px solid var(--space-accent); outline-offset:5px; }
-.siteFooter { margin-top:auto; padding:32px 0; border-top:1px solid color-mix(in srgb,var(--space-border) 55%,transparent); color:var(--space-muted); font-size:14px; }
+.siteFooter { margin-top:auto; display:flex; justify-content:flex-end; padding:32px 0; border-top:1px solid color-mix(in srgb,var(--space-border) 55%,transparent); color:var(--space-muted); font-size:14px; }
 .siteFooter a { color:inherit; }
 .siteFooter a:hover,.siteFooter a:focus-visible { color:var(--space-ink); text-decoration:underline; }
 @media(max-width:700px) {

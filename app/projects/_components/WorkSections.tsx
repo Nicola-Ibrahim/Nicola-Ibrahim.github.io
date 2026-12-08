@@ -2,6 +2,7 @@
 import TransitionLink from '../../_shared/TransitionLink';
 import { projects, type Project } from '../_content/data';
 import { ArrowRight, ExternalLink, GitBranch } from 'lucide-react';
+import styles from './WorkSections.module.css';
 
 function ProjectPreview({ project }: { project: Project }) {
   const isTracing = project.icon === 'diagram';
@@ -66,11 +67,11 @@ export function ProjectsSection() {
           <h1 className="text-page font-semibold mb-4">Projects</h1>
           <p className="text-copy text-gray-400 max-w-[68ch]">Selected projects in backend engineering, software architecture, optimization, and applied AI.</p>
         </div>
-        <div>
+        <div className={styles.projectList}>
           {projects.map((project, index) => {
             return (
-            <article key={project.title} className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center" aria-labelledby={`project-${index}`}>
-                <div className="browser-frame aspect-video">
+            <article key={project.title} className={styles.project} aria-labelledby={`project-${index}`}>
+                <div className={`browser-frame aspect-video ${styles.preview}`}>
                 {project.image ? (
                   <img
                     src={`${project.image.replace(/\.[^.]+$/, '')}-1200.webp`}
@@ -85,20 +86,20 @@ export function ProjectsSection() {
                   <ProjectPreview project={project} />
                 )}
               </div>
-              <div className="min-w-0">
-                <span className="text-label font-semibold tracking-[0.12em] text-readable uppercase mb-3 block">{project.category}</span>
-                <h2 id={`project-${index}`} className="text-card font-semibold text-white mb-4 leading-[1.3]">{project.title}</h2>
-                  {project.note && <p className="mb-4 text-sm font-semibold text-gray-300">{project.note}</p>}
-                <p className="text-copy text-gray-400 mb-6 leading-[var(--line-body)] max-w-[68ch]">{project.description}</p>
-                <div className="flex flex-wrap gap-3 mb-10">
-                  {project.tags.map(tag => <span key={tag} className="max-w-full break-words px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-label font-medium text-gray-300">{tag}</span>)}
+              <div className={styles.details}>
+                <span className={styles.category}>{project.category}</span>
+                <h2 id={`project-${index}`} className={styles.title}>{project.title}</h2>
+                  {project.note && <p className={styles.note}>{project.note}</p>}
+                <p className={styles.description}>{project.description}</p>
+                <div className={styles.tags}>
+                  {project.tags.map(tag => <span key={tag} className={styles.tag}>{tag}</span>)}
                 </div>
-                {(project.caseStudyUrl || project.demoUrl) && <div className="flex flex-wrap gap-3">
-                  {project.caseStudyUrl && <TransitionLink href={project.caseStudyUrl} className="btn-primary inline-flex items-center">View case study <ArrowRight className="ml-3 h-4 w-4" aria-hidden="true" /></TransitionLink>}
-                  {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn-outline inline-flex items-center">Live demo <ExternalLink className="ml-3 h-4 w-4" aria-hidden="true" /></a>}
+                {(project.caseStudyUrl || project.demoUrl) && <div className={styles.actions}>
+                  {project.caseStudyUrl && <TransitionLink href={project.caseStudyUrl} className={`${styles.action} ${styles.caseStudyAction}`}>View case study <ArrowRight aria-hidden="true" /></TransitionLink>}
+                  {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={`${styles.action} ${styles.demoAction}`}>Live demo <ExternalLink aria-hidden="true" /></a>}
                 </div>}
-                {project.githubUrls.length > 0 && <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-sm">
-                  {project.githubUrls.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white"><GitBranch className="mr-2 inline-block h-4 w-4" aria-hidden="true" />{link.label === 'Repository' ? 'Source code' : `${link.label} source code`}</a>)}
+                {project.githubUrls.length > 0 && <div className={styles.sources}>
+                  {project.githubUrls.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}><GitBranch aria-hidden="true" />{link.label === 'Repository' ? 'Source code' : `${link.label} source code`}</a>)}
                 </div>}
               </div>
             </article>
