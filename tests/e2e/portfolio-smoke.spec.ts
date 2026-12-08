@@ -63,7 +63,7 @@ test('black hole uses live WebGL normally and the reference artwork for reduced 
   const scene = page.locator('[class*="canvas"] > div');
   await expect(scene).toHaveAttribute('data-render-mode', 'static');
   await expect.poll(() => scene.evaluate(element => getComputedStyle(element).backgroundImage))
-    .toContain('blackhole-static-reference.webp');
+    .toContain('blackhole-shader-frame-v2.webp');
 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(scene).toHaveAttribute('data-render-mode', 'webgl');
@@ -72,11 +72,40 @@ test('black hole uses live WebGL normally and the reference artwork for reduced 
     element.querySelector('canvas')?.remove();
   });
   await expect.poll(() => scene.evaluate(element => getComputedStyle(element).backgroundImage))
-    .toContain('blackhole-static-reference.webp');
+    .toContain('blackhole-shader-frame-v2.webp');
   const landingImageRequests = await page.evaluate(() => performance.getEntriesByType('resource')
     .map(entry => entry.name)
     .filter(name => name.includes('landing-cinematic')));
   expect(landingImageRequests).toEqual([]);
+});
+
+test('homepage does not load obsolete artwork before client hydration', async ({ browser }) => {
+  const noJsContext = await browser.newContext({ javaScriptEnabled: false, baseURL: 'http://127.0.0.1:4173' });
+  const noJsPage = await noJsContext.newPage();
+  await noJsPage.setViewportSize({ width: 1440, height: 900 });
+  await noJsPage.goto('/');
+
+  const scene = noJsPage.locator('[class*="canvas"] > div');
+  await expect(scene).toHaveAttribute('data-render-mode', 'loading');
+  await expect.poll(() => scene.evaluate(element => getComputedStyle(element).backgroundImage))
+    .toBe('none');
+  const legacyImageRequests = await noJsPage.evaluate(() => performance.getEntriesByType('resource')
+    .map(entry => entry.name)
+    .filter(name => name.includes('/images/space-nebula.webp') || name.includes('blackhole-static-reference')));
+  expect(legacyImageRequests).toEqual([]);
+
+  await noJsContext.close();
+
+  const liveContext = await browser.newContext({ baseURL: 'http://127.0.0.1:4173' });
+  const livePage = await liveContext.newPage();
+  await livePage.goto('/');
+  const liveScene = livePage.locator('[class*="canvas"] > div');
+  await expect(liveScene).toHaveAttribute('data-render-mode', 'webgl');
+  const homepageImageRequests = await livePage.evaluate(() => performance.getEntriesByType('resource')
+    .map(entry => entry.name)
+    .filter(name => name.includes('/images/space-nebula.webp') || name.includes('blackhole-static-reference')));
+  expect(homepageImageRequests).toEqual([]);
+  await liveContext.close();
 });
 
 test('representative deep links are present in the static export', async ({ page }) => {
