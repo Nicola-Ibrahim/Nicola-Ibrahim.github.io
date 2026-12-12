@@ -56,7 +56,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-dark text-light font-sans antialiased overflow-x-hidden">
+      <body className="bg-dark text-light font-sans antialiased overflow-x-hidden" suppressHydrationWarning>
         <HeroSpaceTransitionProvider>{children}</HeroSpaceTransitionProvider>
       </body>
     </html>
