@@ -1,4 +1,4 @@
-import { GraduationCap, Quote } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import styles from './AboutSections.module.css';
 
 export function AboutSection() {
@@ -17,20 +17,10 @@ export function AboutSection() {
 export function EducationSection() {
   return (
     <section id="education" className={styles.education}>
-      <div className={styles.educationGrid}>
-        <div className={styles.educationItem}>
-          <h2><GraduationCap aria-hidden="true" />Education</h2>
-          <h3>M.Sc. Computer Engineering</h3>
-          <p>Paderborn University, Germany</p>
-          <p className={styles.thesis}>Thesis: Tracing the Objectives Backwards</p>
-        </div>
-        <div className={styles.testimonial}>
-          <h2><Quote aria-hidden="true" />Testimonial</h2>
-          <blockquote>
-            <p>“Nicola is a brilliant engineer who quickly grasped our complex requirements and delivered a scalable solution.”</p>
-            <footer><strong>Raphael Meyer-Alten</strong><span>CEO at Choyze Company</span></footer>
-          </blockquote>
-        </div>
+      <div className={styles.educationItem}>
+        <h2><GraduationCap aria-hidden="true" />Education</h2>
+        <h3>M.Sc. Computer Engineering</h3>
+        <p>Paderborn University, Germany</p>
       </div>
     </section>
   );
