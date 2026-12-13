@@ -125,6 +125,10 @@
     transition: color 200ms, border-color 200ms, background 200ms;
   }
 
+  @media (max-width: 900px), (pointer: coarse) {
+    .return-link { min-height: 44px; }
+  }
+
   .return-link:hover {
     border-color: var(--space-accent);
     color: var(--space-ink);

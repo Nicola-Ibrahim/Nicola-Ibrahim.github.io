@@ -70,7 +70,7 @@ function createMdxComponents() {
 
   table: (props: React.ComponentPropsWithoutRef<'table'>) => (
     <div className="my-10 overflow-x-auto rounded-xl border border-white/10 bg-[#252e36]">
-      <table className="w-full text-left border-collapse" {...props} />
+      <table className="w-full min-w-[440px] text-left border-collapse" {...props} />
     </div>
   ),
   thead: (props: React.ComponentPropsWithoutRef<'thead'>) => (
@@ -80,10 +80,10 @@ function createMdxComponents() {
     <tr className="border-b border-white/[0.07] last:border-0 hover:bg-white/[0.025] transition-colors" {...props} />
   ),
   th: (props: React.ComponentPropsWithoutRef<'th'>) => (
-    <th className="px-6 py-4 text-left text-xs font-semibold tracking-wide text-[#dfe6e9]" {...props} />
+    <th className="min-w-[96px] px-3 py-4 text-left text-xs font-semibold tracking-wide text-[#dfe6e9] sm:px-6" {...props} />
   ),
   td: (props: React.ComponentPropsWithoutRef<'td'>) => (
-    <td className="px-6 py-4 text-[14px] leading-relaxed text-[#c8d2d7]" {...props} />
+    <td className="min-w-[96px] px-3 py-4 text-[14px] leading-relaxed text-[#c8d2d7] sm:px-6" {...props} />
   ),
 
   code: (props: React.ComponentPropsWithoutRef<'code'>) => {

@@ -27,12 +27,12 @@ export function Sidebar({
         <details className="rounded-xl border border-white/10 bg-white/[0.03]">
           <summary className="cursor-pointer px-4 py-3 font-medium text-[#dce6e8]">Browse tracks and chapters</summary>
           <div className="max-h-[55vh] overflow-y-auto border-t border-white/10 px-4 py-3">
-            <Link href="/roadmap" className="block py-2 text-sm text-[#c6d9d7]">All tracks</Link>
+            <Link href="/roadmap" className="block py-3 text-sm text-[#c6d9d7]">All tracks</Link>
             {roadmaps.map(track => (
               <div key={track.id} className="border-t border-white/10 py-2">
-                <Link href={`/roadmap/${track.id}`} aria-current={activeTab === track.id && !activeCategory ? 'page' : undefined} className="block py-1 text-sm font-medium text-[#dce6e8]">{track.title}</Link>
+                <Link href={`/roadmap/${track.id}`} aria-current={activeTab === track.id && !activeCategory ? 'page' : undefined} className="block py-3 text-sm font-medium text-[#dce6e8]">{track.title}</Link>
                 {activeTab === track.id && track.categories.map(category => (
-                  <Link key={category.slug} href={`/roadmap/${track.id}/${category.slug}`} aria-current={activeCategory === category.slug ? 'page' : undefined} className="block py-1.5 pl-4 text-sm text-[#b8c7cd] aria-[current=page]:font-semibold aria-[current=page]:text-[#e1e9eb]">
+                  <Link key={category.slug} href={`/roadmap/${track.id}/${category.slug}`} aria-current={activeCategory === category.slug ? 'page' : undefined} className="block py-3 pl-4 text-sm text-[#b8c7cd] aria-[current=page]:font-semibold aria-[current=page]:text-[#e1e9eb]">
                     {category.title}
                   </Link>
                 ))}

@@ -12,7 +12,7 @@ export function Header() {
             href="/roadmap"
             className="group flex min-w-0 items-center gap-3 transition-opacity hover:opacity-80"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary sm:h-10 sm:w-10">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary sm:h-10 sm:w-10">
               <Compass className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -30,7 +30,7 @@ export function Header() {
           <Link 
             href="/"
             aria-label="Back to portfolio"
-            className="inline-flex items-center gap-2 rounded-full p-2 text-xs font-semibold text-slate-300 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full p-2 text-xs font-semibold text-slate-300 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary sm:min-w-0 lg:min-h-0"
           >
             <ArrowLeft size={16} aria-hidden="true" /> <span className="hidden sm:inline">Portfolio</span>
           </Link>
