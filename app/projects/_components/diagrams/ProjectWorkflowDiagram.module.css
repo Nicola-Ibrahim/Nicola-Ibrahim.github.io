@@ -77,14 +77,11 @@
   .ragFlow { grid-template-columns:minmax(0,1fr) 112px minmax(0,1fr); gap:8px; }
 }
 @media(max-width:650px) {
-  .evolution { width:100%; aspect-ratio:1.25; }
-  .loopNode { width:38%; min-height:64px; padding:7px 9px; }
-  .generate { left:31%; }
-  .execute { top:36%; }
-  .score { right:6%; }
-  .refine { bottom:4%; }
-  .loopCenter { top:48%; }
-  .orbitPacket { inset:8% 7%; }
+  .evolution { display:grid; width:100%; aspect-ratio:auto; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .loop { z-index:0; opacity:.18; }
+  .loopNode { position:relative; z-index:1; inset:auto; width:auto; min-width:0; min-height:96px; padding:8px; }
+  .loopCenter { position:relative; z-index:1; top:auto; left:auto; grid-column:1/-1; transform:none; padding:4px 0 8px; }
+  .orbitPacket { display:none; }
   .flowRow { flex-direction:column; align-items:stretch; }
   .flowNode { flex:auto; min-height:64px; }
   .flowArrow { align-self:center; transform:rotate(90deg); }
@@ -97,6 +94,12 @@
   .rightArrow { display:none; }
   .downArrow { position:absolute; z-index:1; right:calc(50% - 9px); bottom:-16px; display:block; width:18px; height:18px; padding:2px; color:#93b5ba; background:#0b111a; }
   .stage:last-child .downArrow { display:none; }
+}
+@media(max-width:360px) {
+  .evolution { grid-template-columns:1fr; }
+  .loopCenter { grid-column:1; }
+  .benchmark { grid-template-columns:minmax(0,1fr); }
+  .benchmark>span,.benchmark strong { grid-column:1; }
 }
 @media(prefers-reduced-motion:reduce) {
   .loop path,.orbitPacket,.asyncLink svg { animation:none; }

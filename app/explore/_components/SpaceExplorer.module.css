@@ -164,6 +164,9 @@
 }
 .progress .currentDot { width: 44px; }
 .progress .currentDot::before { width: 28px; background: #69e1d9; }
+@media (max-width: 900px), (pointer: coarse) {
+  .progress button { width: 44px; height: 44px; }
+}
 .travelling .mapTop,
 .travelling .sceneControls,
 .travelling .worldCaption { opacity: 0; transition: opacity 500ms; }
