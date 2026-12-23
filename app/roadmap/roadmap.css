@@ -5,7 +5,7 @@
 
 .roadmap-page > header {
   border-color: color-mix(in srgb,var(--space-border) 65%,transparent);
-  background: color-mix(in srgb,var(--space-panel) 92%,transparent);
+  background: var(--space-bg);
 }
 
 .roadmap-article {

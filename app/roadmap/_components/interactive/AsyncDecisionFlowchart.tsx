@@ -5,14 +5,14 @@ import { GitBranch } from 'lucide-react';
 
 export default function AsyncDecisionFlowchart() {
   return (
-  <div className="mt-8 p-6 bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 rounded-2xl font-sans overflow-x-auto shadow-sm transition-colors">
-    <h4 className="text-center font-bold mb-8 text-slate-800 dark:text-slate-100 text-lg flex items-center justify-center gap-2 uppercase tracking-wide">
+  <div className="mt-8 p-6 bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 rounded-xl font-sans overflow-x-auto transition-colors">
+    <h4 className="text-center font-bold mb-8 text-slate-800 dark:text-slate-100 text-section flex items-center justify-center gap-2 uppercase tracking-wide">
       <GitBranch className="w-5 h-5 text-teal-500" /> The Execution Model Decision Tree
     </h4>
     <div className="flex flex-col items-center min-w-[700px] relative pb-4 text-center">
       
       {/* Node 1 */}
-      <div className="bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 px-6 py-3 rounded-full font-black text-slate-700 dark:text-slate-200 shadow-sm z-10 flex items-center justify-center min-w-[200px] uppercase tracking-tight transition-colors">
+      <div className="bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 px-6 py-3 rounded-lg font-semibold text-slate-700 dark:text-slate-200 z-10 flex items-center justify-center min-w-[200px] uppercase tracking-tight transition-colors">
         Write a function
       </div>
 
@@ -26,7 +26,7 @@ export default function AsyncDecisionFlowchart() {
           <div className="absolute right-0 top-0 w-1/2 h-0.5 bg-slate-300 dark:bg-slate-600"></div>
           <div className="text-[10px] font-black text-slate-500 dark:text-slate-400 mb-2 mr-[140px] bg-slate-50 dark:bg-slate-900 px-2 relative -top-3 z-10">NO</div>
           
-          <div className="bg-teal-50 dark:bg-teal-900/40 border-2 border-teal-200 dark:border-teal-500/30 px-5 py-3 rounded-xl shadow-sm text-center w-[160px] relative z-10 mr-6 transition-colors">
+          <div className="bg-teal-50 dark:bg-teal-900/40 border-2 border-teal-200 dark:border-teal-500/30 px-5 py-3 rounded-xl text-center w-[160px] relative z-10 mr-6 transition-colors">
             <div className="font-black text-teal-900 dark:text-teal-200 text-xs uppercase tracking-tighter">Plain `def`</div>
             <div className="text-[10px] text-teal-700 dark:text-teal-400 mt-1 font-bold">Domain layer</div>
             <div className="text-[9px] text-teal-500/80 dark:text-teal-300/60 mt-2 pt-2 border-t border-teal-200/50 dark:border-teal-500/20">e.g. Order.calculate()</div>
@@ -35,7 +35,7 @@ export default function AsyncDecisionFlowchart() {
 
         {/* Center Node 2 */}
         <div className="flex flex-col items-center relative z-10 mx-4">
-          <div className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 px-6 py-4 rounded-xl shadow-sm text-center w-[220px] transition-colors">
+          <div className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 px-6 py-4 rounded-xl text-center w-[220px] transition-colors">
             <div className="font-bold text-slate-800 dark:text-slate-100 text-sm">Does it touch I/O?</div>
             <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">DB, HTTP, Redis, files</div>
           </div>
@@ -44,7 +44,7 @@ export default function AsyncDecisionFlowchart() {
           <div className="text-slate-400 dark:text-slate-500 text-[10px] font-black mb-1">↓ YES</div>
           
           {/* Node 3 */}
-          <div className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 px-6 py-4 rounded-xl shadow-sm text-center w-[220px] transition-colors">
+          <div className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 px-6 py-4 rounded-xl text-center w-[220px] transition-colors">
             <div className="font-bold text-slate-800 dark:text-slate-100 text-sm">Async lib available?</div>
             <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">asyncpg, httpx...</div>
           </div>
@@ -61,7 +61,7 @@ export default function AsyncDecisionFlowchart() {
           <div className="absolute right-0 top-0 w-1/2 h-0.5 bg-slate-300 dark:bg-slate-600"></div>
           <div className="text-[10px] font-black text-slate-500 dark:text-slate-400 mb-2 mr-[140px] bg-slate-50 dark:bg-slate-900 px-2 relative -top-3 z-10">NO</div>
           
-          <div className="bg-rose-50 dark:bg-rose-900/40 border-2 border-rose-200 dark:border-rose-500/30 px-4 py-3 rounded-xl shadow-sm text-center w-[160px] relative z-10 mr-6 transition-colors">
+          <div className="bg-rose-50 dark:bg-rose-900/40 border-2 border-rose-200 dark:border-rose-500/30 px-4 py-3 rounded-xl text-center w-[160px] relative z-10 mr-6 transition-colors">
             <div className="font-black text-rose-900 dark:text-rose-200 text-xs uppercase tracking-tighter">`def` + Thread</div>
             <div className="text-[10px] text-rose-700 dark:text-rose-400 mt-1 font-bold">In worker pool</div>
             <div className="text-[9px] text-rose-500/80 dark:text-rose-300/60 mt-2 pt-2 border-t border-rose-200/50 dark:border-rose-500/20">FastAPI handles automatically</div>
@@ -73,7 +73,7 @@ export default function AsyncDecisionFlowchart() {
           <div className="w-0.5 h-8 bg-slate-300 dark:bg-slate-600"></div>
           <div className="text-slate-400 dark:text-slate-500 text-[10px] font-black mb-1">↓ YES</div>
           
-          <div className="bg-amber-50 dark:bg-amber-900/40 border-2 border-amber-200 dark:border-amber-500/30 px-6 py-4 rounded-xl shadow-sm text-center w-[220px] transition-colors">
+          <div className="bg-amber-50 dark:bg-amber-900/40 border-2 border-amber-200 dark:border-amber-500/30 px-6 py-4 rounded-xl text-center w-[220px] transition-colors">
             <div className="font-black text-amber-900 dark:text-amber-200 text-sm uppercase">`async def` + `await`</div>
             <div className="text-xs text-amber-700 dark:text-amber-400 mt-1 font-bold">Infrastructure adapter</div>
             <div className="text-[9px] text-amber-600/80 dark:text-amber-300/60 mt-2 pt-2 border-t border-amber-200/50 dark:border-amber-500/20">await conn.fetch()</div>
@@ -83,7 +83,7 @@ export default function AsyncDecisionFlowchart() {
           <div className="text-slate-400 dark:text-slate-500 text-[10px] font-black mb-1">↓</div>
           
           {/* Node 5 */}
-          <div className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 px-6 py-4 rounded-xl shadow-sm text-center w-[220px] transition-colors">
+          <div className="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 px-6 py-4 rounded-xl text-center w-[220px] transition-colors">
             <div className="font-bold text-slate-800 dark:text-slate-100 text-sm">Heavy CPU job?</div>
             <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">analytics, ML, PDFs</div>
           </div>
@@ -94,7 +94,7 @@ export default function AsyncDecisionFlowchart() {
           <div className="absolute left-0 top-[125px] w-[50%] h-0.5 bg-slate-300 dark:bg-slate-600"></div>
           <div className="text-[10px] font-black text-slate-500 dark:text-slate-400 mb-2 ml-8 bg-slate-50 dark:bg-slate-900 px-2 relative -top-3 z-10">YES</div>
           
-          <div className="bg-red-50 dark:bg-red-900/40 border-2 border-red-200 dark:border-red-500/30 px-5 py-3 rounded-xl shadow-sm text-center w-[160px] relative z-10 ml-4 transition-colors">
+          <div className="bg-red-50 dark:bg-red-900/40 border-2 border-red-200 dark:border-red-500/30 px-5 py-3 rounded-xl text-center w-[160px] relative z-10 ml-4 transition-colors">
             <div className="font-black text-red-900 dark:text-red-200 text-xs uppercase tracking-tighter">Celery Task</div>
             <div className="text-[10px] text-red-700 dark:text-red-400 mt-1 font-bold">Background process</div>
           </div>
@@ -105,15 +105,15 @@ export default function AsyncDecisionFlowchart() {
       <div className="w-0.5 h-8 bg-slate-300 dark:bg-slate-600"></div>
       <div className="text-slate-400 dark:text-slate-500 text-[10px] font-black mb-2">↓ NO</div>
       
-      <div className="bg-emerald-50 dark:bg-emerald-900/40 border-2 border-emerald-200 dark:border-emerald-500/30 px-6 py-4 rounded-xl shadow-sm text-center z-10 min-w-[280px] transition-colors">
+      <div className="bg-emerald-50 dark:bg-emerald-900/40 border-2 border-emerald-200 dark:border-emerald-500/30 px-6 py-4 rounded-xl text-center z-10 min-w-[280px] transition-colors">
         <div className="font-black text-emerald-900 dark:text-emerald-200 text-sm uppercase tracking-tight">`async def` — Application layer</div>
         <div className="text-xs text-emerald-700 dark:text-emerald-400 mt-1 font-bold">Orchestrates awaits — no raw I/O</div>
       </div>
 
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12 font-sans transition-colors duration-500">
-        <div className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col border border-slate-200 dark:border-slate-700 transition-colors">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-12 font-sans transition-colors duration-200">
+        <div className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700 transition-colors">
           <div className="bg-teal-600 py-3 px-4 text-center font-black text-white text-[10px] uppercase tracking-widest">FastAPI async/await</div>
           <div className="p-6 flex flex-col gap-4 text-xs text-center text-slate-700 dark:text-slate-300 flex-grow">
             <p className="font-bold">I/O concurrency<br/><span className="text-[10px] font-normal opacity-70">single process</span></p>
@@ -123,7 +123,7 @@ export default function AsyncDecisionFlowchart() {
             <p className="text-slate-500 dark:text-slate-400 italic">NOT parallelism.<br/>NOT multi-process.<br/>Just efficient waiting.</p>
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col border border-slate-200 dark:border-slate-700 transition-colors">
+        <div className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700 transition-colors">
           <div className="bg-amber-600 py-3 px-4 text-center font-black text-white text-[10px] uppercase tracking-widest">Redis + Celery</div>
           <div className="p-6 flex flex-col gap-4 text-xs text-center text-slate-700 dark:text-slate-300 flex-grow">
             <p className="font-bold">System-level async<br/><span className="text-[10px] font-normal opacity-70">true parallelism</span></p>
@@ -133,7 +133,7 @@ export default function AsyncDecisionFlowchart() {
             <p className="text-slate-500 dark:text-slate-400 italic">Redis = the queue<br/>(broker + store).<br/>CPU-heavy safe.</p>
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg flex flex-col border border-slate-200 dark:border-slate-700 transition-colors">
+        <div className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden flex flex-col border border-slate-200 dark:border-slate-700 transition-colors">
           <div className="bg-emerald-600 py-3 px-4 text-center font-black text-white text-[10px] uppercase tracking-widest">Push to frontend</div>
           <div className="p-6 flex flex-col gap-4 text-xs text-center text-slate-700 dark:text-slate-300 flex-grow">
             <p className="font-bold">Event notification<br/><span className="text-[10px] font-normal opacity-70">server → browser</span></p>

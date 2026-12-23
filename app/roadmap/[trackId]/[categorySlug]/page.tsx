@@ -51,39 +51,39 @@ function createMdxComponents() {
       return React.createElement(Callout, { type, children: props.children });
     }
     return React.createElement('blockquote', {
-      className: 'my-6 border-l-2 border-[#8faeae] pl-5 text-[#c6d0d5] italic leading-relaxed',
+      className: 'my-6 border-l-2 border-accent pl-5 text-body italic leading-[1.65]',
       ...props
     });
   },
 
   h1: (props: React.ComponentPropsWithoutRef<'h1'>) => React.createElement('h1', {
-    className: 'mb-10 text-3xl font-bold leading-[1.14] tracking-tight text-[#e8eef0] md:text-[2.7rem]',
+    className: 'mb-4 text-[32px] font-semibold leading-[1.1] tracking-tight text-light md:text-[clamp(40px,3.2vw,48px)]',
     ...props
   }),
-  h2: (props: React.ComponentPropsWithoutRef<'h2'>) => React.createElement('h2', { id: headingId(props.children), className: 'mt-14 mb-6 scroll-mt-28 border-l-[3px] border-[#8faeae] pl-4 text-xl font-semibold tracking-tight text-[#e5ebed] md:text-2xl', ...props }),
-  h3: (props: React.ComponentPropsWithoutRef<'h3'>) => React.createElement('h3', { id: headingId(props.children), className: 'mt-10 mb-5 scroll-mt-28 text-lg font-semibold tracking-tight text-[#dce4e7] md:text-xl', ...props }),
-  h4: (props: React.ComponentPropsWithoutRef<'h4'>) => React.createElement('h4', { id: headingId(props.children), className: 'mt-8 mb-4 scroll-mt-28 text-base font-semibold tracking-tight text-[#d7e0e3] md:text-lg', ...props }),
-  p: (props: React.ComponentPropsWithoutRef<'p'>) => React.createElement('p', { className: 'mb-6 max-w-[72ch] text-[15px] leading-[1.8] text-[#c8d2d7] sm:text-base', ...props }),
-  ul: (props: React.ComponentPropsWithoutRef<'ul'>) => React.createElement('ul', { className: 'mb-8 list-disc space-y-3 pl-6 text-[15px] leading-[1.75] text-[#c8d2d7] sm:text-base', ...props }),
-  li: (props: React.ComponentPropsWithoutRef<'li'>) => React.createElement('li', { className: 'leading-relaxed', ...props }),
-  strong: (props: React.ComponentPropsWithoutRef<'strong'>) => React.createElement('strong', { className: 'font-semibold text-[#d7e0e3]', ...props }),
+  h2: (props: React.ComponentPropsWithoutRef<'h2'>) => React.createElement('h2', { id: headingId(props.children), className: 'mt-12 mb-6 scroll-mt-28 border-l-2 border-accent pl-4 text-[22px] font-semibold tracking-tight text-light md:text-[clamp(24px,1.9vw,28px)]', ...props }),
+  h3: (props: React.ComponentPropsWithoutRef<'h3'>) => React.createElement('h3', { id: headingId(props.children), className: 'mt-8 mb-4 scroll-mt-28 text-[22px] font-semibold tracking-tight text-light md:text-2xl', ...props }),
+  h4: (props: React.ComponentPropsWithoutRef<'h4'>) => React.createElement('h4', { id: headingId(props.children), className: 'mt-8 mb-4 scroll-mt-28 text-base font-semibold tracking-tight text-light md:text-lg', ...props }),
+  p: (props: React.ComponentPropsWithoutRef<'p'>) => React.createElement('p', { className: 'mb-6 max-w-[72ch] text-base leading-[1.65] text-body', ...props }),
+  ul: (props: React.ComponentPropsWithoutRef<'ul'>) => React.createElement('ul', { className: 'mb-8 list-disc space-y-3 pl-6 text-base leading-[1.65] text-body', ...props }),
+  li: (props: React.ComponentPropsWithoutRef<'li'>) => React.createElement('li', { className: 'leading-[1.65]', ...props }),
+  strong: (props: React.ComponentPropsWithoutRef<'strong'>) => React.createElement('strong', { className: 'font-semibold text-light', ...props }),
 
   table: (props: React.ComponentPropsWithoutRef<'table'>) => (
-    <div className="my-10 overflow-x-auto rounded-xl border border-white/10 bg-[#252e36]">
+    <div className="my-10 overflow-x-auto rounded-xl border border-border bg-surface">
       <table className="w-full min-w-[440px] text-left border-collapse" {...props} />
     </div>
   ),
   thead: (props: React.ComponentPropsWithoutRef<'thead'>) => (
-    <thead className="border-b border-white/10 bg-white/[0.025]" {...props} />
+    <thead className="border-b border-border bg-dark-lighter" {...props} />
   ),
   tr: (props: React.ComponentPropsWithoutRef<'tr'>) => (
-    <tr className="border-b border-white/[0.07] last:border-0 hover:bg-white/[0.025] transition-colors" {...props} />
+    <tr className="border-b border-border last:border-0 hover:bg-dark-lighter transition-colors" {...props} />
   ),
   th: (props: React.ComponentPropsWithoutRef<'th'>) => (
-    <th className="min-w-[96px] px-3 py-4 text-left text-xs font-semibold tracking-wide text-[#dfe6e9] sm:px-6" {...props} />
+    <th className="min-w-[96px] px-3 py-4 text-left text-xs font-semibold tracking-wide text-light sm:px-6" {...props} />
   ),
   td: (props: React.ComponentPropsWithoutRef<'td'>) => (
-    <td className="min-w-[96px] px-3 py-4 text-[14px] leading-relaxed text-[#c8d2d7] sm:px-6" {...props} />
+    <td className="min-w-[96px] px-3 py-4 text-sm leading-[1.65] text-body sm:px-6" {...props} />
   ),
 
   code: (props: React.ComponentPropsWithoutRef<'code'>) => {
@@ -91,7 +91,7 @@ function createMdxComponents() {
     if (!isInline) return <code {...props} />;
     return (
       <code
-        className="mx-[0.1em] rounded border border-white/10 bg-white/[0.06] px-[0.3em] py-[0.1em] font-mono text-[0.85em] font-medium text-[#dce6e8]"
+        className="mx-[0.1em] whitespace-nowrap rounded border border-border bg-surface px-[0.3em] py-[0.1em] font-mono text-[0.85em] font-medium text-light"
         {...props}
       />
     );
@@ -167,7 +167,7 @@ export default async function ModulePage({ params }: { params: Promise<{ trackId
     <div className="flex gap-8 xl:gap-12 pt-2">
       <div className="flex-1 min-w-0">
         {/* Breadcrumbs */}
-        <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#aebdc4]">
+        <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
           <Link href="/" className="flex items-center gap-1.5 hover:text-primary transition-colors">
             <Home className="w-3.5 h-3.5" /> Home
           </Link>
@@ -178,12 +178,12 @@ export default async function ModulePage({ params }: { params: Promise<{ trackId
             {currentRoadmap.title}
           </Link>
           <ChevronRight className="w-3 h-3 opacity-30" />
-          <span className="text-[#dce6e8]">{categoryMeta.title.split(':')[1]?.trim() || categoryMeta.title}</span>
+          <span className="text-light">{categoryMeta.title.split(':')[1]?.trim() || categoryMeta.title}</span>
         </nav>
 
-        <div className="mb-9 rounded-xl border border-white/10 bg-white/[0.025] px-5 py-4">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#c3d7d7]">Chapter {String(categoryIndex + 1).padStart(2, '0')} / {String(roadmap.categories.length).padStart(2, '0')}</p>
-          <p className="m-0 text-sm text-[#b8c6cd]">{category.content.length} topics in this chapter</p>
+        <div className="mb-9 rounded-xl border border-border bg-dark-lighter px-5 py-4">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-accent">Chapter {String(categoryIndex + 1).padStart(2, '0')} / {String(roadmap.categories.length).padStart(2, '0')}</p>
+          <p className="m-0 text-sm text-body">{category.content.length} topics in this chapter</p>
         </div>
 
         <article className="roadmap-article prose max-w-none">
@@ -207,17 +207,17 @@ export default async function ModulePage({ params }: { params: Promise<{ trackId
           />
         </article>
 
-        <nav aria-label="Chapter navigation" className="mt-16 grid gap-3 border-t border-white/10 pt-7 sm:grid-cols-2">
+        <nav aria-label="Chapter navigation" className="mt-16 grid gap-3 border-t border-border pt-7 sm:grid-cols-2">
           {previousCategory ? (
-            <Link href={`/roadmap/${trackId}/${previousCategory.slug}`} className="group rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-primary">
+            <Link href={`/roadmap/${trackId}/${previousCategory.slug}`} className="group rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-primary">
               <span className="mb-2 flex items-center gap-2 text-xs text-primary"><ArrowLeft size={14} /> Previous chapter</span>
-              <strong className="text-sm text-slate-100 group-hover:text-white">{previousCategory.title}</strong>
+              <strong className="text-sm text-light group-hover:text-white">{previousCategory.title}</strong>
             </Link>
           ) : <span />}
           {nextCategory && (
-            <Link href={`/roadmap/${trackId}/${nextCategory.slug}`} className="group rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-primary">
+            <Link href={`/roadmap/${trackId}/${nextCategory.slug}`} className="group rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-primary">
               <span className="mb-2 flex items-center gap-2 text-xs text-primary">Next chapter <ArrowRight size={14} /></span>
-              <strong className="text-sm text-slate-100 group-hover:text-white">{nextCategory.title}</strong>
+              <strong className="text-sm text-light group-hover:text-white">{nextCategory.title}</strong>
             </Link>
           )}
         </nav>

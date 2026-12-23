@@ -1,14 +1,13 @@
 'use client';
 
 import { motion, useReducedMotion } from 'framer-motion';
-import styles from './FlightVeil.module.css';
 
 export default function FlightVeil({ active }: { active: boolean }) {
   const reducedMotion = useReducedMotion();
   return (
     <motion.span
       aria-hidden="true"
-      className={styles.veil}
+      className="fixed inset-0 z-[100] pointer-events-none bg-[radial-gradient(circle_at_50%_46%,var(--space-accent),var(--space-bg)_70%)] [will-change:opacity]"
       initial={false}
       animate={{ opacity: active ? 1 : 0 }}
       transition={{

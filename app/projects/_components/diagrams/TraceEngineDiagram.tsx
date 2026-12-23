@@ -21,7 +21,7 @@ export default function TraceEngineDiagram() {
           <div className={styles.plot}>
             <svg viewBox="0 0 300 190" role="img" aria-label="Illustrative Pareto front with a selected target objective">
               <defs>
-                <pattern id="trace-objective-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#46606b" strokeWidth=".7" opacity=".38" /></pattern>
+                <pattern id="trace-objective-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="var(--space-border)" strokeWidth=".7" opacity=".38" /></pattern>
               </defs>
               <rect x="34" y="16" width="242" height="145" fill="url(#trace-objective-grid)" />
               <path d="M34 16V161H276" className={styles.axis} />
@@ -43,7 +43,7 @@ export default function TraceEngineDiagram() {
           <p>Inverse estimators propose more than one design that may reach the target.</p>
           <div className={`${styles.plot} ${styles.decisionPlot}`}>
             <svg viewBox="0 0 300 190" role="img" aria-label="Illustrative candidate design parameters returned by the inverse mapping">
-              <defs><pattern id="trace-decision-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#46606b" strokeWidth=".7" opacity=".38" /></pattern></defs>
+              <defs><pattern id="trace-decision-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="var(--space-border)" strokeWidth=".7" opacity=".38" /></pattern></defs>
               <rect x="34" y="16" width="242" height="145" fill="url(#trace-decision-grid)" />
               <path d="M34 16V161H276" className={styles.axis} />
               <text x="38" y="13" className={styles.axisLabel}>Parameter B</text><text x="222" y="179" className={styles.axisLabel}>Parameter A</text>

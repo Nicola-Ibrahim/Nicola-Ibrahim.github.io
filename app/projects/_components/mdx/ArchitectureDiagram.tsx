@@ -11,16 +11,16 @@ interface ArchitectureDiagramProps {
 
 export const ArchitectureDiagram = ({ src, alt, caption, children, plain = false }: ArchitectureDiagramProps) => {
   return (
-    <figure className={`my-12 relative overflow-hidden border border-white/10 group ${plain ? 'rounded-xl bg-[#0b111a]' : 'rounded-2xl bg-[#0a0a0a] shadow-2xl'}`}>
-      {!plain && <div className="h-8 bg-white/5 border-b border-white/5 flex items-center px-4 gap-1.5 grayscale opacity-50">
-        <div className="w-2.5 h-2.5 rounded-full bg-red-500/30"></div>
-        <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/30"></div>
-        <div className="w-2.5 h-2.5 rounded-full bg-green-500/30"></div>
-        <span className="text-[10px] ml-2 text-white/20 font-black uppercase tracking-widest leading-none">
+    <figure className={`group relative my-12 overflow-hidden rounded-xl border border-border ${plain ? 'bg-surface' : 'bg-dark'}`}>
+      {!plain && <div className="flex h-8 items-center gap-1.5 border-b border-border bg-surface px-4">
+        <div className="h-2.5 w-2.5 rounded-full bg-accent/30"></div>
+        <div className="h-2.5 w-2.5 rounded-full bg-accent/45"></div>
+        <div className="h-2.5 w-2.5 rounded-full bg-accent/60"></div>
+        <span className="ml-2 text-[10px] font-semibold uppercase leading-none tracking-wide text-muted">
           {alt}
         </span>
       </div>}
-      <div className={`${plain ? 'p-4 md:p-6' : 'p-8 md:p-12'} bg-white/[0.02] flex items-center justify-center min-h-[300px]`}>
+      <div className={`${plain ? 'p-4 md:p-6' : 'p-8 md:p-12'} flex min-h-[300px] items-center justify-center bg-light/[0.02]`}>
         {children ? (
           <div className="w-full">
             {children}
@@ -31,12 +31,12 @@ export const ArchitectureDiagram = ({ src, alt, caption, children, plain = false
             alt={alt} 
             width={1200}
             height={800}
-            className="w-full h-auto rounded-lg shadow-inner group-hover:scale-[1.01] transition-transform duration-700" 
+            className="h-auto w-full rounded-lg transition-transform duration-200 group-hover:scale-[1.01]"
           />
         ) : null}
       </div>
       {caption && (
-        <figcaption className={`px-6 py-4 bg-black/20 border-t border-white/5 text-slate-400 ${plain ? 'text-sm' : 'text-[11px] font-medium tracking-wide uppercase'}`}>
+        <figcaption className={`border-t border-border bg-dark px-6 py-4 text-muted ${plain ? 'text-sm' : 'text-xs font-medium tracking-wide uppercase'}`}>
           {caption}
         </figcaption>
       )}

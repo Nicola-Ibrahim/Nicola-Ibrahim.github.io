@@ -1,7 +1,7 @@
 .explorer {
   min-height: 100svh;
-  color: #eefbfc;
-  background: #030b17;
+  color: var(--space-ink);
+  background: var(--space-bg);
 }
 .scene {
   position: relative;
@@ -9,14 +9,14 @@
   min-height: 680px;
   overflow: hidden;
   isolation: isolate;
-  background: #030b17;
+  background: var(--space-bg);
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
   outline: none;
 }
 .scene:active { cursor: grabbing; }
-.scene:focus-visible { outline: 2px solid #a4f5ec; outline-offset: -5px; }
+.scene:focus-visible { outline: 2px solid var(--space-accent); outline-offset: -5px; }
 .scene::after {
   content: '';
   position: absolute;
@@ -61,7 +61,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #9dc0c7;
+  color: var(--space-body);
   font: 700 .65rem/1.4 monospace;
   letter-spacing: .17em;
   pointer-events: none;
@@ -71,10 +71,9 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #58dfd3;
-  box-shadow: 0 0 15px #58dfd3;
+  background: var(--space-accent);
 }
-.coordinates { margin-left: auto; color: #7795a0; }
+.coordinates { margin-left: auto; color: var(--space-muted); }
 .planetLink {
   position: absolute;
   z-index: 4;
@@ -86,15 +85,15 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #eefcfd;
+  color: var(--space-ink);
   transform: translate(-50%, -50%);
   cursor: pointer;
 }
 .planetLink:disabled { cursor: wait; }
 .arrowButton:focus-visible,
-.progress button:focus-visible { outline: 2px solid #a4f5ec; outline-offset: 4px; }
+.progress button:focus-visible { outline: 2px solid var(--space-accent); outline-offset: 4px; }
 .planetLink:focus-visible { outline: none; }
-.planetLink:focus-visible .worldCaption strong { text-decoration: underline; text-decoration-color: #a4f5ec; text-underline-offset: 7px; }
+.planetLink:focus-visible .worldCaption strong { text-decoration: underline; text-decoration-color: var(--space-accent); text-underline-offset: 7px; }
 .worldCaption {
   position: absolute;
   top: calc(100% - 8px);
@@ -104,15 +103,15 @@
   align-items: center;
   gap: 6px;
   min-width: 240px;
-  color: #eefcfd;
+  color: var(--space-ink);
   text-align: center;
   transform: translateX(-50%);
   text-shadow: 0 2px 24px #000;
 }
-.worldIndex { color: #88d9d9; font: 700 .63rem/1.2 monospace; letter-spacing: .22em; }
+.worldIndex { color: var(--space-accent); font: 700 .63rem/1.2 monospace; letter-spacing: .22em; }
 .worldCaption strong { font-size: clamp(2.3rem, 4.5vw, 4.3rem); font-weight: 800; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
-.worldDetail { display: block; max-width: 320px; color: #c1d6dd; font-size: .88rem; line-height: 1.4; letter-spacing: 0; }
-.planetLink:hover .worldCaption strong, .planetLink:focus-visible .worldCaption strong { color: #b9fff8; }
+.worldDetail { display: block; max-width: 320px; color: var(--space-body); font-size: .88rem; line-height: 1.4; letter-spacing: 0; }
+.planetLink:hover .worldCaption strong, .planetLink:focus-visible .worldCaption strong { color: var(--space-accent); }
 .sceneControls {
   position: absolute;
   z-index: 20;
@@ -128,15 +127,15 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(149,218,225,.28);
+  border: 1px solid var(--space-border);
   border-radius: 50%;
-  background: rgba(7,26,39,.8);
-  color: #cef3f2;
+  background: var(--space-panel);
+  color: var(--space-ink);
   font-size: 1.2rem;
   cursor: pointer;
   transition: background 200ms, border-color 200ms;
 }
-.arrowButton:hover:not(:disabled) { border-color: #71d9d7; background: rgba(25,80,88,.8); }
+.arrowButton:hover:not(:disabled) { border-color: var(--space-accent); background: var(--space-panel); }
 .arrowButton:disabled { opacity: .27; cursor: default; }
 .progress { display: flex; align-items: center; gap: 2px; }
 .progress button {
@@ -158,12 +157,12 @@
   width: 8px;
   height: 8px;
   border-radius: 99px;
-  background: #56717f;
+  background: var(--space-muted);
   transform: translate(-50%, -50%);
   transition: width 240ms, background 240ms;
 }
 .progress .currentDot { width: 44px; }
-.progress .currentDot::before { width: 28px; background: #69e1d9; }
+.progress .currentDot::before { width: 28px; background: var(--space-accent); }
 @media (max-width: 900px), (pointer: coarse) {
   .progress button { width: 44px; height: 44px; }
 }

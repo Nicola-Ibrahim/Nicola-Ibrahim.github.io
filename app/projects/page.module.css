@@ -1,7 +1,0 @@
-.work { background:transparent; }
-.work :global(#projects) { background:transparent; padding-top:60px; padding-bottom:80px; }
-.work :global(#projects > div) { position:relative; }
-.work :global(#projects > div > div:first-child) { margin-bottom:44px; }
-.work :global(#projects h1) { color:var(--space-ink); font-size:var(--type-page); letter-spacing:-.045em; }
-.work :global(#projects h2) { color:var(--space-ink); font-size:clamp(1.75rem,2.1vw,2rem); letter-spacing:-.035em; line-height:1.2; }
-@media(max-width:700px) { .work :global(#projects) { padding-top:40px; padding-bottom:54px; } .work :global(#projects > div > div:first-child) { margin-bottom:32px; } }
