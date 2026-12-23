@@ -17,7 +17,7 @@ export default async function RoadmapLayout({
       <Header />
 
       {/* Main Content Container */}
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pt-10">
+      <div className="mx-auto w-full max-w-[1280px] px-5 min-[701px]:px-8 min-[1101px]:px-12 relative z-10 pt-10">
         <div className="flex gap-10">
           {/* Children (The Content) */}
           <main className="flex-1 min-w-0">
@@ -27,7 +27,7 @@ export default async function RoadmapLayout({
       </div>
       
       {/* Footer Branding */}
-      <footer className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-slate-200 dark:border-white/5 text-center relative z-10 mt-20">
+      <footer className="mx-auto w-full max-w-[1280px] px-5 min-[701px]:px-8 min-[1101px]:px-12 py-20 border-t border-border text-center relative z-10 mt-20">
         <p className="text-muted text-sm font-medium">
           Engineering study notes
         </p>

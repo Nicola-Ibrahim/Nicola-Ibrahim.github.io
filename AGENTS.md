@@ -3,7 +3,9 @@
 ## Goal and context
 
 This is a personal portfolio built with the Next.js App Router and exported as a
-static site for GitHub Pages. It presents work, background, skills, contact
+static site for GitHub Pages. It uses React 19, TypeScript, and Tailwind CSS 3
+for styling, with CSS custom properties in `app/globals.css` as shared design
+tokens. It presents work, background, skills, contact
 information and a roadmap. The homepage black hole and interactive planet
 navigation are part of the current experience. Use npm. Preserve existing design,
 routes, content and navigation unless the request explicitly changes them.
@@ -26,6 +28,19 @@ shared behavior in `app/_shared/`. Trace callers before moving code. The site
 uses `output: 'export'` in `next.config.mjs`; do not introduce runtime server
 requirements, server actions or image optimization that breaks static export.
 `package-lock.json` is the lockfile; do not use pnpm, Yarn or Bun.
+
+## Styling conventions
+
+- Use Tailwind utility classes for component layout, spacing, typography,
+  borders, colors, and responsive states.
+- Reuse the shared design tokens declared in `app/globals.css`; extend Tailwind
+  theme mappings in `tailwind.config.ts` when a token needs a utility class.
+- Avoid adding new CSS modules. When changing a component that uses a CSS
+  module, migrate ordinary presentation rules to Tailwind and remove the module
+  if it becomes unused.
+- Keep CSS for shared resets/tokens and tightly scoped behavior that needs
+  complex pseudo-elements, keyframes, or scene layering. Preserve motion and
+  reduced-motion behavior when moving styles.
 
 ## Setup and checks
 

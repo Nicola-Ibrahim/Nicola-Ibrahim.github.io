@@ -86,7 +86,7 @@ export default function IAMServiceDiagram() {
           whileHover={{ x: -5 }}
           className="flex items-center gap-6 p-6 rounded-2xl bg-dark border border-white/5 group"
         >
-          <div className="p-4 rounded-xl bg-blue-500/10 text-blue-500 group-hover:rotate-180 transition-transform duration-700">
+          <div className="p-4 rounded-xl bg-blue-500/10 text-blue-500 group-hover:rotate-180 transition-transform duration-200">
             <RefreshCw className="w-6 h-6" />
           </div>
           <div>

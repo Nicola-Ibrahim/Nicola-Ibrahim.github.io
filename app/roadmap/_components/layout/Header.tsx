@@ -5,8 +5,8 @@ import { Search } from './Search';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-[60] min-h-16 border-b border-white/10 bg-[#111b25]/90 px-4 py-3 backdrop-blur-xl sm:h-[72px] sm:py-0">
-      <div className="mx-auto flex h-full max-w-[1600px] flex-wrap items-center justify-between gap-3 sm:flex-nowrap sm:gap-8">
+    <header className="sticky top-0 z-[60] min-h-16 border-b border-border bg-dark py-3 sm:h-[72px] sm:py-0">
+      <div className="mx-auto flex h-full w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 px-5 min-[701px]:px-8 min-[1101px]:px-12 sm:flex-nowrap sm:gap-8">
         <div className="order-1 min-w-0 flex-1 sm:flex-none">
           <Link 
             href="/roadmap"
@@ -17,7 +17,7 @@ export function Header() {
             </div>
             <div className="min-w-0">
               <p className="text-sm font-bold tracking-tight text-light sm:text-base">Roadmaps</p>
-              <p className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 sm:block">Engineering field guide</p>
+              <p className="hidden text-xs font-semibold uppercase tracking-wide text-muted sm:block">Engineering field guide</p>
             </div>
           </Link>
         </div>

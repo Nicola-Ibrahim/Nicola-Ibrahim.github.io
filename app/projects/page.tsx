@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import PortfolioSubpage from '../_shared/PortfolioSubpage';
 import { ProjectsSection } from './_components/WorkSections';
-import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -9,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  return <PortfolioSubpage planetId="projects"><div className={styles.work}><ProjectsSection /></div></PortfolioSubpage>;
+  return <PortfolioSubpage planetId="projects"><div className="bg-transparent"><ProjectsSection /></div></PortfolioSubpage>;
 }

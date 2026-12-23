@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import PortfolioSubpage from '../_shared/PortfolioSubpage';
-import common from '../_shared/SpaceContent.module.css';
-import styles from './page.module.css';
 import { ArrowUpRight, Mail } from 'lucide-react';
 
 function GithubMark() {
@@ -24,11 +22,11 @@ export default function ContactPage() {
     { label: 'Email', detail: 'nicolaibrahim969@gmail.com', href: 'mailto:nicolaibrahim969@gmail.com', Icon: Mail },
   ];
   return <PortfolioSubpage planetId="contact">
-    <section className={common.hero} aria-labelledby="contact-title">
-      <h1 id="contact-title" className={common.title}>Get in touch</h1>
-      <p className={common.intro}>Connect with me on LinkedIn, explore my work on GitHub, or reach out by email.</p>
-      <div className={styles.links}>{links.map(link => <a key={link.label} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined} className={styles.link}>
-        <link.Icon className={styles.icon} aria-hidden="true" /><strong>{link.label}</strong><span className={styles.detail}>{link.detail}</span><ArrowUpRight className={styles.arrow} aria-hidden="true" />
+    <section className="w-full py-10 pb-8 min-[701px]:py-16 min-[701px]:pb-12" aria-labelledby="contact-title">
+      <h1 id="contact-title" className="max-w-[720px] text-page font-semibold leading-[1.1] tracking-tight text-light">Get in touch</h1>
+      <p className="mt-4 max-w-[68ch] text-base leading-[1.65] text-body">Connect with me on LinkedIn, explore my work on GitHub, or reach out by email.</p>
+      <div className="mt-8 grid max-w-[790px] border-t border-border/70 min-[701px]:mt-[42px]">{links.map(link => <a key={link.label} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined} className="group grid min-h-[72px] grid-cols-[22px_minmax(0,1fr)_24px] items-center gap-x-3 gap-y-0.5 border-b border-border/70 px-0.5 py-3.5 text-inherit no-underline transition-colors duration-200 hover:text-light focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[701px]:min-h-[76px] min-[701px]:grid-cols-[24px_minmax(100px,140px)_minmax(0,1fr)_24px] min-[701px]:gap-4 min-[701px]:px-1">
+        <link.Icon className="row-span-2 h-5 w-5 text-accent min-[701px]:row-span-1" aria-hidden="true" /><strong className="text-base font-semibold text-light">{link.label}</strong><span className="col-start-2 min-w-0 break-words text-sm leading-[1.55] text-body min-[701px]:col-auto">{link.detail}</span><ArrowUpRight className="col-start-3 row-span-2 h-[19px] w-[19px] text-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-light min-[701px]:col-auto min-[701px]:row-span-1" aria-hidden="true" />
       </a>)}</div>
     </section>
   </PortfolioSubpage>;

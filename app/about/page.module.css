@@ -1,8 +1,0 @@
-.about { position:relative; background:transparent; }
-.about section { background:transparent; }
-.about section:first-child { min-height:0; display:flex; align-items:center; padding:76px 0 64px; }
-.about section:first-child h1 { margin-bottom:18px; color:var(--space-ink); }
-.about section:first-child p { max-width:62ch; color:var(--space-body); }
-.about :global(.bg-grid-dark) { background:transparent; }
-@media(max-width:900px) { .about section:first-child { padding-top:52px; padding-bottom:44px; } }
-@media(max-width:700px) { .about section:first-child { padding-top:40px; padding-bottom:38px; } }

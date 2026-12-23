@@ -125,12 +125,11 @@ test('editorial typography uses the shared responsive type scale', async ({ page
     section: Number.parseFloat(getComputedStyle(document.querySelector('main h2')!).fontSize),
     body: Number.parseFloat(getComputedStyle(document.querySelector('main p')!).fontSize),
   }));
-  expect(desktopSizes.page).toBeGreaterThanOrEqual(48);
-  expect(desktopSizes.page).toBeLessThanOrEqual(56);
-  expect(desktopSizes.section).toBeGreaterThanOrEqual(28);
-  expect(desktopSizes.section).toBeLessThanOrEqual(32);
-  expect(desktopSizes.body).toBeGreaterThanOrEqual(17);
-  expect(desktopSizes.body).toBeLessThanOrEqual(18);
+  expect(desktopSizes.page).toBeGreaterThanOrEqual(40);
+  expect(desktopSizes.page).toBeLessThanOrEqual(48);
+  expect(desktopSizes.section).toBeGreaterThanOrEqual(24);
+  expect(desktopSizes.section).toBeLessThanOrEqual(28);
+  expect(desktopSizes.body).toBe(16);
 
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileSizes = await page.evaluate(() => ({
@@ -138,10 +137,8 @@ test('editorial typography uses the shared responsive type scale', async ({ page
     section: Number.parseFloat(getComputedStyle(document.querySelector('main h2')!).fontSize),
     body: Number.parseFloat(getComputedStyle(document.querySelector('main p')!).fontSize),
   }));
-  expect(mobileSizes.page).toBeGreaterThanOrEqual(36);
-  expect(mobileSizes.page).toBeLessThanOrEqual(40);
-  expect(mobileSizes.section).toBeGreaterThanOrEqual(24);
-  expect(mobileSizes.section).toBeLessThanOrEqual(28);
+  expect(mobileSizes.page).toBe(32);
+  expect(mobileSizes.section).toBe(22);
   expect(mobileSizes.body).toBe(16);
 });
 

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import SpaceExplorer from './_components/SpaceExplorer';
-import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Explore',
@@ -9,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function ExplorePage() {
   return (
-    <main className={styles.page}>
+    <main className="relative min-h-svh overflow-x-hidden text-light">
       <SpaceExplorer />
     </main>
   );

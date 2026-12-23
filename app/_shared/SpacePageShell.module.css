@@ -31,28 +31,28 @@
   height: var(--scene-height);
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(6,10,18,.82) 0%, rgba(6,10,18,.67) 34%, rgba(6,10,18,.12) 76%),
-    linear-gradient(180deg, rgba(6,10,18,.04) 0%, rgba(6,10,18,.02) 46%, var(--space-bg) 100%);
+    linear-gradient(90deg, rgba(6,10,16,.82) 0%, rgba(6,10,16,.67) 34%, rgba(6,10,16,.12) 76%),
+    linear-gradient(180deg, rgba(6,10,16,.04) 0%, rgba(6,10,16,.02) 46%, var(--space-bg) 100%);
 }
 .page[data-world="projects"] .fade {
-  background: linear-gradient(90deg, rgba(6,10,18,.84) 0%, rgba(6,10,18,.68) 42%, rgba(6,10,18,.18) 82%),
-    linear-gradient(180deg, rgba(6,10,18,.02) 0%, rgba(6,10,18,.22) 38%, var(--space-bg) 100%);
+  background: linear-gradient(90deg, rgba(6,10,16,.84) 0%, rgba(6,10,16,.68) 42%, rgba(6,10,16,.18) 82%),
+    linear-gradient(180deg, rgba(6,10,16,.02) 0%, rgba(6,10,16,.22) 38%, var(--space-bg) 100%);
 }
 .page[data-world="skills"] .fade {
-  background: linear-gradient(90deg, rgba(6,10,18,.9), rgba(6,10,18,.68) 48%, rgba(6,10,18,.28)),
-    linear-gradient(180deg, rgba(6,10,18,.08), rgba(6,10,18,.24) 38%, var(--space-bg) 100%);
+  background: linear-gradient(90deg, rgba(6,10,16,.9), rgba(6,10,16,.68) 48%, rgba(6,10,16,.28)),
+    linear-gradient(180deg, rgba(6,10,16,.08), rgba(6,10,16,.24) 38%, var(--space-bg) 100%);
 }
 .page[data-world="contact"] .fade {
-  background: linear-gradient(90deg, rgba(6,10,18,.66) 0%, rgba(6,10,18,.42) 38%, rgba(6,10,18,.04) 78%),
-    linear-gradient(180deg, rgba(6,10,18,.06), rgba(6,10,18,.16) 56%, var(--space-bg) 100%);
+  background: linear-gradient(90deg, rgba(6,10,16,.66) 0%, rgba(6,10,16,.42) 38%, rgba(6,10,16,.04) 78%),
+    linear-gradient(180deg, rgba(6,10,16,.06), rgba(6,10,16,.16) 56%, var(--space-bg) 100%);
 }
-.content { position:relative; z-index:1; width:min(100% - 96px,var(--space-content-width)); margin:auto; display:flex; flex-direction:column; min-height:100vh; }
+.content { position:relative; z-index:1; width:min(calc(100% - (var(--space-gutter) * 2)),var(--space-content-width)); margin:auto; display:flex; flex-direction:column; min-height:100vh; }
 .header { height:100px; flex:none; display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid color-mix(in srgb,var(--space-border) 55%,transparent); }
 .brand { display:flex; align-items:center; gap:40px; white-space:nowrap; }
 .brand a { color:var(--space-ink); font-size:23px; font-weight:700; letter-spacing:.02em; text-decoration:none; }
 .brand span { color:var(--space-muted); font-size:11px; font-weight:600; letter-spacing:.025em; }
 .nav { display:flex; align-items:center; gap:clamp(24px,5vw,80px); }
-.nav a { position:relative; padding:12px 0; color:var(--space-muted); font-size:1rem; text-decoration:none; transition:color .2s; }
+.nav a { position:relative; display:inline-flex; min-height:44px; align-items:center; padding:8px 0; color:var(--space-muted); font-size:1rem; text-decoration:none; transition:color .2s; }
 .nav a:hover,.nav a:focus-visible,.nav a.active { color:var(--space-ink); }
 .nav a.active { font-weight:600; }
 .nav a.active::after { content:''; position:absolute; left:0; bottom:1px; width:31px; height:2px; background:var(--space-accent); }
@@ -61,17 +61,16 @@
 .siteFooter a { color:inherit; }
 .siteFooter a:hover,.siteFooter a:focus-visible { color:var(--space-ink); text-decoration:underline; }
 @media(max-width:700px) {
-  .content { width:calc(100% - 48px); }
   .header { height:auto; min-height:84px; align-items:flex-start; padding:19px 0 12px; flex-direction:column; gap:12px; }
   .brand { gap:18px; }
   .brand a { font-size:20px; }
   .nav { width:100%; justify-content:space-between; gap:10px; }
-  .nav a { font-size:.875rem; padding:8px 0; }
+  .nav a { font-size:.875rem; }
   .scene { height:min(var(--scene-height), 740px); min-height:0; }
   .sceneImage { object-position:68% top; }
-  .fade { height:min(var(--scene-height), 740px); background:linear-gradient(90deg,rgba(6,10,18,.78),rgba(6,10,18,.42)),linear-gradient(180deg,rgba(6,10,18,.12) 0%,rgba(6,10,18,.22) 46%,var(--space-bg) 100%); }
-  .page[data-world="projects"] .fade { background:linear-gradient(90deg,rgba(6,10,18,.84),rgba(6,10,18,.55)),linear-gradient(180deg,rgba(6,10,18,.05) 0%,rgba(6,10,18,.42) 42%,var(--space-bg) 100%); }
-  .page[data-world="skills"] .fade { background:linear-gradient(90deg,rgba(6,10,18,.9),rgba(6,10,18,.58)),linear-gradient(180deg,rgba(6,10,18,.18),rgba(6,10,18,.3) 44%,var(--space-bg) 100%); }
-  .page[data-world="contact"] .fade { background:linear-gradient(90deg,rgba(6,10,18,.76),rgba(6,10,18,.4)),linear-gradient(180deg,rgba(6,10,18,.1),rgba(6,10,18,.26) 52%,var(--space-bg) 100%); }
+  .fade { height:min(var(--scene-height), 740px); background:linear-gradient(90deg,rgba(6,10,16,.78),rgba(6,10,16,.42)),linear-gradient(180deg,rgba(6,10,16,.12) 0%,rgba(6,10,16,.22) 46%,var(--space-bg) 100%); }
+  .page[data-world="projects"] .fade { background:linear-gradient(90deg,rgba(6,10,16,.84),rgba(6,10,16,.55)),linear-gradient(180deg,rgba(6,10,16,.05) 0%,rgba(6,10,16,.42) 42%,var(--space-bg) 100%); }
+  .page[data-world="skills"] .fade { background:linear-gradient(90deg,rgba(6,10,16,.9),rgba(6,10,16,.58)),linear-gradient(180deg,rgba(6,10,16,.18),rgba(6,10,16,.3) 44%,var(--space-bg) 100%); }
+  .page[data-world="contact"] .fade { background:linear-gradient(90deg,rgba(6,10,16,.76),rgba(6,10,16,.4)),linear-gradient(180deg,rgba(6,10,16,.1),rgba(6,10,16,.26) 52%,var(--space-bg) 100%); }
 }
 @media(prefers-reduced-motion:reduce) { .nav a { transition:none; } }

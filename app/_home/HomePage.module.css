@@ -1,6 +1,6 @@
-.page { --space-panel:#111b28; --space-panel-raised:#182431; --space-body:#a8b5c4; --space-border:#435362; --space-radius:8px; min-height:100svh; background:var(--space-bg); color:var(--space-ink); }
-.hero { position:relative; isolation:isolate; display:flex; min-height:100svh; flex-direction:column; overflow:hidden; background:linear-gradient(90deg,rgba(6,10,18,.5),rgba(6,10,18,.15) 48%,rgba(6,10,18,.02) 70%),linear-gradient(0deg,rgba(6,10,18,.9),transparent 28%),var(--space-bg); }
-.hero::before { position:absolute; z-index:1; inset:0; content:''; pointer-events:none; background:linear-gradient(90deg,rgba(6,10,18,.94) 0%,rgba(6,10,18,.77) 23%,rgba(6,10,18,.23) 48%,transparent 65%),linear-gradient(0deg,#060a12 0%,transparent 20%); }
+.page { min-height:100svh; background:var(--space-bg); color:var(--space-ink); }
+.hero { position:relative; isolation:isolate; display:flex; min-height:100svh; flex-direction:column; overflow:hidden; background:linear-gradient(90deg,rgba(6,10,16,.5),rgba(6,10,16,.15) 48%,rgba(6,10,16,.02) 70%),linear-gradient(0deg,rgba(6,10,16,.9),transparent 28%),var(--space-bg); }
+.hero::before { position:absolute; z-index:1; inset:0; content:''; pointer-events:none; background:linear-gradient(90deg,rgba(6,10,16,.94) 0%,rgba(6,10,16,.77) 23%,rgba(6,10,16,.23) 48%,transparent 65%),linear-gradient(0deg,#060A10 0%,transparent 20%); }
 .canvas { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
 .canvas > div { z-index:0; pointer-events:none; }
 .canvas > div[data-render-mode='webgl'] { background:none; }
@@ -15,14 +15,14 @@
 .title { display:flex; margin:0 0 20px; flex-direction:column; color:var(--space-ink); font-size:clamp(62px,6.95vw,100px); font-weight:650; line-height:1; letter-spacing:-.05em; }
 .description { max-width:530px; margin:0 0 24px; color:var(--space-body); font-size:21px; line-height:1.52; letter-spacing:-.25px; }
 .actions { display:flex; gap:16px; }
-.primaryAction { display:inline-flex; width:218px; min-height:56px; padding:0 20px; align-items:center; justify-content:space-between; border:1px solid var(--space-border); border-radius:8px; background:rgba(24,36,49,.92); color:var(--space-ink); font-size:15px; font-weight:600; text-decoration:none; transition:background-color 180ms ease,border-color 180ms ease; }
+.primaryAction { display:inline-flex; width:218px; min-height:56px; padding:0 20px; align-items:center; justify-content:space-between; border:1px solid var(--space-border); border-radius:8px; background:var(--space-panel); color:var(--space-ink); font-size:15px; font-weight:600; text-decoration:none; transition:background-color 180ms ease,border-color 180ms ease; }
 .primaryAction span { font-size:19px; font-weight:400; }
-.primaryAction:hover { border-color:var(--space-accent); background:#202f3d; }
+.primaryAction:hover { border-color:var(--space-accent); background:var(--space-panel); }
 @media(max-width:1100px) and (min-width:721px) { .content { left:64px; width:480px; } .title { font-size:clamp(62px,7vw,82px); } .description { font-size:19px; } }
-@media(max-width:900px) and (min-width:721px) { .hero::before { background:linear-gradient(90deg,rgba(6,10,18,.96) 0%,rgba(6,10,18,.86) 35%,rgba(6,10,18,.60) 60%,transparent 78%),linear-gradient(0deg,#060a12 0%,transparent 20%); } }
+@media(max-width:900px) and (min-width:721px) { .hero::before { background:linear-gradient(90deg,rgba(6,10,16,.96) 0%,rgba(6,10,16,.86) 35%,rgba(6,10,16,.60) 60%,transparent 78%),linear-gradient(0deg,#060A10 0%,transparent 20%); } }
 @media(max-width:720px) {
  .hero { min-height:100svh; background:var(--space-bg); }
- .hero::before { inset:0 0 auto; height:calc(clamp(290px,50.7svh,428px) + 64px); background:linear-gradient(180deg,var(--space-bg) 0%,transparent 20%,transparent 60%,rgba(6,10,18,.55) 80%,var(--space-bg) 100%); }
+ .hero::before { inset:0 0 auto; height:calc(clamp(290px,50.7svh,428px) + 64px); background:linear-gradient(180deg,var(--space-bg) 0%,transparent 20%,transparent 60%,rgba(6,10,16,.55) 80%,var(--space-bg) 100%); }
  .canvas { inset:64px 0 auto; height:clamp(290px,50.7svh,428px); }
  .canvas > div[data-render-mode='fallback'],.canvas > div[data-render-mode='static'] { background-image:url('/images/blackhole-shader-frame-mobile-v2.webp'); background-position:center center; background-size:cover; }
  .header { top:0; width:calc(100% - 52px); padding-top:26px; }

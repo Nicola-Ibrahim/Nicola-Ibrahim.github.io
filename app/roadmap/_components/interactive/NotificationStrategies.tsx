@@ -8,7 +8,7 @@ export default function NotificationStrategies() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         
         {/* Polling */}
-        <div className="bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 rounded-xl p-5 shadow-sm flex flex-col transition-colors">
+        <div className="bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 rounded-xl p-5 flex flex-col transition-colors">
           <div className="flex items-center gap-2 mb-2">
             <span className="font-bold text-slate-900 dark:text-slate-100 text-lg uppercase tracking-tight">Polling</span>
             <span className="text-[10px] bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-md font-black uppercase">simplest</span>
@@ -28,7 +28,7 @@ export default function NotificationStrategies() {
         </div>
         
         {/* SSE */}
-        <div className="bg-white dark:bg-slate-900/60 border-2 border-teal-400 dark:border-teal-500/50 rounded-xl p-5 shadow-md flex flex-col relative ring-4 ring-teal-50 dark:ring-teal-500/5 transition-colors">
+        <div className="bg-white dark:bg-slate-900/60 border-2 border-teal-400 dark:border-teal-500/50 rounded-xl p-5 flex flex-col relative ring-1 ring-border transition-colors">
           <div className="flex items-center gap-2 mb-2">
             <span className="font-bold text-slate-900 dark:text-slate-100 text-lg uppercase tracking-tight">SSE</span>
             <span className="text-[10px] bg-teal-100 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 px-2 py-0.5 rounded-md font-black uppercase tracking-wider">recommended</span>
@@ -48,7 +48,7 @@ export default function NotificationStrategies() {
         </div>
 
         {/* WebSocket */}
-        <div className="bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 rounded-xl p-5 shadow-sm flex flex-col transition-colors">
+        <div className="bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 rounded-xl p-5 flex flex-col transition-colors">
           <div className="flex items-center gap-2 mb-2">
             <span className="font-bold text-slate-900 dark:text-slate-100 text-lg uppercase tracking-tight">WebSocket</span>
             <span className="text-[10px] bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-md font-black uppercase">overkill here</span>
@@ -69,7 +69,7 @@ export default function NotificationStrategies() {
       </div>
 
       {/* Webhook Alert */}
-      <div className="mt-6 p-5 bg-slate-100 dark:bg-slate-900/80 rounded-2xl text-xs border border-slate-200 dark:border-slate-800 text-center shadow-inner text-slate-700 dark:text-slate-300 transition-colors">
+      <div className="mt-6 p-5 bg-slate-100 dark:bg-slate-900/80 rounded-xl text-xs border border-slate-200 dark:border-slate-800 text-center text-slate-700 dark:text-slate-300 transition-colors">
         <span className="font-black text-slate-900 dark:text-teal-400 uppercase tracking-widest mr-2">Webhook</span> = backend calling another backend URL. Never reaches a browser directly — don't use it for this.
       </div>
     </div>

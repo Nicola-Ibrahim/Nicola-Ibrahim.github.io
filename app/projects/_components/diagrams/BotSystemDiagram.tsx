@@ -26,7 +26,7 @@ export default function BotSystemDiagram() {
       <div className="relative w-full flex flex-col items-center">
         <motion.div 
           className="relative z-10 w-full max-w-md bg-dark-lighter border-2 border-indigo-500/20 rounded-[2rem] p-8 shadow-2xl"
-          whileHover={{ borderColor: 'rgba(99, 102, 241, 0.4)' }}
+          whileHover={{ borderColor: 'var(--space-accent)' }}
         >
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3">

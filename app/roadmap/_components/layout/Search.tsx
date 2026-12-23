@@ -143,7 +143,7 @@ export function Search() {
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
             <SearchIcon className="h-4 w-4 text-slate-400 group-hover/trigger:text-primary transition-colors" />
           </div>
-          <div className="w-full pl-12 pr-4 py-3 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-300 transition-all group-hover/trigger:border-primary/50 flex items-center justify-between">
+          <div className="w-full pl-12 pr-4 py-3 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 transition-all group-hover/trigger:border-primary/50 flex items-center justify-between">
             <span className="sm:hidden">Search</span>
             <span className="hidden sm:inline">Search the roadmaps...</span>
             <div className="hidden sm:flex items-center gap-1 px-2 py-1 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-[10px] font-black uppercase tracking-tighter opacity-60 group-hover/trigger:opacity-100 transition-opacity">
@@ -172,21 +172,21 @@ export function Search() {
         onCancel={event => { event.preventDefault(); setIsOpen(false); }}
         onClose={() => { if (!dialogRef.current?.open) setIsOpen(false); }}
         onClick={event => { if (event.target === event.currentTarget) setIsOpen(false); }}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-4 text-inherit backdrop:bg-slate-900/60 backdrop:backdrop-blur-md open:flex open:items-start open:justify-center sm:p-6 md:p-20"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto border-0 bg-transparent p-4 text-inherit backdrop:bg-dark/70 open:flex open:items-start open:justify-center sm:p-6 md:p-20"
       >
         {isOpen && (
             <motion.div 
               initial={reducedMotion ? false : { scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               transition={reducedMotion ? { duration: 0 } : { type: "spring", damping: 25, stiffness: 300 }}
-              className="relative mt-[8dvh] flex max-h-[calc(92dvh-2rem)] min-w-0 w-full max-w-2xl flex-col rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-white/10 dark:bg-[#0f1115] sm:max-h-[calc(92dvh-3rem)] md:mt-0 md:max-h-[calc(100dvh-10rem)]"
+              className="relative mt-[8dvh] flex max-h-[calc(92dvh-2rem)] min-w-0 w-full max-w-2xl flex-col rounded-xl border border-border bg-surface shadow-lg dark:border-border dark:bg-dark sm:max-h-[calc(92dvh-3rem)] md:mt-0 md:max-h-[calc(100dvh-10rem)]"
             >
               <h2 id={titleId} className="sr-only">Search engineering notes</h2>
               <p role="status" className="sr-only">
                 {isLoading ? 'Loading search index.' : isError ? 'Search unavailable. Please check your connection and reload.' : query.trim() ? `${results.length} results found.` : 'Type to search topics, chapters, or concepts.'}
               </p>
               {/* Search Input */}
-              <div className="flex shrink-0 items-center gap-3 rounded-t-3xl border-b border-slate-100 bg-slate-50/50 px-4 py-4 dark:border-white/5 dark:bg-black/20 sm:px-6 sm:py-5">
+              <div className="flex shrink-0 items-center gap-3 rounded-t-xl border-b border-slate-100 bg-slate-50/50 px-4 py-4 dark:border-white/5 dark:bg-black/20 sm:px-6 sm:py-5">
                 {isLoading ? (
                   <Loader2 aria-hidden="true" className="h-5 w-5 shrink-0 text-primary motion-safe:animate-spin" />
                 ) : (
@@ -212,7 +212,7 @@ export function Search() {
                   type="button"
                   aria-label="Close search"
                   onClick={() => setIsOpen(false)}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center hover:bg-slate-200 dark:hover:bg-white/5 rounded-xl transition-colors text-slate-600 dark:text-slate-300"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center hover:bg-slate-200 dark:hover:bg-white/5 rounded-lg transition-colors text-slate-600 dark:text-slate-300"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -241,7 +241,7 @@ export function Search() {
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">Failed to load roadmap index. Please check your connection and reload.</p>
                     <button 
                       onClick={() => setIsOpen(false)}
-                      className="mt-6 px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-widest rounded-xl hover:opacity-90 transition-opacity"
+                      className="mt-6 px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-widest min-h-11 rounded-lg hover:opacity-90 transition-opacity"
                     >
                       Dismiss
                     </button>
@@ -258,7 +258,7 @@ export function Search() {
                         href={result.url}
                         onClick={() => setIsOpen(false)}
                         onMouseEnter={() => setActiveIndex(idx)}
-                        className={`flex items-start gap-4 p-4 rounded-2xl transition-all group border ${
+                        className={`flex items-start gap-4 p-4 rounded-xl transition-all group border ${
                           activeIndex === idx 
                           ? 'bg-primary/5 border-primary/20 shadow-sm' 
                           : 'bg-transparent border-transparent hover:bg-white/5'
@@ -268,7 +268,7 @@ export function Search() {
                         <div className={`mt-1 w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
                           result.type === 'section' ? 'bg-primary/10 text-primary shadow-sm' :
                           result.type === 'chapter' ? 'bg-slate-500/10 text-slate-500 shadow-sm' :
-                          'bg-primary text-[#060a12] shadow-lg shadow-black/20'
+                          'bg-primary text-dark shadow-lg shadow-black/20'
                         }`}>
                           {result.type === 'section' ? <Hash className="w-4 h-4" /> :
                            result.type === 'chapter' ? <Folder className="w-4 h-4" /> :
@@ -321,7 +321,7 @@ export function Search() {
 
 
               {/* Modal Footer */}
-              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-b-3xl border-t border-slate-100 bg-slate-50 px-4 py-4 text-[10px] font-black uppercase tracking-widest text-slate-600 dark:border-white/5 dark:bg-black/20 dark:text-slate-300 sm:px-6">
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-b-xl border-t border-slate-100 bg-slate-50 px-4 py-4 text-[10px] font-black uppercase tracking-widest text-slate-600 dark:border-white/5 dark:bg-black/20 dark:text-slate-300 sm:px-6">
                 <div className="flex flex-wrap items-center gap-3 sm:gap-6">
                   <span className="flex items-center gap-1.5"><kbd className="px-1.5 py-0.5 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded text-slate-900 dark:text-slate-200">Enter</kbd> to select</span>
                   <span className="flex items-center gap-1.5"><kbd className="px-1.5 py-0.5 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded text-slate-900 dark:text-slate-200">↑↓</kbd> to navigate</span>

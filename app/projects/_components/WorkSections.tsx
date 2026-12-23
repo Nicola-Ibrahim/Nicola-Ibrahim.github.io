@@ -2,7 +2,6 @@
 import TransitionLink from '../../_shared/TransitionLink';
 import { projects, type Project } from '../_content/data';
 import { ArrowRight, ExternalLink, GitBranch } from 'lucide-react';
-import styles from './WorkSections.module.css';
 
 function ProjectPreview({ project }: { project: Project }) {
   const isTracing = project.icon === 'diagram';
@@ -11,8 +10,8 @@ function ProjectPreview({ project }: { project: Project }) {
   const title = project.title;
 
   return (
-    <div className="project-preview" aria-hidden="true">
-      <svg viewBox="0 0 480 270" role="presentation" focusable="false">
+    <div className="project-preview grid h-full w-full place-items-center bg-surface" aria-hidden="true">
+      <svg className="block h-full w-full" viewBox="0 0 480 270" role="presentation" focusable="false">
         <defs>
           <linearGradient id={`preview-${project.icon}-fade`} x1="0" x2="1" y1="0" y2="1">
             <stop offset="0" stopColor="#172d3a" />
@@ -61,17 +60,17 @@ function ProjectPreview({ project }: { project: Project }) {
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="py-12 md:py-16 bg-dark-lighter scroll-mt-20">
+    <section id="projects" className="scroll-mt-20 bg-transparent pb-[54px] pt-10 min-[701px]:pb-20 min-[701px]:pt-[60px]">
       <div className="w-full">
-        <div className="mb-10">
-          <h1 className="text-page font-semibold mb-4">Projects</h1>
+        <div className="mb-8 min-[701px]:mb-11">
+          <h1 className="mb-4 text-page font-semibold tracking-tight text-light">Projects</h1>
           <p className="text-copy text-gray-400 max-w-[68ch]">Selected projects in backend engineering, software architecture, optimization, and applied AI.</p>
         </div>
-        <div className={styles.projectList}>
+        <div className="flex flex-col">
           {projects.map((project, index) => {
             return (
-            <article key={project.title} className={styles.project} aria-labelledby={`project-${index}`}>
-                <div className={`browser-frame aspect-video ${styles.preview}`}>
+            <article key={project.title} className="grid min-w-0 grid-cols-1 items-center gap-7 min-[901px]:grid-cols-2 min-[901px]:gap-[clamp(32px,3.4vw,48px)] [&+article]:mt-7 [&+article]:border-t [&+article]:border-border/50 [&+article]:pt-7 min-[701px]:[&+article]:mt-[39px] min-[701px]:[&+article]:pt-10" aria-labelledby={`project-${index}`}>
+                <div className="browser-frame aspect-video min-w-0 rounded-xl border border-border bg-surface">
                 {project.image ? (
                   <img
                     src={`${project.image.replace(/\.[^.]+$/, '')}-1200.webp`}
@@ -86,20 +85,20 @@ export function ProjectsSection() {
                   <ProjectPreview project={project} />
                 )}
               </div>
-              <div className={styles.details}>
-                <span className={styles.category}>{project.category}</span>
-                <h2 id={`project-${index}`} className={styles.title}>{project.title}</h2>
-                  {project.note && <p className={styles.note}>{project.note}</p>}
-                <p className={styles.description}>{project.description}</p>
-                <div className={styles.tags}>
-                  {project.tags.map(tag => <span key={tag} className={styles.tag}>{tag}</span>)}
+              <div className="min-w-0">
+                <span className="mb-3 block text-xs font-semibold uppercase tracking-[.09em] text-muted">{project.category}</span>
+                <h2 id={`project-${index}`} className="mb-4 text-card font-semibold leading-[1.3] tracking-tight text-light">{project.title}</h2>
+                  {project.note && <p className="mb-3.5 text-sm font-semibold text-light">{project.note}</p>}
+                <p className="mb-[18px] max-w-[68ch] text-base leading-[1.65] text-body min-[701px]:mb-[22px]">{project.description}</p>
+                <div className="mb-[22px] flex flex-wrap gap-2 min-[701px]:mb-[26px]">
+                  {project.tags.map(tag => <span key={tag} className="max-w-full min-w-0 break-words rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs text-body">{tag}</span>)}
                 </div>
-                {(project.caseStudyUrl || project.demoUrl) && <div className={styles.actions}>
-                  {project.caseStudyUrl && <TransitionLink href={project.caseStudyUrl} className={`${styles.action} ${styles.caseStudyAction}`}>View case study <ArrowRight aria-hidden="true" /></TransitionLink>}
-                  {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={`${styles.action} ${styles.demoAction}`}>Live demo <ExternalLink aria-hidden="true" /></a>}
+                {(project.caseStudyUrl || project.demoUrl) && <div className="flex flex-wrap gap-2.5">
+                  {project.caseStudyUrl && <TransitionLink href={project.caseStudyUrl} className="inline-flex min-h-[46px] items-center justify-center gap-3 rounded-lg border border-[color-mix(in_srgb,var(--space-accent)_52%,var(--space-border))] bg-[color-mix(in_srgb,var(--space-accent)_15%,var(--space-panel))] px-3.5 text-sm font-semibold tracking-[.01em] text-light no-underline transition-colors duration-200 hover:border-accent hover:bg-[color-mix(in_srgb,var(--space-accent)_23%,var(--space-panel))] focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[701px]:px-4">View case study <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></TransitionLink>}
+                  {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center justify-center gap-3 rounded-lg border border-border px-3.5 text-sm font-semibold tracking-[.01em] text-body no-underline transition-colors duration-200 hover:border-accent hover:bg-surface hover:text-light focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px] min-[701px]:px-4">Live demo <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" /></a>}
                 </div>}
-                {project.githubUrls.length > 0 && <div className={styles.sources}>
-                  {project.githubUrls.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}><GitBranch aria-hidden="true" />{link.label === 'Repository' ? 'Source code' : `${link.label} source code`}</a>)}
+                {project.githubUrls.length > 0 && <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                  {project.githubUrls.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-muted underline-offset-[3px] hover:text-light focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[3px]"><GitBranch className="h-[15px] w-[15px]" aria-hidden="true" />{link.label === 'Repository' ? 'Source code' : `${link.label} source code`}</a>)}
                 </div>}
               </div>
             </article>

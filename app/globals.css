@@ -3,45 +3,43 @@
 @tailwind utilities;
 
 :root {
-  --space-bg: #060a12;
+  --space-bg: #060A10;
+  --space-bg-rgb: 6 10 16;
   --space-panel: #101923;
-  --space-panel-raised: #192632;
-  --space-ink: #f2f4f7;
-  --space-body: #b3bfcc;
-  --space-muted: #91a4b5;
-  --space-border: #344352;
-  --space-accent: #8cb5c5;
-  --space-accent-rgb: 140 181 197;
-  --space-teal: var(--space-accent);
-  --space-amber: #d3a171;
-  --space-radius: 10px;
+  --space-panel-rgb: 16 25 35;
+  --space-ink: #F1F4F8;
+  --space-ink-rgb: 241 244 248;
+  --space-body: #A0ABBA;
+  --space-body-rgb: 160 171 186;
+  --space-muted: #778596;
+  --space-muted-rgb: 119 133 150;
+  --space-border: #253444;
+  --space-border-rgb: 37 52 68;
+  --space-accent: #8BAFC9;
+  --space-accent-rgb: 139 175 201;
+  --space-radius: 12px;
   --space-content-width: 1280px;
-  --type-page: clamp(3rem, 3.8vw, 3.5rem);
-  --type-section: clamp(1.75rem, 2.1vw, 2rem);
-  --type-card: clamp(1.25rem, 1.4vw, 1.5rem);
-  --type-body: clamp(1.0625rem, 1.2vw, 1.125rem);
+  --space-gutter: 48px;
+  --type-page: clamp(2.5rem, 3.2vw, 3rem);
+  --type-section: clamp(1.5rem, 1.9vw, 1.75rem);
+  --type-card: 1.5rem;
+  --type-body: 1rem;
   --type-small: 0.875rem;
-  --type-label: 0.8125rem;
+  --type-label: 0.75rem;
   --line-body: 1.65;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
 }
 
 @media (max-width: 700px) {
   :root {
-    --type-page: clamp(2.25rem, 10vw, 2.5rem);
-    --type-section: clamp(1.5rem, 6.2vw, 1.75rem);
-    --type-card: clamp(1.125rem, 4.6vw, 1.375rem);
-    --type-body: 1rem;
+    --space-gutter: 20px;
+    --type-page: 2rem;
+    --type-section: 1.375rem;
+    --type-card: 1.375rem;
   }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  :root { --space-gutter: 32px; }
 }
 
 @layer base {
@@ -51,7 +49,7 @@
     color: var(--space-body);
     font-size: var(--type-body);
     line-height: var(--line-body);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   h1,
@@ -66,19 +64,19 @@
 }
 
 @layer components {
-  .glass { border: 1px solid color-mix(in srgb, var(--space-border) 52%, transparent); background: color-mix(in srgb, var(--space-panel) 82%, transparent); backdrop-filter: blur(12px); }
+  .glass { border: 1px solid var(--space-border); background: var(--space-panel); }
 
   .glass-card {
     @apply glass rounded-xl p-6 transition-colors duration-200;
     transform-style: preserve-3d;
   }
 
-  .glass-card:hover { border-color: var(--space-accent); background: color-mix(in srgb, var(--space-panel) 94%, white); }
+  .glass-card:hover { border-color: var(--space-accent); background: var(--space-panel); }
 
   .btn-primary {
     @apply relative px-6 py-3 rounded-lg font-semibold tracking-wide transition-colors duration-200;
     border: 1px solid var(--space-border);
-    background: var(--space-panel-raised);
+    background: var(--space-panel);
     color: var(--space-ink);
   }
 
@@ -95,7 +93,7 @@
 
   .btn-outline:hover {
     border-color: var(--space-accent);
-    background: color-mix(in srgb, var(--space-panel) 92%, white);
+    background: var(--space-panel);
   }
 
   .btn-primary,
@@ -109,19 +107,18 @@
     position: fixed;
     z-index: 50;
     top: 24px;
-    left: clamp(20px, 4vw, 64px);
+    left: max(var(--space-gutter), calc((100vw - var(--space-content-width)) / 2));
     display: inline-flex;
     align-items: center;
     gap: 10px;
     padding: 9px 14px;
     border: 1px solid var(--space-border);
     border-radius: 999px;
-    background: rgba(17, 27, 40, 0.9);
+    background: var(--space-panel);
     color: var(--space-body);
     font-size: 0.82rem;
     font-weight: 700;
     text-decoration: none;
-    backdrop-filter: blur(15px);
     transition: color 200ms, border-color 200ms, background 200ms;
   }
 
@@ -145,7 +142,7 @@
 
   .browser-frame {
     @apply relative overflow-hidden rounded-xl;
-    border: 1px solid color-mix(in srgb, var(--space-border) 55%, transparent);
+    border: 1px solid var(--space-border);
     background: var(--space-panel);
   }
 }
@@ -172,7 +169,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--space-panel-raised);
+  background: var(--space-panel);
   border-radius: 999px;
 }
 
