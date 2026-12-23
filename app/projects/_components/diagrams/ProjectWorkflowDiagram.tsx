@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import styles from './ProjectWorkflowDiagram.module.css';
 
-type ProjectKind = 'aad' | 'developers-hub' | 'rag';
+type ProjectKind = 'aad' | 'ownlayer' | 'rag';
 type Stage = { title: string; detail: string };
 
 const ragFlows: { label: string; stages: Stage[] }[] = [
@@ -57,45 +57,45 @@ export default function ProjectWorkflowDiagram({ kind }: { kind: ProjectKind }) 
     </div>
   );
 
-  if (kind === 'developers-hub') return (
-    <div className={styles.workflow} role="group" aria-label="Animated Developers-Hub PostgreSQL provisioning workflow">
+  if (kind === 'ownlayer') return (
+    <div className={styles.workflow} role="group" aria-label="Animated Ownlayer application setup and delivery workflow">
       <header className={styles.heading}>
-        <p>Provisioning workflow</p>
-        <h3>Request a temporary PostgreSQL database</h3>
-        <span>The API commits durable work before a separate worker calls the local Docker provider.</span>
+        <p>Application delivery</p>
+        <h3>Set up and deliver an application</h3>
+        <span>A separate Next.js frontend and FastAPI control plane coordinate setup, review and delivery on customer-owned infrastructure.</span>
       </header>
       <div className={styles.platformFlow}>
-        <section className={styles.flowLane} aria-label="Synchronous request and database transaction">
-          <h4>Request and atomic commit</h4>
+        <section className={styles.flowLane} aria-label="Connect a project and review its hosting configuration">
+          <h4>Connect and configure</h4>
           <div className={styles.flowRow}>
-            <div className={styles.flowNode}><span>Developer</span><strong>Request resource</strong></div>
+            <div className={styles.flowNode}><span>Next.js frontend</span><strong>Project dashboard</strong><small>Connect a source repository</small></div>
             <ArrowRight className={styles.flowArrow} aria-hidden="true" />
-            <div className={styles.flowNode}><span>FastAPI</span><strong>Authenticate + authorize</strong><small>Identity, project access, policy</small></div>
+            <div className={styles.flowNode}><span>FastAPI backend</span><strong>Prepare hosting setup</strong><small>Authorize project operations</small></div>
             <ArrowRight className={styles.flowArrow} aria-hidden="true" />
             <div className={styles.transaction}>
-              <span className={styles.transactionLabel}>PostgreSQL transaction</span>
-              <div><strong>Operation</strong><small>request state</small></div>
-              <b aria-hidden="true">+</b>
-              <div><strong>Outbox event</strong><small>work intent</small></div>
-              <em>committed together</em>
+              <span className={styles.transactionLabel}>Hosting proposal</span>
+              <div><strong>Versioned blueprint</strong><small>hosting configuration</small></div>
+              <b aria-hidden="true">→</b>
+              <div><strong>GitHub review</strong><small>configuration change</small></div>
+              <em>review before delivery setup</em>
             </div>
           </div>
         </section>
-        <div className={styles.asyncLink}><span>Asynchronous dispatch</span><ArrowDown aria-hidden="true" /></div>
-        <section className={styles.flowLane} aria-label="Asynchronous provisioning and status retrieval">
-          <h4>Worker and status</h4>
+        <div className={styles.asyncLink}><span>Build and release</span><ArrowDown aria-hidden="true" /></div>
+        <section className={styles.flowLane} aria-label="Build an application and deliver it to customer-owned infrastructure">
+          <h4>Deliver and operate</h4>
           <div className={styles.flowRow}>
-            <div className={styles.flowNode}><span>Outbox</span><strong>Dispatch durable work</strong></div>
+            <div className={styles.flowNode}><span>GitHub Actions</span><strong>Build application</strong><small>Customer-owned workflow</small></div>
             <ArrowRight className={styles.flowArrow} aria-hidden="true" />
-            <div className={styles.flowNode}><span>Task worker</span><strong>Provision resource</strong><small>Docker PostgreSQL provider</small></div>
+            <div className={styles.flowNode}><span>OCI artifact</span><strong>Publish image</strong><small>Immutable release artifact</small></div>
             <ArrowRight className={styles.flowArrow} aria-hidden="true" />
-            <div className={styles.flowNode}><span>PostgreSQL</span><strong>Persist result</strong><small>Operation and resource state</small></div>
+            <div className={styles.flowNode}><span>Customer VPS</span><strong>Run application</strong><small>Infrastructure stays customer-owned</small></div>
             <ArrowRight className={styles.flowArrow} aria-hidden="true" />
-            <div className={styles.flowNode}><span>Developer</span><strong>Read resource status</strong></div>
+            <div className={styles.flowNode}><span>Ownlayer</span><strong>Track delivery</strong><small>Workflow status and logs</small></div>
           </div>
         </section>
       </div>
-      <p className={styles.implementationNote}>Shown provider: local Docker. Cloud provisioning and SSE are not represented as implemented.</p>
+      <p className={styles.implementationNote}>The frontend and backend are separate repositories and can be deployed independently.</p>
     </div>
   );
 

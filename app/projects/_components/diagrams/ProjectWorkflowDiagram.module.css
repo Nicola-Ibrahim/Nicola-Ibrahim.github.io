@@ -26,7 +26,7 @@
 .benchmark strong { grid-column:2; color:#dce7e9; font-size:.875rem; }
 .benchmark p { grid-column:1/-1; margin:0; color:#aebfc8; font-size:.72rem; line-height:1.5; }
 
-/* Developers-Hub: request/transaction and durable asynchronous work. */
+/* Ownlayer: separate frontend/backend setup and customer-owned delivery. */
 .platformFlow { display:grid; gap:18px; padding-top:18px; }
 .flowLane { min-width:0; }
 .flowLane h4,.group h4 { margin:0 0 10px; color:var(--space-teal,#75c9c4); font:600 .62rem/1.5 var(--font-mono),monospace; letter-spacing:.08em; text-transform:uppercase; }

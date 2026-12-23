@@ -150,7 +150,7 @@ test('featured case studies export their shared sections and diagrams', async ({
   const projects = [
     { route: '/projects/tracing-objectives-backwards', title: 'Tracing Objectives Backwards' },
     { route: '/projects/aad-llm', title: 'LLM Algorithm Design' },
-    { route: '/projects/developers-hub', title: 'Developers-Hub' },
+    { route: '/projects/developers-hub', title: 'Ownlayer' },
     { route: '/projects/rag', title: 'Document Q&A with RAG' },
   ];
   const sections = [

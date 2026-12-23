@@ -13,6 +13,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Ownlayer',
+    category: 'Developer platform',
+    description: 'A platform for customer-owned application delivery, with separate Next.js frontend and FastAPI backend for repository integration and reviewed hosting setup.',
+    tags: ['Next.js', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Docker'],
+    image: null,
+    icon: 'network',
+    demoUrl: null,
+    githubUrls: [
+      { label: 'Backend', url: 'https://github.com/Nicola-Ibrahim/ownlayer-backend' },
+      { label: 'Frontend', url: 'https://github.com/Nicola-Ibrahim/ownlayer-frontend' },
+    ],
+    caseStudyUrl: '/projects/developers-hub',
+    note: '',
+  },
+  {
     title: 'Tracing Objectives Backwards',
     category: 'AI / Optimization',
     description: 'A multi-objective inverse-design system that maps desired objective values back to candidate design parameters, with feasibility checks and a FastAPI interface.',
@@ -38,30 +53,6 @@ export const projects: Project[] = [
     githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/AAD_LLM' }],
     caseStudyUrl: '/projects/aad-llm',
     note: '',
-  },
-  {
-    title: 'Developers-Hub',
-    category: 'Developer platform',
-    description: 'An internal developer platform for project access, identity, GitHub integrations, and self-service provisioning through a modular backend.',
-    tags: ['Python', 'FastAPI', 'PostgreSQL', 'Docker', 'Open Policy Agent'],
-    image: null,
-    icon: 'network',
-    demoUrl: null,
-    githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/Developers-Hub' }],
-    caseStudyUrl: '/projects/developers-hub',
-    note: '',
-  },
-  {
-    title: 'Document Q&A with RAG',
-    category: 'AI / Information retrieval',
-    description: 'A concept for answering technical document questions by retrieving relevant passages and supplying them to a language model.',
-    tags: ['Retrieval', 'LLMs'],
-    image: null,
-    icon: 'book',
-    demoUrl: null,
-    githubUrls: [{ label: 'Repository', url: 'https://github.com/Nicola-Ibrahim/RAG-system' }],
-    caseStudyUrl: '/projects/rag',
-    note: 'Concept project',
   },
   /* Keep these case studies available; re-enable them when ready to feature them.
   {
