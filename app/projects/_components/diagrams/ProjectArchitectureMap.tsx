@@ -1,6 +1,6 @@
 import styles from './ProjectArchitectureMap.module.css';
 
-type ProjectKind = 'tracing' | 'aad' | 'developers-hub' | 'rag';
+type ProjectKind = 'tracing' | 'aad' | 'ownlayer' | 'rag';
 type Context = {
   system: string;
   description: string;
@@ -27,17 +27,17 @@ const contexts: Record<ProjectKind, Context> = {
     personLink: 'Uses',
     systemLink: 'Requests from',
   },
-  'developers-hub': {
-    system: 'Developers-Hub backend',
-    description: 'Control plane for identity, project access and durable provisioning.',
-    person: { title: 'Developer', detail: 'Requests resources through the external dashboard.' },
+  ownlayer: {
+    system: 'Ownlayer',
+    description: 'Separate Next.js frontend and FastAPI control plane for customer-owned app delivery.',
+    person: { title: 'Project administrator', detail: 'Connects source and manages application delivery.' },
     external: [
-      { title: 'OPA', detail: 'Policy decisions.' },
-      { title: 'GitHub', detail: 'Repository and Actions integration.' },
-      { title: 'Docker runtime', detail: 'Local PostgreSQL resources.' },
+      { title: 'GitHub', detail: 'Source access, reviewed configuration and customer-owned Actions.' },
+      { title: 'Customer infrastructure', detail: 'Docker resources and VPS hosting.' },
+      { title: 'OPA', detail: 'Backend policy decisions.' },
     ],
-    personLink: 'Uses',
-    systemLink: 'Calls',
+    personLink: 'Manages',
+    systemLink: 'Connects to',
   },
   rag: {
     system: 'Document Q&A with RAG · concept',

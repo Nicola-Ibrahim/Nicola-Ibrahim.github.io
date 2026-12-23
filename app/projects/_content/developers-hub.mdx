@@ -1,53 +1,59 @@
 ---
-title: "Developers-Hub"
+title: "Ownlayer"
 category: "Developer platform"
-description: "A project-centric internal developer platform for identity, authorization, GitHub integrations and durable provisioning of temporary PostgreSQL resources."
-tags: ["Python", "FastAPI", "PostgreSQL", "Docker", "Open Policy Agent"]
+description: "A platform for customer-owned application delivery, with separate Next.js frontend and FastAPI backend for repository integration and reviewed hosting setup."
+tags: ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Docker"]
 ---
 
 ## Problem and motivation
 
-Teams repeat work to manage project access, integrations and short-lived
-infrastructure. A self-service control plane brings these tasks behind a
-consistent API. Long-running provisioning also needs durable state without
-keeping a database transaction open during external work.
+Developers and small teams need a way to deliver applications on infrastructure
+they own and control. Ownlayer brings repository connections, hosting setup,
+infrastructure operations and application delivery into one project workflow.
 
 ## Practical use case
 
-A developer requests a temporary PostgreSQL database for an integration test.
-The platform checks access, records the request, provisions the local resource
-asynchronously and exposes its status through an authorized API read.
+A project administrator connects a source repository and prepares a reviewed,
+versioned hosting blueprint for a FastAPI application and PostgreSQL. The
+proposed configuration is reviewed and merged in GitHub before delivery
+credentials and environments are configured. Customer-owned GitHub Actions
+build and promote the application artifacts.
 
 ## Proposed solution
 
-Developers-Hub is a Python modular monolith. Identity handles accounts and
-authentication; Platform handles projects, memberships, integrations and
-resources. OPA evaluates policy, while a transactional outbox and worker
-separate committed requests from provider operations.
+Ownlayer has a Next.js frontend and a separate FastAPI backend. The frontend
+provides the product site and project dashboard, with a same-origin API proxy
+for authenticated requests. The backend owns authorization and infrastructure
+state, and coordinates GitHub integrations, hosting configuration and durable
+operations.
 
 ## System architecture
 
-<ArchitectureDiagram plain alt="Developers-Hub system context">
-  <ProjectArchitectureMap kind="developers-hub" />
+<ArchitectureDiagram plain alt="Ownlayer system context with separate frontend and backend">
+  <ProjectArchitectureMap kind="ownlayer" />
 </ArchitectureDiagram>
 
 ## Technical implementation and decisions
 
-FastAPI, PostgreSQL, SQLAlchemy and Dishka support the modular backend.
-Identity and Platform share PostgreSQL while keeping separate domain
-responsibilities. OPA supplies policy decisions; GitHub integrations connect
-to repositories and Actions, while CI/CD runs through GitHub itself.
+The frontend uses Next.js, React and TypeScript and can be deployed separately
+from the backend. Its API proxy forwards authenticated requests to the backend;
+the backend remains responsible for authorization checks. The backend uses
+FastAPI, PostgreSQL, SQLAlchemy and Dishka, with OPA policy evaluation and
+Taskiq workers for background operations.
 
-The API commits the resource operation and outbox intent together. Workers
-process durable work and persist results for retry or reconciliation. The
-implemented provider creates local PostgreSQL resources through Docker. Cloud
-provisioning and SSE progress delivery are not implemented.
+GitHub App connections support repository access and source discovery. Hosting
+includes reviewed FastAPI and PostgreSQL blueprints for customer-owned VPS
+environments, plus Docker-backed temporary resources. Terraform planning is
+optional. GitHub Actions execute customer-owned delivery workflows; release
+artifacts are published as immutable OCI images.
 
-See the [Developers-Hub repository](https://github.com/Nicola-Ibrahim/Developers-Hub)
-and [architecture deep dive](https://github.com/Nicola-Ibrahim/Developers-Hub/blob/main/docs/architecture.md).
+See the [backend](https://github.com/Nicola-Ibrahim/ownlayer-backend),
+[frontend](https://github.com/Nicola-Ibrahim/ownlayer-frontend), [backend
+architecture documentation](https://github.com/Nicola-Ibrahim/ownlayer-backend/blob/main/docs/architecture.md)
+and [frontend architecture overview](https://github.com/Nicola-Ibrahim/ownlayer-frontend/blob/main/README.md#frontend-architecture).
 
 ## Animated workflow visualization
 
-<ArchitectureDiagram plain alt="Animated temporary PostgreSQL provisioning workflow">
-  <ProjectWorkflowDiagram kind="developers-hub" />
+<ArchitectureDiagram plain alt="Ownlayer workflow from project setup to customer-owned application delivery">
+  <ProjectWorkflowDiagram kind="ownlayer" />
 </ArchitectureDiagram>

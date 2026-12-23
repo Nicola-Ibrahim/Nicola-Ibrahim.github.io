@@ -7,7 +7,7 @@ import styles from './WorkSections.module.css';
 function ProjectPreview({ project }: { project: Project }) {
   const isTracing = project.icon === 'diagram';
   const isAlgorithmDesign = project.icon === 'brain';
-  const isDeveloperPlatform = project.icon === 'network';
+  const isOwnlayer = project.icon === 'network';
   const title = project.title;
 
   return (
@@ -24,7 +24,7 @@ function ProjectPreview({ project }: { project: Project }) {
         </defs>
         <rect x="1" y="1" width="478" height="268" rx="13" fill={`url(#preview-${project.icon}-fade)`} stroke="#395360" />
         <text x="24" y="35" fill="#dce7ea" fontSize="12" fontWeight="600">{title}</text>
-        <text x="24" y="55" fill="#7fa0aa" fontSize="10">{isTracing ? 'OBJECTIVE SPACE → DESIGN SPACE' : isAlgorithmDesign ? 'SYNTHESIS AND EVALUATION LOOP' : isDeveloperPlatform ? 'SELF-SERVICE CONTROL PLANE' : 'DOCUMENT INGESTION + QUESTION ANSWERING'}</text>
+        <text x="24" y="55" fill="#7fa0aa" fontSize="10">{isTracing ? 'OBJECTIVE SPACE → DESIGN SPACE' : isAlgorithmDesign ? 'SYNTHESIS AND EVALUATION LOOP' : isOwnlayer ? 'CUSTOMER-OWNED APP DELIVERY' : 'DOCUMENT INGESTION + QUESTION ANSWERING'}</text>
         {isTracing ? <>
           <path d="M45 218V82M45 218H205" stroke="#78909a" strokeWidth="1" />
           <path d="M59 196C88 166 111 126 146 117S184 91 199 80" fill="none" stroke="#5d9fa1" strokeWidth="2" />
@@ -42,12 +42,12 @@ function ProjectPreview({ project }: { project: Project }) {
           <rect x="320" y="86" width="112" height="118" rx="8" fill="#10202a" stroke="#516c76" />
           <text x="336" y="112" fill="#d8e3e5" fontSize="10">SEPARATE</text><text x="336" y="128" fill="#d8e3e5" fontSize="10">BENCHMARK</text>
           <path d="M340 151h70M340 166h56M340 181h64" stroke="#66818b" strokeWidth="4" strokeLinecap="round" />
-        </> : isDeveloperPlatform ? <>
-          <rect x="38" y="94" width="104" height="82" rx="8" fill="#12232d" stroke="#5f8792" /><text x="90" y="126" textAnchor="middle" fill="#dbe6e8" fontSize="10">Developer</text><text x="90" y="144" textAnchor="middle" fill="#8eaab2" fontSize="10">resource request</text>
+        </> : isOwnlayer ? <>
+          <rect x="38" y="94" width="104" height="82" rx="8" fill="#12232d" stroke="#5f8792" /><text x="90" y="126" textAnchor="middle" fill="#dbe6e8" fontSize="10">Project owner</text><text x="90" y="144" textAnchor="middle" fill="#8eaab2" fontSize="10">source repository</text>
           <path d="M147 135h45M285 135h43" stroke="#b2c5cb" strokeWidth="1.5" markerEnd={`url(#preview-${project.icon}-arrow)`} />
-          <rect x="199" y="82" width="86" height="106" rx="8" fill="#15313a" stroke="#73a5a9" /><text x="242" y="119" textAnchor="middle" fill="#dce7e9" fontSize="10">FastAPI</text><text x="242" y="137" textAnchor="middle" fill="#9fb9be" fontSize="10">Identity</text><text x="242" y="152" textAnchor="middle" fill="#9fb9be" fontSize="10">Platform</text>
-          <rect x="335" y="77" width="105" height="54" rx="7" fill="#111e28" stroke="#526a75" /><text x="387" y="108" textAnchor="middle" fill="#c9d7da" fontSize="10">PostgreSQL</text>
-          <rect x="335" y="145" width="105" height="54" rx="7" fill="#111e28" stroke="#526a75" /><text x="387" y="176" textAnchor="middle" fill="#c9d7da" fontSize="10">Worker → Docker</text>
+          <rect x="199" y="82" width="86" height="106" rx="8" fill="#15313a" stroke="#73a5a9" /><text x="242" y="119" textAnchor="middle" fill="#dce7e9" fontSize="10">Next.js</text><text x="242" y="137" textAnchor="middle" fill="#9fb9be" fontSize="10">Frontend</text><text x="242" y="152" textAnchor="middle" fill="#9fb9be" fontSize="10">Dashboard</text>
+          <rect x="335" y="77" width="105" height="54" rx="7" fill="#111e28" stroke="#526a75" /><text x="387" y="101" textAnchor="middle" fill="#c9d7da" fontSize="10">FastAPI</text><text x="387" y="117" textAnchor="middle" fill="#9fb9be" fontSize="10">Control plane</text>
+          <rect x="335" y="145" width="105" height="54" rx="7" fill="#111e28" stroke="#526a75" /><text x="387" y="165" textAnchor="middle" fill="#c9d7da" fontSize="10">GitHub Actions</text><text x="387" y="181" textAnchor="middle" fill="#9fb9be" fontSize="10">Customer VPS</text>
         </> : <>
           <rect x="34" y="86" width="131" height="129" rx="8" fill="#10212a" stroke="#526f79" /><text x="52" y="111" fill="#cbdadd" fontSize="10">INGESTION</text><path d="M53 133h83m-83 20h70m-70 20h77" stroke="#66818b" strokeWidth="5" strokeLinecap="round" />
           <path d="M167 151h28M285 151h28" stroke="#b2c5cb" strokeWidth="1.5" markerEnd={`url(#preview-${project.icon}-arrow)`} />
